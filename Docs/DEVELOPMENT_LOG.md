@@ -112,3 +112,37 @@ The user explicitly chose to prioritize learning and feature development over re
 - UI tests: after key user flows are implemented and ready for automation.
 - Manual acceptance: physical iPad.
 - Never equate a launch-only UI test with complete interaction coverage.
+
+
+## 2026-11-30 — 实体 iPad 首次部署与启动成功
+
+### 设备连接与 Xcode 识别
+
+- 实体设备：iPad（第 10 世代），型号代码 MPQ13J/A，iPadOS 26.6.2。
+- 初次连接时 Finder 和 xcrun xctrace list devices 均未显示 iPad。
+- 更换 USB-C 数据线后，iPad 弹出“信任此电脑”提示；用户点击信任。
+- 随后 xcrun xctrace list devices 输出包含：Innovative Solutions IncのiPad (26.6.2) (00008101-001155EE1E87001E)。
+- Xcode Devices and Simulators 显示 iPad (10th generation)、版本 26.6.2、状态 Available。
+- Xcode 提示 Screen Sharing Unavailable，要求设备运行 iOS/iPadOS 27.0 或以上。此提示针对屏幕共享功能；没有阻止设备被识别、应用安装或启动。
+
+### 签名与首次启动
+
+- Xcode Settings 中通过 Apple Accounts 登录 Apple Account。
+- 项目 Bundle Identifier：com.ouyangxinwei.dailyweeklyplanner。
+- Signing & Capabilities 显示 Xcode Managed Profile 和 Apple Development 签名证书，Development Team 已完成选择。
+- 首次启动失败，错误为 Developer App Certificate is not trusted / IDE Launch CoreDevice。错误恢复建议要求在 iPad 的 Settings → General → VPN & Device Management 中信任开发者证书。
+- 用户完成证书信任后，Planner 成功在实体 iPad 上打开。
+- 用户明确反馈：应用已能打开，而且实际操作不卡顿。
+
+### 本次验收结论与边界
+
+- **已验证：** USB 数据连接、Finder 信任、Xcode 设备识别、Apple Account 登录、Development Team / Managed Profile / Apple Development 签名配置、设备端证书信任、应用安装和启动。
+- **用户手动观察：** 应用打开后不卡顿。
+- **尚未验证：** 所有 Tab、任务新增/编辑/完成/删除等业务流程；后续应按功能里程碑逐项手动验收。
+- **尚未处理：** Xcode 显示两项界面配置 Issue：所有界面方向支持（除非应用要求全屏）以及 Launch Screen 配置（除非应用要求全屏）。需要检查项目设置后再决定修改，不应仅为消除提示而随意启用全屏限制。
+- **非阻塞限制：** Xcode Screen Sharing 需要 iPadOS 27.0+；当前 iPadOS 26.6.2 无法使用屏幕共享，但不影响本次应用部署与启动。
+- **隐私：** 不在仓库文档中记录完整 Apple Account 邮箱、证书身份全名或个人凭据。
+
+### 下次继续工作的入口
+
+先阅读仓库根目录 HANDOFF.md。按其中顺序同步本地 main，检查工作区状态，然后从“确认并处理两个界面配置 Issue”或下一个已确认的 MVP 功能开始。继续遵守重大实现修改先提出方案并等待用户确认的规则。
