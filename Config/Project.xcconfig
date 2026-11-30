@@ -1,0 +1,2 @@
+// Shared build configuration. A local Config.xcconfig is optional and ignored by Git.
+#include? "Config.xcconfig"
