@@ -77,3 +77,25 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 ## Current limitations
 
 Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad is identified (10th generation, MPQ13J/A, iPadOS 26.6.2), but Xcode recognition, signing, and deployment have not yet been verified. The current UI automation only checks app launch.
+
+
+## 实体 iPad 部署结果更新（2026-11-30）
+
+本节为上方较早的设备识别/签名待确认记录的最新状态，以下结果优先：
+
+- [x] 使用支持数据传输的 USB-C 线连接 Mac mini；更换线缆后设备正常显示。
+- [x] Finder 识别 iPad，用户在 iPad 上确认“信任此电脑”。
+- [x] xcrun xctrace list devices 显示实体设备：Innovative Solutions IncのiPad (26.6.2) (00008101-001155EE1E87001E)。
+- [x] Xcode Devices and Simulators 显示 iPad (10th generation) / 26.6.2 / Available。
+- [x] Xcode Apple Accounts 登录成功；项目 Signing & Capabilities 已配置 Development Team、Xcode Managed Profile 和 Apple Development 证书。
+- [x] 首次运行因开发者证书未受信任而被 iPadOS 拒绝；用户在 Settings → General → VPN & Device Management 中信任证书。
+- [x] Planner 已成功安装并在实体 iPad 上打开；用户反馈操作不卡顿。
+
+### 仍待处理
+
+- Xcode 屏幕共享提示 iPadOS 27.0+，因此当前 iPadOS 26.6.2 无法使用该屏幕共享功能；不影响本次安装与启动。
+- Xcode 曾显示两项界面配置 Issue：需要支持所有界面方向（除非要求全屏），以及需要提供 Launch Screen 配置（除非要求全屏）。尚未检查/修复。
+- 尚未对任务新增、完成、删除、Tab 切换等完整业务流程进行系统性实机验收。
+- Bundle Identifier 已确认：com.ouyangxinwei.dailyweeklyplanner。Signing Team 的显示名称和证书细节应以本机 Xcode 为准；不要把私密账号信息写入公共文档。
+
+后续阶段性手动验收继续使用实体 iPad；不要求屏幕共享可用，也不恢复 Simulator 作为开发前置条件。
