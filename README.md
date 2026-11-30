@@ -26,6 +26,13 @@
 
 > 当前本地验证环境：Mac mini M2（8 GB）；Xcode 27.2（Build 27B52）；iOS Simulator Runtime 27.2；测试设备曾使用 iPhone 17 Simulator。以上为本次会话实际环境记录，不构成其他开发机器的最低要求。
 
+## 实体 iPad 测试设备
+
+- 设备：iPad（第 10 世代），型号代码 MPQ13J/A。
+- 系统：iPadOS 26.6.2（用户提供）。
+- 芯片：A14 Bionic。
+- 设备已确定为阶段性手动验收目标；USB 连接、Xcode 识别、签名和首次安装尚待验证。
+
 ## 快速开始
 
 ### 前置要求
