@@ -9,7 +9,7 @@
 
 Latest observed local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.2 (Build 27B52); iOS Simulator Runtime 27.2; iPhone 17 Simulator. Treat this as an observed environment, not a mandatory toolchain requirement.
 
-The physical iPad model, iPadOS version, Xcode signing team, and final deployment profile are **Undetermined / To Confirm**. The user is checking the iPad configuration.
+Physical acceptance-test device confirmed by the user: iPad (10th generation), model code MPQ13J/A, running iPadOS 26.6.2. Apple lists the 10th-generation iPad with A14 Bionic and USB-C. Xcode signing team, device connection/recognition, Developer Mode status, and first deployment profile remain **Undetermined / To Confirm**.
 
 ## Configuration
 
@@ -55,7 +55,9 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 - [x] Run the app on an iOS Simulator at least once during initial project setup.
 - [x] Run the current basic Unit Test and UI Test targets once.
 - [ ] Confirm stable manual interaction on the intended physical iPad.
-- [ ] Confirm iPad model, iPadOS version, and compatibility with the iOS 17.0 deployment target.
+- [x] Confirm iPad model and iPadOS version: iPad (10th generation), MPQ13J/A, iPadOS 26.6.2.
+- [x] Confirm the device family is compatible with the app's iOS 17.0 deployment target.
+- [ ] Verify Xcode recognizes the iPad and confirm signing / first installation.
 - [ ] Verify Xcode signing and install the app on the intended iPad.
 - [ ] Confirm no local secrets or personal data are staged before each commit.
 - [x] Record actual results and unresolved issues.
@@ -74,4 +76,4 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 
 ## Current limitations
 
-Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad deployment/signing process has not yet been verified. The current UI automation only checks app launch.
+Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad is identified (10th generation, MPQ13J/A, iPadOS 26.6.2), but Xcode recognition, signing, and deployment have not yet been verified. The current UI automation only checks app launch.
