@@ -88,10 +88,19 @@ The user explicitly chose to prioritize learning and feature development over re
 6. The current Simulator issue remains **Undetermined / To Confirm** and is deferred unless a specific task requires Simulator automation or investigation.
 7. The user is currently checking the physical iPad model and iPadOS version. Device details, signing team, and deployment setup are not yet confirmed.
 
+### Physical iPad test device confirmed (user report, 2026-11-30)
+
+- Device: iPad (10th generation).
+- Model code: MPQ13J/A.
+- OS: iPadOS 26.6.2.
+- Apple technical specifications identify this generation as using the A14 Bionic chip and USB-C connector.
+- This is the designated device for milestone manual acceptance testing.
+- Xcode device recognition, Developer Mode status, signing team, and first installation remain **Undetermined / To Confirm**.
+
 ### Next actions
 
 1. Continue feature work using the agreed analyze → propose → user approval for substantial implementation → update GitHub main → local sync/build at appropriate milestones workflow.
-2. Obtain the iPad model and iPadOS version from the user.
+2. Connect the confirmed iPad (10th generation, MPQ13J/A, iPadOS 26.6.2) to the Mac and verify Xcode recognition.
 3. Confirm Xcode signing team and configure the physical device for development deployment.
 4. At the next suitable feature milestone, install the app on the iPad and manually verify the relevant user flows.
 5. Revisit Simulator troubleshooting only if it becomes necessary for a concrete task.
