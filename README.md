@@ -90,8 +90,8 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 
 ## 开发规范
 
-- 主分支：`main`。
-- 功能分支：`feat/*`；修复分支：`fix/*`。是否合并以任务规模和风险决定。
+- 本练习项目只使用 `main`：日常开发、修复和文档维护均直接提交到 `main`。
+- 不创建常规功能分支或修复分支，不要求 Pull Request；每次提交保持小步、可检查。
 - 提交信息：Conventional Commits，例如 `feat: add task list view`。
 - 遵循 [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)。
 - 不提交本地密钥、用户数据、构建产物和 Xcode 用户状态文件。
