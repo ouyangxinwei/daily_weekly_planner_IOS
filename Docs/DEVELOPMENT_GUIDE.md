@@ -18,9 +18,9 @@ The project must be opened with `DailyWeeklyPlanner-iOS.xcodeproj`. Verify the s
 
 ## Workflow
 
-- Keep `main` as the stable integration branch.
-- Use `feat/*` for feature work and `fix/*` for fixes when isolation is useful.
-- Use Conventional Commits, e.g. `feat: add task list screen`.
+- Develop directly on `main`; this practice project does not use routine feature or fix branches.
+- Commit documentation, features, and fixes directly to `main`. Pull Requests are not part of the normal workflow.
+- Keep each change small and reviewable. Use Conventional Commits, e.g. `feat: add task list screen`.
 - Prefer small changes with a clear test/verification result.
 - Record incomplete work explicitly as 未完成, including reason and next action.
 
