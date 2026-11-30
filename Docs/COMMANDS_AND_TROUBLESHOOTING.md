@@ -9,7 +9,7 @@
 - Unit Test 在重要业务逻辑阶段或有必要时执行。
 - UI Test 在关键用户流程完成并适合自动化后执行。
 - Simulator 故障记录为 Undetermined / To Confirm，除非某项工作明确需要它，否则暂缓排查。
-- 用户的实体 iPad 型号、iPadOS 版本、签名团队和首次部署设置待确认。
+- 已确认阶段性实机设备：iPad（第 10 世代），型号代码 MPQ13J/A，iPadOS 26.6.2；Xcode 识别、签名团队和首次部署设置仍待确认。
 
 ## 2. Simulator 设备状态
 
@@ -186,11 +186,14 @@ tail -60 /tmp/dwp-ios-test.log
 
 注意：UI Test 目前只验证 App 能启动，不验证 Tab 切换、任务新增、完成或删除。测试通过不能替代实体 iPad 的手动验收。日常开发不需要重复运行完整测试套件。
 
-## 9. 实体 iPad 测试（待设备信息确认）
+## 9. 实体 iPad 测试（设备型号已确认，部署待验证）
 
-用户已决定在阶段性测试时使用实体 iPad 手动测试。以下信息尚待确认：
-- iPad 型号与芯片型号。
-- iPadOS 版本。
+用户已决定在阶段性测试时使用实体 iPad 手动测试。已确认设备：
+- iPad（第 10 世代），型号代码 MPQ13J/A。
+- iPadOS 26.6.2。
+- A14 Bionic，USB-C 接口（该世代官方规格）。
+
+仍待确认：
 - iPad 是否已通过 USB/无线方式连接 Mac 并被 Xcode 识别。
 - Xcode Signing Team / Apple Account。
 - 开发者模式和设备信任状态（按系统提示确认）。
