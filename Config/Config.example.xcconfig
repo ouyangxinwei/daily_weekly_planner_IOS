@@ -1,0 +1,4 @@
+// Copy this file to Config/Config.xcconfig and fill in local values.
+// Config.xcconfig is ignored by Git. Never put a Service Role key in an iOS app.
+SUPABASE_URL = https://your-project.supabase.co
+SUPABASE_ANON_KEY = your-anon-or-publishable-key
