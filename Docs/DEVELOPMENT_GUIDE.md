@@ -7,7 +7,9 @@
 - iOS deployment target: 17.0
 - Swift Package Manager for external dependencies
 
-Latest verified local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.2 (Build 27B52); iOS Simulator Runtime 27.2; iPhone 17 Simulator. Treat this as an observed environment, not a mandatory toolchain requirement.
+Latest observed local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.2 (Build 27B52); iOS Simulator Runtime 27.2; iPhone 17 Simulator. Treat this as an observed environment, not a mandatory toolchain requirement.
+
+The physical iPad model, iPadOS version, Xcode signing team, and final deployment profile are **Undetermined / To Confirm**. The user is checking the iPad configuration.
 
 ## Configuration
 
@@ -24,6 +26,7 @@ Latest verified local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.
 - Before substantial implementation, explain the approach, affected files, and risks, and wait for explicit user approval.
 - Record incomplete work explicitly as 未完成 / Undetermined / To Confirm, including reason and next action.
 - Update the relevant project documents as work progresses.
+- The development process must not depend on the iOS Simulator being available. Continue confirmed work through code review, implementation, documentation, and GitHub synchronization.
 
 ## Code conventions
 
@@ -38,20 +41,22 @@ Latest verified local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.
 
 The default learning-oriented workflow is intentionally incremental; do not run every test suite after every small change.
 
-- Routine development: build the changed target and manually exercise the changed behavior.
+- Routine development: review the changed code and build at an appropriate milestone. A Simulator launch is not a prerequisite.
+- Physical-device manual testing: deploy to the user's iPad for milestone acceptance after its model/iPadOS details, signing, and deployment setup are confirmed.
 - Unit tests: run at meaningful logic milestones, especially for domain rules, persistence, data transformations, and synchronization.
-- UI tests: run when a key user flow is implemented and stable enough to automate.
-- Stage acceptance: combine manual checks with the relevant automated tests.
+- UI tests: run when a key user flow is implemented and stable enough to automate. Simulator-based UI tests are optional and must not block routine development.
+- Stage acceptance: combine iPad manual checks with relevant automated tests where useful.
 - Keep existing test targets and tests available for future coverage.
-- Never mark a test as passed unless it was actually executed successfully. Distinguish test success from real-device/simulator interaction coverage.
+- Never mark a test as passed unless it was actually executed successfully. Distinguish build success, automated test success, Simulator behavior, and physical iPad interaction coverage.
 
 ## Verification checklist
 
 - [x] Build the app target in Xcode / xcodebuild.
-- [x] Run the app on an iOS Simulator at least once.
+- [x] Run the app on an iOS Simulator at least once during initial project setup.
 - [x] Run the current basic Unit Test and UI Test targets once.
-- [ ] Verify normal manual interaction for tabs and task actions after resolving the current Simulator responsiveness issue.
-- [ ] Verify project signing on the intended deployment device.
+- [ ] Confirm stable manual interaction on the intended physical iPad.
+- [ ] Confirm iPad model, iPadOS version, and compatibility with the iOS 17.0 deployment target.
+- [ ] Verify Xcode signing and install the app on the intended iPad.
 - [ ] Confirm no local secrets or personal data are staged before each commit.
 - [x] Record actual results and unresolved issues.
 
@@ -63,8 +68,10 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 - One `TaskItemTests.testTaskItemInitializesWithPendingSyncState()` Unit Test passed.
 - One `DailyWeeklyPlannerUITests.testAppLaunches()` UI Test passed.
 - The full `xcodebuild test` command reported `TEST SUCCEEDED` (exit code 0).
-- Manual interaction is **not yet verified**: a later manual session reported that Planner tabs and buttons did not respond. After Simulator shutdown/boot, Safari eventually displayed normally, but startup/navigation was slow and a MobileCal unexpected-termination alert appeared. See [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+- The current UI automation only checks app launch; it does not validate tab switching or task actions.
+- Manual interaction in the Simulator was observed failing/slow during a later session. The Simulator was shut down and Device Hub was asked to quit. The underlying cause is unconfirmed; see [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) and [COMMANDS_AND_TROUBLESHOOTING.md](COMMANDS_AND_TROUBLESHOOTING.md).
+- The user has chosen to defer routine Simulator troubleshooting and use the physical iPad for manual acceptance testing.
 
 ## Current limitations
 
-Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The current UI automation only checks app launch; it does not validate tab switching or task actions.
+Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad deployment/signing process has not yet been verified. The current UI automation only checks app launch.
