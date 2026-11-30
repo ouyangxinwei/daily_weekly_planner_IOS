@@ -23,9 +23,9 @@ The current Web version at this baseline is the product reference for the iOS pr
 - [x] Build on Mac mini with Xcode (Generic iOS Simulator and iPhone 17 Simulator).
 - [x] Install and launch on an iOS Simulator.
 - [x] Define a development-first workflow that does not depend on routine Simulator availability.
-- [ ] Confirm stable manual interaction on the intended physical iPad (10th generation, MPQ13J/A, iPadOS 26.6.2).
+- [x] Confirm physical iPad connection, installation, and initial launch; full business-flow acceptance remains pending.
 - [x] Confirm physical test device: iPad (10th generation), model MPQ13J/A, iPadOS 26.6.2.
-- [ ] Connect iPad, verify Xcode device recognition, configure signing, and install the app.
+- [x] Connect iPad, verify Xcode device recognition, configure signing, and install / launch the app.
 
 ## Phase 1 — Web/Supabase contract discovery
 
@@ -84,3 +84,12 @@ Foreign language learning, development diary, organize, grades, future, memo, an
 - [ ] 处理 Xcode 显示的两个界面配置 Issue：全部屏幕方向支持与 Launch Screen 配置。
 
 Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 而不可用；这是屏幕共享限制，不作为部署阻塞项。Simulator / Device Hub 问题继续保持 Undetermined / To Confirm，并不阻塞开发。恢复工作请先阅读仓库根目录 HANDOFF.md。
+
+
+## Development process and learning
+
+- [x] Establish documentation index and ownership boundaries.
+- [x] Document the AI-assisted feature development and approval workflow.
+- [x] Document progressive Swift / SwiftUI / Xcode learning guidance.
+- [x] Add a reusable feature record template.
+- [ ] Apply the template to the first substantial feature implementation and review whether it is useful.

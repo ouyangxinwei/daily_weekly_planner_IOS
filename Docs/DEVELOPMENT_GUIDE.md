@@ -9,7 +9,7 @@
 
 Latest observed local environment (2026-11-30): Mac mini M2, 8 GB RAM; Xcode 27.2 (Build 27B52); iOS Simulator Runtime 27.2; iPhone 17 Simulator. Treat this as an observed environment, not a mandatory toolchain requirement.
 
-Physical acceptance-test device confirmed by the user: iPad (10th generation), model code MPQ13J/A, running iPadOS 26.6.2. Apple lists the 10th-generation iPad with A14 Bionic and USB-C. Xcode signing team, device connection/recognition, Developer Mode status, and first deployment profile remain **Undetermined / To Confirm**.
+Physical acceptance-test device confirmed by the user: iPad (10th generation), model code MPQ13J/A, running iPadOS 26.6.2. Apple lists the 10th-generation iPad with A14 Bionic and USB-C. USB connection, Xcode device recognition, Development Team signing, managed profile, certificate trust, installation, and first launch were verified on 2026-11-30. Full business-flow acceptance remains outstanding.
 
 ## Configuration
 
@@ -17,6 +17,14 @@ Physical acceptance-test device confirmed by the user: iPad (10th generation), m
 2. The app target already uses `Config/Project.xcconfig`, which optionally includes the local file.
 3. Fill in the Supabase project URL and public anon/publishable key when cloud integration is introduced.
 4. Keep the local file untracked. Never embed a Supabase Service Role key in an iOS app.
+
+## Documentation and learning workflow
+
+- Start with [Docs/README.md](README.md) for the document map.
+- Follow [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) for the feature-development loop.
+- Follow [LEARNING_GUIDE.md](LEARNING_GUIDE.md) for progressive Swift / SwiftUI / Xcode explanations.
+- Use [templates/FEATURE_RECORD_TEMPLATE.md](templates/FEATURE_RECORD_TEMPLATE.md) for substantial feature work; concise changes can be recorded in DEVELOPMENT_LOG.md.
+- The user does not need to finish a separate Swift course before implementation. Explain key code, concepts, and Xcode operations as they arise in the real project.
 
 ## Workflow
 
@@ -54,11 +62,11 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 - [x] Build the app target in Xcode / xcodebuild.
 - [x] Run the app on an iOS Simulator at least once during initial project setup.
 - [x] Run the current basic Unit Test and UI Test targets once.
-- [ ] Confirm stable manual interaction on the intended physical iPad.
+- [x] Confirm physical iPad connection, installation, and initial launch; full task-flow interaction acceptance remains pending.
 - [x] Confirm iPad model and iPadOS version: iPad (10th generation), MPQ13J/A, iPadOS 26.6.2.
 - [x] Confirm the device family is compatible with the app's iOS 17.0 deployment target.
-- [ ] Verify Xcode recognizes the iPad and confirm signing / first installation.
-- [ ] Verify Xcode signing and install the app on the intended iPad.
+- [x] Verify Xcode recognizes the iPad and confirm signing / first installation.
+- [x] Verify Xcode signing and install the app on the intended iPad.
 - [ ] Confirm no local secrets or personal data are staged before each commit.
 - [x] Record actual results and unresolved issues.
 
@@ -76,7 +84,7 @@ The default learning-oriented workflow is intentionally incremental; do not run 
 
 ## Current limitations
 
-Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad is identified (10th generation, MPQ13J/A, iPadOS 26.6.2), but Xcode recognition, signing, and deployment have not yet been verified. The current UI automation only checks app launch.
+Supabase SDK integration, authentication, remote requests, sync, localization, and complete task CRUD remain 未完成. The physical iPad (10th generation, MPQ13J/A, iPadOS 26.6.2) has been recognized by Xcode and the app has been signed, installed, and launched. Full business-flow acceptance remains pending. The current UI automation only checks app launch.
 
 
 ## 实体 iPad 部署结果更新（2026-11-30）

@@ -124,3 +124,13 @@ The latest physical-device deployment outcome is recorded in:
 - This new HANDOFF.md
 
 See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
+
+
+## 8. Documentation and learning workflow
+
+- Start at Docs/README.md for the documentation map and Web/iOS ownership boundaries.
+- Follow Docs/DEVELOPMENT_WORKFLOW.md for the feature loop: analyze → explain proposal → obtain approval for substantial implementation → implement in small steps → explain code → verify → document → commit.
+- Follow Docs/LEARNING_GUIDE.md for progressive Swift / SwiftUI / Xcode explanations. The user learns through actual project work; a separate full Swift course is not a prerequisite.
+- Use Docs/templates/FEATURE_RECORD_TEMPLATE.md for substantial feature work. Small changes can be summarized in Docs/DEVELOPMENT_LOG.md.
+- Keep long-term rules in the relevant guide, chronological facts in DEVELOPMENT_LOG.md, and unfinished work in ROADMAP.md or the relevant topic document.
+- Mark unverified items clearly. Never present planned work or unrun tests as completed.

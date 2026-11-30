@@ -8,7 +8,7 @@
 
 当前仓库已建立可持续扩展的目录、架构边界和开发文档，并已在 Mac mini / Xcode 环境完成构建、启动和基础自动化测试。认证、完整任务 CRUD、离线同步、Realtime、多语言和完整业务 UI 测试仍未完成。
 
-**开发原则：开发优先，实体 iPad 阶段性手动验收。** iOS Simulator 不再是日常开发的前置条件；Simulator 故障不会阻塞已确认的设计、代码和文档工作。
+**开发原则：AI 辅助实现 + 用户参与决策 + 渐进式学习 + 实体 iPad 阶段性验收。** 不要求用户先系统学完 Swift；每次开发结合真实代码解释关键技术和文件职责。 iOS Simulator 不再是日常开发的前置条件；Simulator 故障不会阻塞已确认的设计、代码和文档工作。
 
 ## 技术基线
 
@@ -122,6 +122,11 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 
 ## 文档
 
+文档导航入口：[Docs/README.md](Docs/README.md)。
+
+- [开发流程](Docs/DEVELOPMENT_WORKFLOW.md)
+- [渐进式学习指南](Docs/LEARNING_GUIDE.md)
+- [功能开发记录模板](Docs/templates/FEATURE_RECORD_TEMPLATE.md)
 - [架构说明](Docs/ARCHITECTURE.md)
 - [开发指南](Docs/DEVELOPMENT_GUIDE.md)
 - [数据同步设计](Docs/DATA_SYNC.md)
@@ -144,4 +149,4 @@ MIT，详见仓库根目录 `LICENSE`。
 - Xcode 的 Screen Sharing 提示要求 iPadOS 27.0 或以上；这只影响屏幕共享功能，本次并未阻止应用安装和启动。
 - 两项 iPad 界面配置 Issue（全部屏幕方向、Launch Screen 配置）仍待单独检查；当前未记录为已修复。
 
-恢复开发时请先阅读 HANDOFF.md，再按其中步骤同步本地 main 并继续。
+恢复开发时请先阅读 [Docs/README.md](Docs/README.md) 和根目录 [HANDOFF.md](HANDOFF.md)，再按 HANDOFF 中步骤同步本地 main 并继续。

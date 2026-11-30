@@ -81,6 +81,10 @@ The project follows a learning-oriented, development-first workflow. Simulator a
 - If Simulator becomes unstable, record evidence and unresolved questions in Docs/DEVELOPMENT_LOG.md and Docs/COMMANDS_AND_TROUBLESHOOTING.md, then defer investigation unless it blocks a required task.
 - Never mark a test as passed unless it was actually executed successfully. Clearly distinguish build success, automated test success, and physical-device manual verification.
 
+### Learning-oriented development
+
+Follow [Docs/DEVELOPMENT_WORKFLOW.md](Docs/DEVELOPMENT_WORKFLOW.md) and [Docs/LEARNING_GUIDE.md](Docs/LEARNING_GUIDE.md). The user does not need to complete a separate Swift course before feature development. Explain key files, technical choices, data flow, and relevant new concepts in the context of actual changes. When Mac / Xcode actions are required, provide concrete menu paths or commands and explain expected results.
+
 ## 8. Unconfirmed Decisions
 
 When requirements are unclear:

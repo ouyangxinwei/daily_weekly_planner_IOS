@@ -146,3 +146,30 @@ The user explicitly chose to prioritize learning and feature development over re
 ### 下次继续工作的入口
 
 先阅读仓库根目录 HANDOFF.md。按其中顺序同步本地 main，检查工作区状态，然后从“确认并处理两个界面配置 Issue”或下一个已确认的 MVP 功能开始。继续遵守重大实现修改先提出方案并等待用户确认的规则。
+
+
+## 2026-11-30 — 建立 AI 辅助开发与渐进式学习文档流程
+
+### 本次调整
+
+- 检查仓库现有 README、AGENTS、HANDOFF 和 Docs 下主题文档。
+- 保留现有主题文档结构，没有重复创建架构、数据同步、路线图、开发日志等已有文档。
+- 新增 Docs/README.md 作为文档导航入口。
+- 新增 Docs/DEVELOPMENT_WORKFLOW.md，明确需求分析、现状检查、方案说明、用户审批、小步实现、代码讲解、Xcode 操作、验证、文档更新和 main 提交流程。
+- 新增 Docs/LEARNING_GUIDE.md，规定通过真实功能渐进学习 Swift、SwiftUI、SwiftData、异步操作、测试和 Xcode。
+- 新增 Docs/templates/FEATURE_RECORD_TEMPLATE.md，供较完整的功能开发记录复用。
+- 更新 README、AGENTS、HANDOFF、DEVELOPMENT_GUIDE 和 ROADMAP 的入口、规则与状态，统一实体 iPad 部署已成功的最新事实。
+
+### 本次验证范围
+
+- 已检查更新文件内容、文档路径和相互链接。
+- 本次只修改 Markdown 文档，没有修改 Swift / Xcode 项目文件。
+- 未运行 Xcode Build、Unit Test 或 UI Test；文档修改不需要编译，不能将其描述为本次测试通过。
+
+### 后续使用方式
+
+- 新功能开始时先阅读开发流程，分析后向用户解释技术方案。
+- 用户确认后再实施重大代码或架构修改。
+- 通过实际功能逐步讲解技术，并把可复用知识沉淀到学习指南。
+- 较完整功能使用模板；小改动写入开发日志。
+- 下一项实质功能开发时试用模板，再根据实际使用体验决定是否调整。
