@@ -9,7 +9,7 @@ struct DailyWeeklyPlannerApp: App {
         do {
             modelContainer = try ModelContainerFactory.makeContainer()
         } catch {
-            fatalError("Failed to create local data container: \\(error)")
+            fatalError("Failed to create local data container: \(error)")
         }
     }
 
