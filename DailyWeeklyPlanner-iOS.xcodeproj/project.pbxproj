@@ -1,0 +1,211 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A10000000000000000000001 /* DailyWeeklyPlannerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000001 /* DailyWeeklyPlannerApp.swift */; };
+		A10000000000000000000002 /* AppEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000002 /* AppEnvironment.swift */; };
+		A10000000000000000000003 /* TaskItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000003 /* TaskItem.swift */; };
+		A10000000000000000000004 /* ModelContainerFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000004 /* ModelContainerFactory.swift */; };
+		A10000000000000000000005 /* TaskViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000005 /* TaskViewModel.swift */; };
+		A10000000000000000000006 /* MainTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000006 /* MainTabView.swift */; };
+		A10000000000000000000007 /* TaskListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000007 /* TaskListView.swift */; };
+		A10000000000000000000008 /* PlaceholderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000008 /* PlaceholderView.swift */; };
+		A10000000000000000000009 /* SyncManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000009 /* SyncManager.swift */; };
+		A1000000000000000000000A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000A /* Assets.xcassets */; };
+		A1000000000000000000000B /* TaskItemTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000B /* TaskItemTests.swift */; };
+		A1000000000000000000000C /* DailyWeeklyPlannerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000000C /* DailyWeeklyPlannerUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C10000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = DailyWeeklyPlanner;
+		};
+		C10000000000000000000002 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E10000000000000000000001;
+			remoteInfo = DailyWeeklyPlanner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		B10000000000000000000001 /* DailyWeeklyPlannerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWeeklyPlannerApp.swift; sourceTree = "<group>"; };
+		B10000000000000000000002 /* AppEnvironment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEnvironment.swift; sourceTree = "<group>"; };
+		B10000000000000000000003 /* TaskItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItem.swift; sourceTree = "<group>"; };
+		B10000000000000000000004 /* ModelContainerFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelContainerFactory.swift; sourceTree = "<group>"; };
+		B10000000000000000000005 /* TaskViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskViewModel.swift; sourceTree = "<group>"; };
+		B10000000000000000000006 /* MainTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabView.swift; sourceTree = "<group>"; };
+		B10000000000000000000007 /* TaskListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskListView.swift; sourceTree = "<group>"; };
+		B10000000000000000000008 /* PlaceholderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaceholderView.swift; sourceTree = "<group>"; };
+		B10000000000000000000009 /* SyncManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncManager.swift; sourceTree = "<group>"; };
+		B1000000000000000000000A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1000000000000000000000B /* TaskItemTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TaskItemTests.swift; sourceTree = "<group>"; };
+		B1000000000000000000000C /* DailyWeeklyPlannerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyWeeklyPlannerUITests.swift; sourceTree = "<group>"; };
+		B1000000000000000000000D /* DailyWeeklyPlanner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DailyWeeklyPlanner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1000000000000000000000E /* DailyWeeklyPlannerTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DailyWeeklyPlannerTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1000000000000000000000F /* DailyWeeklyPlannerUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DailyWeeklyPlannerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F10000000000000000000001 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000003 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		G10000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				G10000000000000000000002 /* DailyWeeklyPlanner */,
+				G10000000000000000000003 /* DailyWeeklyPlannerTests */,
+				G10000000000000000000004 /* Config */,
+				B1000000000000000000000D /* DailyWeeklyPlanner.app */,
+				B1000000000000000000000E /* DailyWeeklyPlannerTests.xctest */,
+				B1000000000000000000000F /* DailyWeeklyPlannerUITests.xctest */,
+			);
+			sourceTree = "<group>";
+		};
+		G10000000000000000000002 /* DailyWeeklyPlanner */ = {
+			isa = PBXGroup;
+			path = DailyWeeklyPlanner;
+			sourceTree = "<group>";
+			children = (
+				G10000000000000000000005 /* App */,
+				G10000000000000000000006 /* Models */,
+				G10000000000000000000007 /* Persistence */,
+				G10000000000000000000008 /* ViewModels */,
+				G10000000000000000000009 /* Views */,
+				G1000000000000000000000A /* Services */,
+				G1000000000000000000000B /* Resources */,
+			);
+		};
+		G10000000000000000000003 /* DailyWeeklyPlannerTests */ = {
+			isa = PBXGroup;
+			path = DailyWeeklyPlannerTests;
+			sourceTree = "<group>";
+			children = (
+				G1000000000000000000000C /* UnitTests */,
+				G1000000000000000000000D0 /* UITests */,
+			);
+		};
+		G10000000000000000000004 /* Config */ = {isa = PBXGroup; path = Config; sourceTree = "<group>"; children = (); };
+		G10000000000000000000005 /* App */ = {isa = PBXGroup; path = App; sourceTree = "<group>"; children = (B10000000000000000000001, B10000000000000000000002,); };
+		G10000000000000000000006 /* Models */ = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (B10000000000000000000003,); };
+		G10000000000000000000007 /* Persistence */ = {isa = PBXGroup; path = Persistence; sourceTree = "<group>"; children = (B10000000000000000000004,); };
+		G10000000000000000000008 /* ViewModels */ = {isa = PBXGroup; path = ViewModels; sourceTree = "<group>"; children = (B10000000000000000000005,); };
+		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B1000000000000000000000E0, B1000000000000000000000E1,); };
+		G1000000000000000000000A /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (B10000000000000000000009,); };
+		G1000000000000000000000B /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (B1000000000000000000000A,); };
+		G1000000000000000000000C /* UnitTests */ = {isa = PBXGroup; path = UnitTests; sourceTree = "<group>"; children = (B1000000000000000000000B,); };
+		G1000000000000000000000D0 /* UITests */ = {isa = PBXGroup; path = UITests; sourceTree = "<group>"; children = (B1000000000000000000000C,); };
+		B1000000000000000000000E0 /* TaskViews */ = {isa = PBXGroup; path = Tasks; sourceTree = "<group>"; children = (B10000000000000000000007,); };
+		B1000000000000000000000E1 /* Components */ = {isa = PBXGroup; path = Components; sourceTree = "<group>"; children = (B10000000000000000000008,); };
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		E10000000000000000000001 /* DailyWeeklyPlanner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H10000000000000000000001;
+			buildPhases = (F10000000000000000000001, F10000000000000000000004, F10000000000000000000005,);
+			buildRules = ();
+			dependencies = ();
+			name = DailyWeeklyPlanner;
+			productName = DailyWeeklyPlanner;
+			productReference = B1000000000000000000000D;
+			productType = "com.apple.product-type.application";
+		};
+		E10000000000000000000002 /* DailyWeeklyPlannerTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H10000000000000000000002;
+			buildPhases = (F10000000000000000000002, F10000000000000000000006, F10000000000000000000007,);
+			buildRules = ();
+			dependencies = (J10000000000000000000001,);
+			name = DailyWeeklyPlannerTests;
+			productName = DailyWeeklyPlannerTests;
+			productReference = B1000000000000000000000E;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		E10000000000000000000003 /* DailyWeeklyPlannerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = H10000000000000000000003;
+			buildPhases = (F10000000000000000000003, F10000000000000000000008, F10000000000000000000009,);
+			buildRules = ();
+			dependencies = (J10000000000000000000002,);
+			name = DailyWeeklyPlannerUITests;
+			productName = DailyWeeklyPlannerUITests;
+			productReference = B1000000000000000000000F;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					E10000000000000000000001 = {CreatedOnToolsVersion = 15.0; };
+					E10000000000000000000002 = {CreatedOnToolsVersion = 15.0; TestTargetID = E10000000000000000000001; };
+					E10000000000000000000003 = {CreatedOnToolsVersion = 15.0; TestTargetID = E10000000000000000000001; };
+				};
+			};
+			buildConfigurationList = H10000000000000000000000;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = G10000000000000000000001;
+			productRefGroup = G1000000000000000000000F0;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (E10000000000000000000001, E10000000000000000000002, E10000000000000000000003,);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F10000000000000000000004 /* App Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000A,); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000006 /* Unit Test Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000008 /* UI Test Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F10000000000000000000005 /* App Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, A10000000000000000000002, A10000000000000000000003, A10000000000000000000004, A10000000000000000000005, A10000000000000000000006, A10000000000000000000007, A10000000000000000000008, A10000000000000000000009,); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000007 /* Unit Test Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000B,); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000009 /* UI Test Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000C,); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		J10000000000000000000001 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = E10000000000000000000001; targetProxy = C10000000000000000000001; };
+		J10000000000000000000002 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = E10000000000000000000001; targetProxy = C10000000000000000000002; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		K10000000000000000000001 /* Project Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Debug; };
+		K10000000000000000000002 /* Project Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; }; name = Release; };
+		K10000000000000000000003 /* App Debug */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_SUPABASE_ANON_KEY = "$(SUPABASE_ANON_KEY)"; INFOPLIST_KEY_SUPABASE_URL = "$(SUPABASE_URL)"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SUPABASE_URL = ""; SUPABASE_ANON_KEY = ""; }; name = Debug; };
+		K10000000000000000000004 /* App Release */ = {isa = XCBuildConfiguration; buildSettings = {ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_SUPABASE_ANON_KEY = "$(SUPABASE_ANON_KEY)"; INFOPLIST_KEY_SUPABASE_URL = "$(SUPABASE_URL)"; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = YES; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; SUPABASE_URL = ""; SUPABASE_ANON_KEY = ""; }; name = Release; };
+		K10000000000000000000005 /* Unit Tests Debug */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DailyWeeklyPlanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DailyWeeklyPlanner"; }; name = Debug; };
+		K10000000000000000000006 /* Unit Tests Release */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = "$(TEST_HOST)"; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner.tests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DailyWeeklyPlanner.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DailyWeeklyPlanner"; }; name = Release; };
+		K10000000000000000000007 /* UI Tests Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = DailyWeeklyPlanner; }; name = Debug; };
+		K10000000000000000000008 /* UI Tests Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; PRODUCT_BUNDLE_IDENTIFIER = com.ouyangxinwei.dailyweeklyplanner.uitests; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; TEST_TARGET_NAME = DailyWeeklyPlanner; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		H10000000000000000000000 /* Project configuration list */ = {isa = XCConfigurationList; buildConfigurations = (K10000000000000000000001, K10000000000000000000002,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		H10000000000000000000001 /* App configuration list */ = {isa = XCConfigurationList; buildConfigurations = (K10000000000000000000003, K10000000000000000000004,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		H10000000000000000000002 /* Unit Test configuration list */ = {isa = XCConfigurationList; buildConfigurations = (K10000000000000000000005, K10000000000000000000006,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		H10000000000000000000003 /* UI Test configuration list */ = {isa = XCConfigurationList; buildConfigurations = (K10000000000000000000007, K10000000000000000000008,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = D10000000000000000000001;
+}
