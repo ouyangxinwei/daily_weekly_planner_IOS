@@ -1,5 +1,17 @@
 # Data Sync Design
 
+## Product baseline and change policy
+
+The iOS app follows the current Web product as its initial functional reference:
+
+- Baseline date: **2026-11-30**
+- Web repository: [daily_weekly_planner](https://github.com/ouyangxinwei/daily_weekly_planner)
+- Baseline commit: [95229d2ac576b78ac3a9e74e3d6858bf7eca963d](https://github.com/ouyangxinwei/daily_weekly_planner/commit/95229d2ac576b78ac3a9e74e3d6858bf7eca963d)
+
+The immediate objective is to keep the iOS and Web versions aligned in user-facing features and behavior as far as practical. This is a product-alignment rule; it does not mean that the iOS implementation must copy the Web UI or internal code structure.
+
+Do not make speculative database or synchronization redesigns in anticipation of possible future Web changes. When a later Web revision actually changes the database or its contract, assess that concrete change and discuss its impact, compatibility, and migration plan before modifying the iOS data layer. Until then, use the confirmed current Web contract. Inspect the actual schema and RLS policies before implementing remote access; the baseline commit identifies the product snapshot but does not document every database detail.
+
 ## Target
 
 Offline-first local persistence with asynchronous cloud synchronization and Realtime notifications.
