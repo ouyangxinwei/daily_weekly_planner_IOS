@@ -69,3 +69,18 @@ The current Web version at this baseline is the product reference for the iOS pr
 ## Later modules
 
 Foreign language learning, development diary, organize, grades, future, memo, and company/business management are deferred until the core MVP is stable.
+
+
+## Phase 0 实体设备部署状态更新（2026-11-30）
+
+以下状态更新较早的 Phase 0 待办项：
+
+- [x] 使用 USB-C 数据线连接实体 iPad；更换为支持数据传输的线缆后连接成功。
+- [x] Finder / Xcode 识别实体 iPad（第 10 世代，iPadOS 26.6.2）。
+- [x] 配置 Apple Account、Development Team、Xcode Managed Profile 和 Apple Development 签名。
+- [x] 在 iPad 上信任开发者 App 证书。
+- [x] Planner 首次成功安装并启动；用户确认实际操作不卡顿。
+- [ ] 对核心业务流程进行阶段性实机验收：Tab 切换、任务新增、完成、删除等。
+- [ ] 处理 Xcode 显示的两个界面配置 Issue：全部屏幕方向支持与 Launch Screen 配置。
+
+Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 而不可用；这是屏幕共享限制，不作为部署阻塞项。Simulator / Device Hub 问题继续保持 Undetermined / To Confirm，并不阻塞开发。恢复工作请先阅读仓库根目录 HANDOFF.md。
