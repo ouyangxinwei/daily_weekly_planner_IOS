@@ -22,8 +22,9 @@ The current Web version at this baseline is the product reference for the iOS pr
 - [x] Add local configuration example, optional local xcconfig include, and ignore rules.
 - [x] Build on Mac mini with Xcode (Generic iOS Simulator and iPhone 17 Simulator).
 - [x] Install and launch on an iOS Simulator.
-- [ ] Confirm stable manual interaction on the Simulator (tabs and task actions); currently under investigation.
-- [ ] Verify project signing on the intended deployment device.
+- [x] Define a development-first workflow that does not depend on routine Simulator availability.
+- [ ] Confirm stable manual interaction on the intended physical iPad.
+- [ ] Confirm iPad model/iPadOS version and verify project signing/deployment on that device.
 
 ## Phase 1 — Web/Supabase contract discovery
 
@@ -56,8 +57,13 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 - [ ] Chinese, English, and Japanese localization.
 - [ ] Accessibility and Human Interface Guidelines review.
-- [ ] Expand unit/UI test coverage for completed business flows and resolve outstanding manual interaction issue.
+- [ ] Expand unit/UI test coverage for completed business flows.
+- [ ] Complete physical iPad acceptance checks for key user flows.
 - [ ] TestFlight distribution.
+
+## Deferred investigation
+
+- [ ] iPhone 17 Simulator / Device Hub responsiveness issue — **Undetermined / To Confirm**. Do not block feature development; revisit only if Simulator automation or a specific task requires it.
 
 ## Later modules
 
