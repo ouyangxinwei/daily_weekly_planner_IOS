@@ -3,8 +3,7 @@ import SwiftData
 
 struct TaskListView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query(sort: \\TaskItem.createdAt, order: .reverse) private var tasks: [TaskItem]
-    @State private var newTaskTitle = ""
+    @Query(sort: \TaskItem.createdAt, order: .reverse) private var tasks: [TaskItem]
 
     var body: some View {
         NavigationStack {
@@ -52,7 +51,7 @@ struct TaskListView: View {
 
     private func addTask() {
         let nextNumber = tasks.count + 1
-        modelContext.insert(TaskItem(title: "New Task \\(nextNumber)"))
+        modelContext.insert(TaskItem(title: "New Task \(nextNumber)"))
         try? modelContext.save()
     }
 
