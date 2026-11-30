@@ -4,9 +4,9 @@
 
 ## 项目状态
 
-**当前阶段：项目骨架搭建中（MVP 尚未实现）。**
+**当前阶段：项目骨架已建立，正在进入本地 MVP 开发前的验证与完善阶段。**
 
-当前仓库先建立可持续扩展的目录、架构边界和开发文档。认证、任务 CRUD、离线同步、Realtime、多语言和自动化测试均按路线图逐步实施，不代表已经完成。
+当前仓库已建立可持续扩展的目录、架构边界和开发文档，并已在本地 Mac mini / Xcode 环境完成构建、启动和基础自动化测试。认证、完整任务 CRUD、离线同步、Realtime、多语言和完整业务 UI 测试仍未完成。
 
 ## 技术基线
 
@@ -20,16 +20,15 @@
 | 网络 | Supabase Swift SDK | 通过 Swift Package Manager 管理 |
 | 并发 | Swift Concurrency | async/await、Task、Actor |
 | 测试 | XCTest / XCUITest | 单元测试与 UI 测试 |
-| 开发工具 | macOS 14+、Xcode 15+ | 以实际 Xcode 项目设置为准 |
+| 开发工具 | macOS、Xcode | 实际版本以本地验证记录为准 |
 
-> 具体 Xcode、Swift、SDK 和依赖版本以项目文件及后续兼容性验证结果为准。
+> 当前本地验证环境：Mac mini M2（8 GB）；Xcode 27.2（Build 27B52）；iOS Simulator Runtime 27.2；测试设备为 iPhone 17 Simulator。以上为本次会话实际环境记录，不构成其他开发机器的最低要求。
 
 ## 快速开始
 
 ### 前置要求
 
-- macOS 14.0+
-- Xcode 15.0+
+- macOS 与兼容版本的 Xcode
 - iOS 17.0+ 模拟器或真机
 - Supabase 项目（接入云端功能时需要）
 
@@ -55,7 +54,7 @@ cd daily_weekly_planner_IOS
 open DailyWeeklyPlanner-iOS.xcodeproj
 ```
 
-选择 iOS 17.0+ 模拟器后运行（⌘R）。首次打开时请检查 Signing & Capabilities 中的 Team 和 Bundle Identifier。当前工程尚未在 macOS/Xcode 环境实际构建验证，首次构建结果需要记录到 Roadmap。
+选择 iOS 17.0+ 模拟器后运行（⌘R）。首次打开时请检查 Signing & Capabilities 中的 Team 和 Bundle Identifier。
 
 ## MVP 范围
 
@@ -96,6 +95,17 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 - 遵循 [Swift API Design Guidelines](https://www.swift.org/documentation/api-design-guidelines/)。
 - 不提交本地密钥、用户数据、构建产物和 Xcode 用户状态文件。
 - 每个阶段记录实现内容、验证方式、结果和未完成事项。
+- 重大实现修改前先说明方案、影响文件和风险，并取得用户明确确认。
+- 日常开发以 Build 和手动操作为主；Unit Test 在重要逻辑阶段执行，UI Test 在关键用户流程完成后执行。没有执行的测试不得标记为通过。
+
+## 最近验证记录
+
+详细记录见 [Docs/DEVELOPMENT_LOG.md](Docs/DEVELOPMENT_LOG.md)。
+
+- Xcode Build：成功（Generic iOS Simulator 与 iPhone 17 Simulator）。
+- 自动化测试：一次 `xcodebuild test` 成功；其中 1 个 Unit Test 和 1 个基础 App Launch UI Test 通过。
+- 手动交互：本次后续检查发现 Planner 的 Tab 与按钮曾无响应；重启 Simulator 后系统 App 的响应有所恢复，但启动/切换仍有明显延迟，并出现 MobileCal 意外退出提示。**手动交互问题尚未确认解决。**
+- 因此，自动化测试通过不等于 Tab 切换、任务新增/完成/删除等实际交互已验证。
 
 ## 文档
 
@@ -103,6 +113,7 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 - [开发指南](Docs/DEVELOPMENT_GUIDE.md)
 - [数据同步设计](Docs/DATA_SYNC.md)
 - [开发路线图](Docs/ROADMAP.md)
+- [开发与验证日志](Docs/DEVELOPMENT_LOG.md)
 
 ## 许可证
 
