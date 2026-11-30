@@ -223,3 +223,44 @@ tail -60 /tmp/dwp-ios-test.log
 - DeviceHub 退出后的进程检查结果尚未提供。
 - 根因：**Undetermined / To Confirm**。
 - 处理决定：暂缓 Simulator 调查，继续功能开发；阶段性手动验收改用实体 iPad。
+
+
+## 12. 实体 iPad 连接、签名与首次启动记录（2026-11-30）
+
+### 查询 Xcode 可识别的设备
+
+    xcrun xctrace list devices
+
+用途：列出 Xcode Instruments / CoreDevice 可识别的实体设备及模拟器。
+
+本次实体设备识别成功后的输出条目：
+
+    Innovative Solutions IncのiPad (26.6.2) (00008101-001155EE1E87001E)
+
+### 本次已验证的首次部署步骤
+
+1. 使用支持数据传输的 USB-C 线将 iPad 直接连接 Mac；本次第一根线未能让设备显示，更换线缆后成功。
+2. 解锁 iPad，在设备弹出“信任此电脑”提示时确认信任。
+3. 在 Finder 左侧“位置”确认设备出现。
+4. 执行 xcrun xctrace list devices，确认实体 iPad 已列出。
+5. Xcode → Window → Devices and Simulators，确认设备显示 Available。
+6. Xcode → Settings → Apple Accounts，登录 Apple Account。
+7. 项目 → TARGETS → DailyWeeklyPlanner → Signing & Capabilities，配置 Development Team；本次使用 Xcode Managed Profile 和 Apple Development 证书。
+8. 选择实体 iPad 作为运行目标并执行 Run。
+9. 如果 iPadOS 提示 Developer App Certificate is not trusted，在 iPad 打开 Settings → General → VPN & Device Management，选择对应开发者 App 证书并执行 Trust。
+10. 回到 Xcode 再次 Run；本次应用成功安装并启动。
+
+### 本次设备与项目标识
+
+- 设备：iPad（第 10 世代），型号代码 MPQ13J/A，iPadOS 26.6.2。
+- Xcode 显示设备名称：Innovative Solutions IncのiPad。
+- Bundle Identifier：com.ouyangxinwei.dailyweeklyplanner。
+- Xcode：27.2（Build 27B52）。
+
+### 常见提示的正确解释
+
+- Screen Sharing Unavailable，提示设备需要 iOS/iPadOS 27.0+：这是屏幕共享功能的版本限制，不等于无法识别设备，也不等于无法安装或运行 App。本次 iPadOS 26.6.2 仍成功部署并启动。
+- Developer App Certificate is not trusted：首次使用开发者证书时，按设备提示在 VPN & Device Management 中信任对应证书，然后重新运行。
+- Signing for ... requires a development team：在 Signing & Capabilities 中选择可用的 Development Team；本次 Apple Account 登录后配置成功。
+
+注意：不要将完整 Apple Account 邮箱、私密证书信息或凭据提交到 GitHub。不同 Xcode / iPadOS 版本的菜单文字可能略有变化。
