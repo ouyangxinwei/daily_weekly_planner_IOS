@@ -4,7 +4,8 @@
 
 - [x] Create repository README and development documents.
 - [x] Establish SwiftUI app, local model, and screen boundaries.
-- [x] Add local configuration example and ignore rules.
+- [x] Add the Xcode project with app, unit-test, and UI-test targets.
+- [x] Add local configuration example, optional local xcconfig include, and ignore rules.
 - [ ] Open and build on macOS with Xcode.
 - [ ] Run on an iOS 17+ simulator.
 - [ ] Verify project signing and bundle identifier.
