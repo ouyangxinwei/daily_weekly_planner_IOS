@@ -47,7 +47,7 @@ cd daily_weekly_planner_IOS
 3. 在本地配置文件中填写项目值。
 4. 不要提交真实密钥、Service Role Key 或其他服务端凭据。
 
-如果当前骨架尚未包含完整 Xcode 工程配置，请以 `Docs/DEVELOPMENT_GUIDE.md` 中的状态说明为准；工程文件会在骨架阶段补齐。
+项目入口文件为 `DailyWeeklyPlanner-iOS.xcodeproj`。当前尚未集成 Supabase SDK，配置文件先作为后续云端接入的准备；本地任务列表和 SwiftData 持久化骨架不依赖 Supabase 密钥。
 
 ### 打开项目
 
@@ -55,7 +55,7 @@ cd daily_weekly_planner_IOS
 open DailyWeeklyPlanner-iOS.xcodeproj
 ```
 
-选择模拟器后运行。若工程文件或依赖尚未完成，按 Roadmap 中的未完成项处理，不要把规划状态当作已验证结果。
+选择 iOS 17.0+ 模拟器后运行（⌘R）。首次打开时请检查 Signing & Capabilities 中的 Team 和 Bundle Identifier。当前工程尚未在 macOS/Xcode 环境实际构建验证，首次构建结果需要记录到 Roadmap。
 
 ## MVP 范围
 
@@ -106,4 +106,4 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 
 ## 许可证
 
-MIT（待补充正式 LICENSE 文件）。
+MIT，详见仓库根目录 `LICENSE`。
