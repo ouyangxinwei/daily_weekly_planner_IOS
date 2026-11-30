@@ -62,25 +62,31 @@ After modifying files:
 
 1. Review the complete diff.
 2. Check for accidental changes and secrets.
-3. Run relevant tests when possible.
+3. Run relevant builds/tests when appropriate and possible.
 4. Report commands executed and actual results.
 5. Update documentation when architecture, behavior, or setup changes.
 
-Do not commit, push, or delete files unless explicitly requested.
+The user has explicitly authorized direct updates to GitHub main for this project. Significant implementation changes still require an explanation of the plan and explicit user approval before implementation.
 
-## 7. Testing
+## 7. Development and Verification Strategy
 
-- Prefer small, focused changes.
-- Add or update tests for meaningful business logic.
-- Do not claim a build or test passed unless it was actually executed successfully.
-- Clearly distinguish untested changes from verified changes.
+The project follows a learning-oriented, development-first workflow. Simulator availability is not a prerequisite for routine development.
+
+- Continue design, code review, implementation, documentation, and GitHub updates even when Simulator is unavailable.
+- Build at appropriate milestones; do not require a build or simulator launch after every small documentation or code change.
+- Deploy to the user's physical iPad for milestone manual acceptance once device details, signing, and deployment setup are confirmed.
+- Unit tests: run at meaningful logic milestones or when needed, not after every small change.
+- UI tests: run after key user flows are implemented and stable enough to automate.
+- Simulator: optional diagnostic/test environment only. Do not spend routine development time repeatedly troubleshooting it.
+- If Simulator becomes unstable, record evidence and unresolved questions in Docs/DEVELOPMENT_LOG.md and Docs/COMMANDS_AND_TROUBLESHOOTING.md, then defer investigation unless it blocks a required task.
+- Never mark a test as passed unless it was actually executed successfully. Clearly distinguish build success, automated test success, and physical-device manual verification.
 
 ## 8. Unconfirmed Decisions
 
 When requirements are unclear:
 
 - Record them as "Undetermined / To Confirm".
-- Do not invent database fields, business rules, or API behavior.
+- Do not invent database fields, business rules, API behavior, device compatibility, or signing configuration.
 - Continue with independent, confirmed work where possible.
 
 ## 9. Communication
