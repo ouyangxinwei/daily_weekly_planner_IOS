@@ -1,0 +1,25 @@
+# Xcode
+.DS_Store
+build/
+DerivedData/
+*.xcuserstate
+*.xcuserdatad/
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Local configuration and secrets
+Config/Config.xcconfig
+*.p8
+*.mobileprovision
+
+# Swift Package Manager
+.build/
+.swiftpm/
+
+# Test and coverage output
+*.xccovreport
+*.xccovarchive
