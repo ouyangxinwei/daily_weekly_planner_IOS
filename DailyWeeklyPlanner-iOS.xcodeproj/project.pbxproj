@@ -68,9 +68,7 @@
 				G10000000000000000000002 /* DailyWeeklyPlanner */,
 				G10000000000000000000003 /* DailyWeeklyPlannerTests */,
 				G10000000000000000000004 /* Config */,
-				B1000000000000000000000D /* DailyWeeklyPlanner.app */,
-				B1000000000000000000000E /* DailyWeeklyPlannerTests.xctest */,
-				B1000000000000000000000F /* DailyWeeklyPlannerUITests.xctest */,
+				G20000000000000000000001 /* Products */,
 			);
 			sourceTree = "<group>";
 		};
@@ -98,17 +96,18 @@
 			);
 		};
 		G10000000000000000000004 /* Config */ = {isa = PBXGroup; path = Config; sourceTree = "<group>"; children = (); };
+		G20000000000000000000001 /* Products */ = {isa = PBXGroup; children = (B1000000000000000000000D, B1000000000000000000000E, B1000000000000000000000F,); name = Products; sourceTree = "<group>"; };
 		G10000000000000000000005 /* App */ = {isa = PBXGroup; path = App; sourceTree = "<group>"; children = (B10000000000000000000001, B10000000000000000000002,); };
 		G10000000000000000000006 /* Models */ = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (B10000000000000000000003,); };
 		G10000000000000000000007 /* Persistence */ = {isa = PBXGroup; path = Persistence; sourceTree = "<group>"; children = (B10000000000000000000004,); };
 		G10000000000000000000008 /* ViewModels */ = {isa = PBXGroup; path = ViewModels; sourceTree = "<group>"; children = (B10000000000000000000005,); };
-		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B1000000000000000000000E0, B1000000000000000000000E1,); };
+		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B20000000000000000000001, B20000000000000000000002,); };
 		G1000000000000000000000A /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (B10000000000000000000009,); };
 		G1000000000000000000000B /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (B1000000000000000000000A,); };
 		G1000000000000000000000C /* UnitTests */ = {isa = PBXGroup; path = UnitTests; sourceTree = "<group>"; children = (B1000000000000000000000B,); };
 		G1000000000000000000000D0 /* UITests */ = {isa = PBXGroup; path = UITests; sourceTree = "<group>"; children = (B1000000000000000000000C,); };
-		B1000000000000000000000E0 /* TaskViews */ = {isa = PBXGroup; path = Tasks; sourceTree = "<group>"; children = (B10000000000000000000007,); };
-		B1000000000000000000000E1 /* Components */ = {isa = PBXGroup; path = Components; sourceTree = "<group>"; children = (B10000000000000000000008,); };
+		B20000000000000000000001 /* TaskViews */ = {isa = PBXGroup; path = Tasks; sourceTree = "<group>"; children = (B10000000000000000000007,); };
+		B20000000000000000000002 /* Components */ = {isa = PBXGroup; path = Components; sourceTree = "<group>"; children = (B10000000000000000000008,); };
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -165,7 +164,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (en, Base,);
 			mainGroup = G10000000000000000000001;
-			productRefGroup = G1000000000000000000000F0;
+			productRefGroup = G20000000000000000000001;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (E10000000000000000000001, E10000000000000000000002, E10000000000000000000003,);
