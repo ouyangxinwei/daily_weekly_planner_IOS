@@ -23,8 +23,9 @@ The current Web version at this baseline is the product reference for the iOS pr
 - [x] Build on Mac mini with Xcode (Generic iOS Simulator and iPhone 17 Simulator).
 - [x] Install and launch on an iOS Simulator.
 - [x] Define a development-first workflow that does not depend on routine Simulator availability.
-- [ ] Confirm stable manual interaction on the intended physical iPad.
-- [ ] Confirm iPad model/iPadOS version and verify project signing/deployment on that device.
+- [ ] Confirm stable manual interaction on the intended physical iPad (10th generation, MPQ13J/A, iPadOS 26.6.2).
+- [x] Confirm physical test device: iPad (10th generation), model MPQ13J/A, iPadOS 26.6.2.
+- [ ] Connect iPad, verify Xcode device recognition, configure signing, and install the app.
 
 ## Phase 1 — Web/Supabase contract discovery
 
