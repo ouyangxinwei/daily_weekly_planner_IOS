@@ -12,8 +12,9 @@ The project must be opened with `DailyWeeklyPlanner-iOS.xcodeproj`. Verify the s
 ## Configuration
 
 1. Copy `Config/Config.example.xcconfig` to `Config/Config.xcconfig`.
-2. Fill in the Supabase project URL and public anon/publishable key when cloud integration is introduced.
-3. Keep the local file untracked. Never embed a Supabase Service Role key in an iOS app.
+2. The app target already uses `Config/Project.xcconfig`, which optionally includes the local file.
+3. Fill in the Supabase project URL and public anon/publishable key when cloud integration is introduced.
+4. Keep the local file untracked. Never embed a Supabase Service Role key in an iOS app.
 
 ## Workflow
 
