@@ -132,3 +132,16 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 ## 许可证
 
 MIT，详见仓库根目录 `LICENSE`。
+
+
+## 最新进展（2026-11-30：实体 iPad 首次运行成功）
+
+- 已通过支持数据传输的 USB-C 线连接 Mac mini；更换数据线后 Finder 和 Xcode 均识别设备，用户在 iPad 上点击了“信任此电脑”。
+- Xcode Devices and Simulators 显示实体设备为 Available：iPad (10th generation)，iPadOS 26.6.2。
+- Xcode Apple Accounts 已登录 Apple Account；项目已选择个人开发 Team，并生成 Xcode Managed Profile 与 Apple Development 签名证书。
+- 首次启动时，iPad 提示开发者 App 证书未受信任。用户在 iPad 的 Settings → General → VPN & Device Management 中信任该开发者证书后，应用成功打开。
+- 用户确认 Planner 已在实体 iPad 上打开，实际操作不卡顿。此为本次手动观察结果，不代表所有业务流程均已验收。
+- Xcode 的 Screen Sharing 提示要求 iPadOS 27.0 或以上；这只影响屏幕共享功能，本次并未阻止应用安装和启动。
+- 两项 iPad 界面配置 Issue（全部屏幕方向、Launch Screen 配置）仍待单独检查；当前未记录为已修复。
+
+恢复开发时请先阅读 HANDOFF.md，再按其中步骤同步本地 main 并继续。
