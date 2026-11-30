@@ -23,3 +23,6 @@ Config/Config.xcconfig
 # Test and coverage output
 *.xccovreport
 *.xccovarchive
+
+# Local Xcode workspace generated on this machine
+DailyWeeklyPlanner-iOS.xcodeproj/project.xcworkspace/contents.xcworkspacedata
