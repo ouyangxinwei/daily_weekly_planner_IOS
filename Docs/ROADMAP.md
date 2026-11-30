@@ -14,15 +14,16 @@ The current Web version at this baseline is the product reference for the iOS pr
 - If a later Web revision changes database tables, columns, relationships, ownership, deletion semantics, or synchronization contracts, pause that specific integration decision and discuss the impact and migration/compatibility approach before changing iOS.
 - Until such a change actually occurs, continue designing and implementing against the confirmed current Web behavior and data contract. Verify the live schema before implementing or changing remote data access; this baseline commit is a product/version reference, not a substitute for schema inspection.
 
-## Phase 0 — Project skeleton
+## Phase 0 — Project skeleton and local environment verification
 
 - [x] Create repository README and development documents.
 - [x] Establish SwiftUI app, local model, and screen boundaries.
 - [x] Add the Xcode project with app, unit-test, and UI-test targets.
 - [x] Add local configuration example, optional local xcconfig include, and ignore rules.
-- [ ] Open and build on macOS with Xcode.
-- [ ] Run on an iOS 17+ simulator.
-- [ ] Verify project signing and bundle identifier.
+- [x] Build on Mac mini with Xcode (Generic iOS Simulator and iPhone 17 Simulator).
+- [x] Install and launch on an iOS Simulator.
+- [ ] Confirm stable manual interaction on the Simulator (tabs and task actions); currently under investigation.
+- [ ] Verify project signing on the intended deployment device.
 
 ## Phase 1 — Web/Supabase contract discovery
 
@@ -55,7 +56,7 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 - [ ] Chinese, English, and Japanese localization.
 - [ ] Accessibility and Human Interface Guidelines review.
-- [ ] Unit/UI test coverage and release configuration.
+- [ ] Expand unit/UI test coverage for completed business flows and resolve outstanding manual interaction issue.
 - [ ] TestFlight distribution.
 
 ## Later modules
