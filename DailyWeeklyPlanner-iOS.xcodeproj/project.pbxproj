@@ -102,8 +102,9 @@
 		G10000000000000000000006 /* Models */ = {isa = PBXGroup; path = Models; sourceTree = "<group>"; children = (B10000000000000000000003,); };
 		G10000000000000000000007 /* Persistence */ = {isa = PBXGroup; path = Persistence; sourceTree = "<group>"; children = (B10000000000000000000004,); };
 		G10000000000000000000008 /* ViewModels */ = {isa = PBXGroup; path = ViewModels; sourceTree = "<group>"; children = (B10000000000000000000005,); };
-		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B20000000000000000000001, B20000000000000000000002,); };
-		G1000000000000000000000A /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (B10000000000000000000009,); };
+		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B10000000000000000000006, B20000000000000000000001, B20000000000000000000002,); };
+		G1000000000000000000000A /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (G1000000000000000000000E,); };
+		G1000000000000000000000E /* Sync */ = {isa = PBXGroup; path = Sync; sourceTree = "<group>"; children = (B10000000000000000000009,); };
 		G1000000000000000000000B /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (B1000000000000000000000A,); };
 		G1000000000000000000000C /* UnitTests */ = {isa = PBXGroup; path = UnitTests; sourceTree = "<group>"; children = (B1000000000000000000000B,); };
 		G1000000000000000000000D0 /* UITests */ = {isa = PBXGroup; path = UITests; sourceTree = "<group>"; children = (B1000000000000000000000C,); };
