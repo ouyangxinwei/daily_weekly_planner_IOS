@@ -1,0 +1,126 @@
+# Handoff — Daily Weekly Planner iOS
+
+**Last updated:** 2026-11-30  
+**Repository:** https://github.com/ouyangxinwei/daily_weekly_planner_IOS  
+**Branch:** main
+
+This file is the restart point for the next development session. Read it before making changes.
+
+## 1. First read on resumption
+
+Read these files in order:
+
+1. README.md — project overview and current product baseline.
+2. AGENTS.md — collaboration, architecture, safety, and approval rules.
+3. HANDOFF.md — this restart note.
+4. Docs/ROADMAP.md — current milestones and remaining work.
+5. Docs/DEVELOPMENT_GUIDE.md — local environment and verification workflow.
+6. Docs/DEVELOPMENT_LOG.md — actual build/test/device history.
+7. Docs/COMMANDS_AND_TROUBLESHOOTING.md — commands and known environment issues.
+
+## 2. Current confirmed state
+
+### Repository and workflow
+- Repository: ouyangxinwei/daily_weekly_planner_IOS
+- Work directly on main; this learning project does not use routine feature branches or pull requests.
+- The user has authorized direct GitHub main updates.
+- Explain significant implementation changes and obtain explicit user approval before coding them.
+- Keep the user informed of exact changed files, commit IDs, verification performed, and remaining issues.
+- Do not use Codex for development.
+- Development-first: Simulator availability is not a prerequisite. Do not repeatedly troubleshoot Simulator unless a concrete task requires it.
+- At milestone acceptance points, deploy to the user's physical iPad for manual testing.
+- Unit Tests are run at meaningful logic milestones or when needed; UI Tests after key flows are implemented and stable. Do not run every suite after every small change.
+- Distinguish code review, Build, Unit Test, UI Test, Simulator behavior, and physical-device manual testing accurately.
+
+### Local development environment
+- Host: Mac mini M2, 8 GB RAM.
+- Xcode: 27.2 (Build 27B52).
+- Project: DailyWeeklyPlanner-iOS.xcodeproj
+- Scheme / app target: DailyWeeklyPlanner
+- Bundle Identifier: com.ouyangxinwei.dailyweeklyplanner
+- Minimum deployment target: iOS 17.0.
+- App architecture: Swift + SwiftUI + SwiftData; Supabase integration is planned, not yet complete.
+
+### Physical iPad — deployment succeeded
+- Device: iPad (10th generation), model code MPQ13J/A.
+- OS: iPadOS 26.6.2.
+- Xcode device label: Innovative Solutions IncのiPad.
+- Device UDID: 00008101-001155EE1E87001E.
+- Xcode Devices and Simulators showed device as Available.
+- A data-capable USB-C cable was required; replacing the initial cable resolved the connection issue.
+- User accepted “Trust This Computer” on the iPad.
+- Apple Account login in Xcode → Settings → Apple Accounts succeeded.
+- Signing was configured in TARGETS → DailyWeeklyPlanner → Signing & Capabilities using a Development Team, Xcode Managed Profile, and Apple Development certificate.
+- First launch was blocked because the Developer App certificate was not trusted. User trusted it in iPad Settings → General → VPN & Device Management.
+- Planner then successfully opened on the physical iPad. User explicitly reported that it was not laggy during use.
+- This confirms installation and launch, plus the user's initial smoothness observation. It does not confirm every task workflow or all tab interactions.
+
+### Non-blocking screen-sharing limitation
+Xcode displayed:
+“Screen Sharing Unavailable — ... must be running iOS 27.0 or above to screen share with this Mac.”
+
+The iPad is on iPadOS 26.6.2. This is a screen-sharing feature limitation only; it did not prevent device recognition, installation, or launch. Do not recommend upgrading iPadOS merely to remove this screen-sharing message.
+
+## 3. Next work — recommended order
+
+1. Resume by checking the local Git working tree before syncing; preserve any uncommitted work.
+2. Pull the latest origin/main after confirming the local state.
+3. Review the two Xcode interface configuration Issues that appeared during the first physical-device run:
+   - “All interface orientations must be supported unless the app requires full screen.”
+   - “A launch configuration or launch storyboard or xib must be provided unless the app requires full screen.”
+4. Inspect project settings and current app configuration, then propose the smallest correct fix. Do not set “Requires Full Screen” merely to silence the messages. Obtain user approval before significant implementation/configuration changes.
+5. Continue the MVP feature work after resolving or explicitly deferring those issues. The app skeleton exists, but authentication, complete task CRUD, offline sync, Realtime, localization, and full interaction tests remain incomplete.
+6. At the next feature milestone, deploy to the physical iPad and manually verify the relevant user flow.
+
+## 4. Simulator status
+
+- iPhone 17 Simulator (iOS 27.2) previously built, installed, and launched the app.
+- One Unit Test and one launch-only UI Test passed in a previous xcodebuild test run.
+- Later Simulator manual interaction was unresponsive/slow; system apps were also slow and MobileCal showed an unexpected-termination alert.
+- Root cause remains Undetermined / To Confirm.
+- The user chose to defer Simulator investigation. It must not block normal development.
+- The previous UI Test only checked app launch; it did not test tabs or task actions.
+
+## 5. Immediate local resume commands
+
+Open Terminal and go to the project:
+
+    cd ~/Projects/daily_weekly_planner_IOS
+    git status --short --branch
+
+Inspect the output before pulling. If there are local changes, do not overwrite or discard them; review and preserve them first. If the working tree is clean, sync:
+
+    git pull origin main
+
+Open the project:
+
+    open DailyWeeklyPlanner-iOS.xcodeproj
+
+To confirm the connected physical device when needed:
+
+    xcrun xctrace list devices
+
+Expected physical-device entry includes:
+Innovative Solutions IncのiPad (26.6.2) (00008101-001155EE1E87001E)
+
+No need to open Simulator for routine development.
+
+## 6. Open questions / to confirm
+
+- Inspect and resolve the two Xcode interface configuration Issues listed above.
+- Confirm whether the iPad Developer Mode remains On if Xcode later requests it; user believes it is currently On based on prior development use.
+- Perform real-device manual acceptance for tab switching and task create/complete/delete when those flows are ready.
+- Supabase schema, authentication, RLS, sync conflict policy, and remote API contract remain to be confirmed before implementing cloud data access.
+- Simulator / Device Hub root cause remains deferred and undetermined.
+
+## 7. Documentation updated on 2026-11-30
+
+The latest physical-device deployment outcome is recorded in:
+- README.md
+- Docs/DEVELOPMENT_GUIDE.md
+- Docs/ROADMAP.md
+- Docs/DEVELOPMENT_LOG.md
+- Docs/COMMANDS_AND_TROUBLESHOOTING.md
+- This new HANDOFF.md
+
+See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
