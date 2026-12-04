@@ -199,3 +199,31 @@ The user explicitly chose to prioritize learning and feature development over re
 - 认证提供方、API 契约、Session 安全存储 / 刷新 / 过期、用户名大小写规则、登录限流策略仍待确认。
 - 本次仅修改 Markdown 文档；未修改 Swift / Xcode 项目文件，未执行 Build、Unit Test 或 UI Test。
 - 登录页面 SwiftUI 实现与认证接入尚未开始。
+
+
+## 2026-12-04 — SwiftUI 登录页面初版与现有 Web RPC 接入
+
+### 已实现
+
+- 新增 DailyWeeklyPlanner/Views/LoginView.swift：统一登录页面、用户名/密码输入、密码显示切换、语言选择、加载状态和错误提示。
+- 新增 DailyWeeklyPlanner/ViewModels/LoginViewModel.swift：表单校验、重复提交保护、中文/日语/英语文案、语言偏好持久化。
+- 新增 DailyWeeklyPlanner/Services/PlannerAuthenticationService.swift：通过 URLSession 调用现有 POST /rest/v1/rpc/planner_login。
+- 更新 DailyWeeklyPlanner/App/DailyWeeklyPlannerApp.swift：未登录时显示登录页，认证成功后进入现有 Planner 主界面。
+- 更新 Xcode project source references，确保新增 Swift 文件纳入 App target。
+- 登录状态仅保存在内存中；因为现有 RPC 只返回 Boolean，没有 JWT / Session Token，所以 App 重启后需要重新登录。
+- 密码不保存到 UserDefaults / SwiftData / 日志，并在请求完成后清空。
+- 未修改 Web 仓库、数据库函数或 Supabase Schema。
+
+### 配置与验证
+
+- 需要本地 Config/Config.xcconfig 提供 Supabase URL 和 anon/publishable key；不能使用 Service Role Key。
+- 本次通过 GitHub 检查代码与更新项目文件；没有访问用户 Mac mini 的本地工作区。
+- **未执行 Xcode Build、Unit Test、UI Test 或实体 iPad 测试。**
+- 账号 oooo 是当前 Web 仓库 SQL 中唯一被函数逻辑放行的用户名；线上数据库当前是否与仓库 SQL 一致仍待实际登录验证。
+
+### 下一步
+
+1. 用户在 Mac mini 同步 main。
+2. 检查本地配置并执行 Xcode Build。
+3. 在实体 iPad 上分别验证登录成功、认证失败和网络异常。
+4. 暂不设计持久登录；等待后端可提供安全 Session / Token 的方案再决定。
