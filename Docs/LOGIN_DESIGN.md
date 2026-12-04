@@ -187,23 +187,17 @@ Implementation should follow the repository workflow: explain affected files and
 - The current SQL in the Web repository contains an explicit restriction to username oooo. This confirms the checked-in SQL logic, not the current live database state.
 - The function returns only true or false; it does not issue a JWT or application session token.
 
-### Initial iOS behavior
+### Earlier RPC-connected implementation (superseded as the current default)
 
-- LoginView renders the unified login form and language selector.
-- LoginViewModel handles required-field validation, loading state, duplicate-submit prevention, localized messages, and remembered language preference.
-- PlannerAuthenticationService sends the request to the existing RPC using the configured Supabase URL and anon/publishable key.
-- On success, the app enters the existing Planner screen. Authentication state is in memory only; the app asks the user to sign in again after a full restart.
-- The password is not persisted in UserDefaults or SwiftData and is cleared after the request completes.
-- No Web backend or database changes are part of this implementation.
+The first implementation called PlannerAuthenticationService directly. That implementation is retained for later cloud activation, but it is no longer the default. See **Current development mode** above and the reactivation checklist in Section 13.
 
-### Acceptance still pending
+### Cloud acceptance — deferred
 
-- Configure local Config/Config.xcconfig with the correct project URL and anon/publishable key.
-- Build on the user's Mac mini.
-- Test a successful sign-in with the existing Web account oooo and a rejected credential.
-- Test network/service error presentation.
-- Deploy to the physical iPad for manual acceptance.
-- Decide on a secure persistent-session design only after the backend provides or agrees on a suitable session/token contract.
+- Configure local Config/Config.xcconfig only when cloud authentication is resumed.
+- Switch the default implementation to PlannerAuthenticationService and restore required-field validation.
+- Verify successful/rejected credentials and network/service errors against the live backend.
+- Decide on a secure persistent-session design only after a suitable session/token contract is agreed.
+- Deploy to the physical iPad for manual acceptance at that milestone.
 
 
 ## 13. Deferred cloud connection and reactivation checklist
