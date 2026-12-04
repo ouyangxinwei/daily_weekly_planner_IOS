@@ -178,3 +178,31 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Do not configure Supabase now. Cloud database access, RLS/user scoping, secure session/token, and sync are later work.
 - This bypass is development-only and must be replaced before production release.
 - Local Build and device acceptance of this latest change are pending.
+
+
+## 11. Current pause point — Planner main page (2026-12-04)
+
+### Confirmed latest status
+- The user pulled the latest login-mode fix and confirmed that sign-in succeeds in the iOS Simulator and the Planner page is displayed.
+- The current default remains `DevelopmentAuthenticationService`: empty or arbitrary credentials enter Planner without network access or credential verification.
+- The login UI and the future authentication service/RPC connection point remain in place.
+- Supabase/cloud database configuration and integration remain intentionally deferred.
+- The current main-page design proposal has been prepared in the ChatGPT conversation as **“Planner 主页面设计方案 Draft 1.0”**. It has not yet been approved as a final design baseline or committed as a standalone design document.
+- Five design decisions remain unconfirmed: default landing view (Today / Week / last view), week start day, iPad layout, whether plan time is optional, and whether archive/trash are included in the first version.
+- No Planner main-page feature code has been started in this phase. Do not assume that the design choices have been finalized.
+
+### Next action when resuming
+1. Read the restart documents in Section 1, especially this file and the latest entries in `Docs/DEVELOPMENT_LOG.md`.
+2. On the Mac mini, run `cd ~/Projects/daily_weekly_planner_IOS` and `git status --short --branch`. Preserve any local changes.
+3. If the working tree is clean, run `git pull origin main`; then open `DailyWeeklyPlanner-iOS.xcodeproj`.
+4. Resume from **Planner main-page design confirmation**, not from cloud integration. Review the Draft 1.0 proposal in the 2026-12-04 ChatGPT conversation, confirm or revise the five open decisions, and only then prepare the implementation proposal.
+5. Before changing code, explain the intended approach, files, and risks; obtain the user's approval for substantial changes. Continue with small steps and direct updates to `main`.
+6. At an appropriate milestone, manually verify the feature on the physical iPad. Simulator troubleshooting is not a prerequisite.
+
+### Suggested message to restart the work
+“继续 daily_weekly_planner_IOS。请先阅读 GitHub main 中最新的 HANDOFF.md、ROADMAP.md 和 DEVELOPMENT_LOG.md，按记录恢复进度。当前登录已在模拟器成功进入 Planner；下一步从 Planner 主页面设计确认开始，不要接入云数据库，也不要直接修改代码。先继续确认尚未决定的设计项目。”
+
+### Verification boundary
+- Confirmed by the user: latest development login successfully enters and displays the Planner page in Simulator.
+- This confirms the login-to-Planner navigation in that run. It does not establish that task CRUD, category management, persistence, cloud access, or all other interactions are implemented.
+- Do not claim that the latest changes were independently built or tested on the assistant's side.
