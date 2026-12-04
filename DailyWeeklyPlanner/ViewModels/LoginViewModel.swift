@@ -54,8 +54,8 @@ final class LoginViewModel {
         }
     }
 
-    init(authenticationService: any PlannerAuthenticating = DevelopmentAuthenticationService()) {
-        self.authenticationService = authenticationService
+    init(authenticationService: (any PlannerAuthenticating)? = nil) {
+        self.authenticationService = authenticationService ?? DevelopmentAuthenticationService()
 
         if let savedLanguage = UserDefaults.standard.string(forKey: Self.languagePreferenceKey),
            let language = AppLanguage(rawValue: savedLanguage) {
