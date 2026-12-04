@@ -114,10 +114,10 @@ final class LoginViewModel {
 }
 
 struct LoginStrings {
-    let language: AppLanguage
+    let appLanguage: AppLanguage
 
     var welcome: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "欢迎回来"
         case .japanese: return "おかえりなさい"
         case .english: return "Welcome Back"
@@ -125,7 +125,7 @@ struct LoginStrings {
     }
 
     var description: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "登录后继续你的个人计划"
         case .japanese: return "ログインして自分のプランを続けましょう"
         case .english: return "Sign in to continue to your personal planner"
@@ -133,7 +133,7 @@ struct LoginStrings {
     }
 
     var username: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "用户名"
         case .japanese: return "ユーザー名"
         case .english: return "Username"
@@ -141,7 +141,7 @@ struct LoginStrings {
     }
 
     var usernamePlaceholder: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "请输入用户名"
         case .japanese: return "ユーザー名を入力してください"
         case .english: return "Enter username"
@@ -149,7 +149,7 @@ struct LoginStrings {
     }
 
     var password: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "密码"
         case .japanese: return "パスワード"
         case .english: return "Password"
@@ -157,7 +157,7 @@ struct LoginStrings {
     }
 
     var passwordPlaceholder: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "请输入密码"
         case .japanese: return "パスワードを入力してください"
         case .english: return "Enter password"
@@ -165,7 +165,7 @@ struct LoginStrings {
     }
 
     var signIn: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "登录"
         case .japanese: return "ログイン"
         case .english: return "Sign In"
@@ -173,7 +173,7 @@ struct LoginStrings {
     }
 
     var language: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "语言"
         case .japanese: return "言語"
         case .english: return "Language"
@@ -181,7 +181,7 @@ struct LoginStrings {
     }
 
     var footer: String {
-        switch language {
+        switch appLanguage {
         case .chinese: return "慢慢计划 · 每一天都值得认真安排"
         case .japanese: return "慢慢計画 · 毎日を大切に計画しましょう"
         case .english: return "Daily Weekly Planner"
@@ -189,7 +189,7 @@ struct LoginStrings {
     }
 
     func message(for message: LoginMessage) -> String {
-        switch (language, message) {
+        switch (appLanguage, message) {
         case (.chinese, .usernameRequired): return "请输入用户名。"
         case (.japanese, .usernameRequired): return "ユーザー名を入力してください。"
         case (.english, .usernameRequired): return "Please enter your username."
