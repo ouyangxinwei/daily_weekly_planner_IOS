@@ -18,7 +18,7 @@
 | 最低系统版本 | iOS 17.0 | 使用现代 SwiftUI / Observation 能力 |
 | 本地持久化 | SwiftData | 离线优先的本地数据源 |
 | 云端 | Supabase PostgreSQL | 与 Web 端共享实例 |
-| 认证 | 待与 Web / Supabase 契约确认 | 登录界面已确定为 username/password；认证提供方、用户名映射和 Session 方案待确认 |
+| 认证 | Web 自定义 Supabase REST RPC | 使用 POST /rest/v1/rpc/planner_login；当前函数返回 Boolean，不提供 Session Token。iOS 初版仅在内存保持登录状态，安全持久 Session 待设计 |
 | 网络 | Supabase Swift SDK | 通过 Swift Package Manager 管理 |
 | 并发 | Swift Concurrency | async/await、Task、Actor |
 | 测试 | XCTest / XCUITest | 单元测试与 UI 测试 |
@@ -67,7 +67,7 @@ open DailyWeeklyPlanner-iOS.xcodeproj
 
 ## MVP 范围
 
-1. 用户认证：统一登录界面使用 username/password；后端认证方式、用户名与 Supabase Auth 的映射及 Session 持久化待确认。
+1. 用户认证：统一登录界面使用 username/password；初版调用 Web 现有 planner_login RPC。当前仓库 SQL 限制账号为 oooo；线上数据库状态仍需核实。
 2. 任务管理：创建、编辑、删除、完成状态和优先级。
 3. 数据同步：与 Web 端约定的 tasks 数据契约双向同步。
 4. 离线支持：本地优先写入，网络恢复后同步。
@@ -150,3 +150,13 @@ MIT，详见仓库根目录 `LICENSE`。
 - 两项 iPad 界面配置 Issue（全部屏幕方向、Launch Screen 配置）仍待单独检查；当前未记录为已修复。
 
 恢复开发时请先阅读 [Docs/README.md](Docs/README.md) 和根目录 [HANDOFF.md](HANDOFF.md)，再按 HANDOFF 中步骤同步本地 main 并继续。
+
+
+## 最新进展（2026-12-04：登录页面初版已实现）
+
+- 新增 SwiftUI 统一登录页面，支持中文、日本语、English；用户主动选择的语言保存在本地，下次启动恢复。
+- 登录请求通过 URLSession 调用现有 planner_login RPC，不使用 Supabase Auth，也不修改 Web 后端。
+- 登录成功后进入现有 Planner 主界面；由于 RPC 只返回 Boolean，当前登录状态仅保存在 App 运行内存中，重新启动 App 需要再次登录。
+- 密码不会写入 UserDefaults、SwiftData 或日志；请求完成后清空密码输入。
+- 当前实现已提交 GitHub；尚未在用户 Mac mini 上执行 Xcode Build，也未进行实体 iPad 登录验收。
+- 登录前需要在本地 Config/Config.xcconfig 配置 Supabase URL 和 anon/publishable key；不得使用 Service Role Key。
