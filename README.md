@@ -18,7 +18,7 @@
 | 最低系统版本 | iOS 17.0 | 使用现代 SwiftUI / Observation 能力 |
 | 本地持久化 | SwiftData | 离线优先的本地数据源 |
 | 云端 | Supabase PostgreSQL | 与 Web 端共享实例 |
-| 认证 | Web 自定义 Supabase REST RPC | 使用 POST /rest/v1/rpc/planner_login；当前函数返回 Boolean，不提供 Session Token。iOS 初版仅在内存保持登录状态，安全持久 Session 待设计 |
+| 认证 | 可替换的认证服务接口 | 当前默认使用本地 DevelopmentAuthenticationService，免账号验证进入 Planner；保留 Web planner_login RPC 实现，云端连接稍后启用 |
 | 网络 | Supabase Swift SDK | 通过 Swift Package Manager 管理 |
 | 并发 | Swift Concurrency | async/await、Task、Actor |
 | 测试 | XCTest / XCUITest | 单元测试与 UI 测试 |
@@ -48,14 +48,13 @@ git clone https://github.com/ouyangxinwei/daily_weekly_planner_IOS.git
 cd daily_weekly_planner_IOS
 ```
 
-### 配置 Supabase
+### 云端连接（暂缓）
 
-1. 在 Supabase Dashboard 获取 Project URL 和 anon/publishable key。
-2. 复制 `Config/Config.example.xcconfig` 为本地 `Config/Config.xcconfig`。
-3. 在本地配置文件中填写项目值。
-4. 不要提交真实密钥、Service Role Key 或其他服务端凭据。
+当前开发阶段不需要配置 Supabase。登录页面使用本地开发模式，点击登录即可进入 Planner，不检查用户名/密码，也不会发起网络请求。
 
-项目入口文件为 `DailyWeeklyPlanner-iOS.xcodeproj`。当前尚未集成 Supabase SDK，配置文件先作为后续云端接入的准备；本地任务列表和 SwiftData 持久化骨架不依赖 Supabase 密钥。
+后续启用云端认证和数据库时，再从 Supabase Dashboard 获取 Project URL 与 anon/publishable key，复制 `Config/Config.example.xcconfig` 为本地 `Config/Config.xcconfig` 并填写。该文件已被 `.gitignore` 忽略。不得在 iOS 客户端使用 Service Role Key，也不得提交真实密钥。
+
+项目保留 `PlannerAuthenticating` 接口和 `PlannerAuthenticationService` RPC 实现，供后续接入现有 `planner_login`。当前默认实现是 `DevelopmentAuthenticationService`。此免验证模式仅用于开发，不能用于正式发布。
 
 ### 打开项目
 
@@ -67,7 +66,7 @@ open DailyWeeklyPlanner-iOS.xcodeproj
 
 ## MVP 范围
 
-1. 用户认证：统一登录界面使用 username/password；初版调用 Web 现有 planner_login RPC。当前仓库 SQL 限制账号为 oooo；线上数据库状态仍需核实。
+1. 登录入口：统一登录界面保留 username/password；当前开发阶段免验证进入 Planner。后续再启用 Web 现有 planner_login RPC，并核实线上数据库与 Session 安全方案。
 2. 任务管理：创建、编辑、删除、完成状态和优先级。
 3. 数据同步：与 Web 端约定的 tasks 数据契约双向同步。
 4. 离线支持：本地优先写入，网络恢复后同步。
@@ -160,3 +159,12 @@ MIT，详见仓库根目录 `LICENSE`。
 - 密码不会写入 UserDefaults、SwiftData 或日志；请求完成后清空密码输入。
 - 当前实现已提交 GitHub；尚未在用户 Mac mini 上执行 Xcode Build，也未进行实体 iPad 登录验收。
 - 登录前需要在本地 Config/Config.xcconfig 配置 Supabase URL 和 anon/publishable key；不得使用 Service Role Key。
+
+
+## 最新进展（2026-12-04：切换为本地免验证开发模式）
+
+- 用户确认暂时不需要账号验证，优先推进 Planner 本地功能开发。
+- 登录界面继续保留；点击登录即可进入 Planner，用户名和密码可以留空。
+- 保留 `PlannerAuthenticating` 接口及 `PlannerAuthenticationService` 的 Web RPC 实现，当前默认使用不访问网络的 `DevelopmentAuthenticationService`。
+- Supabase 配置、云数据库连接、认证 Session 和同步暂缓，待后续阶段补齐。
+- 该免验证模式仅限开发，正式发布前必须切换为真实认证并落实用户授权。
