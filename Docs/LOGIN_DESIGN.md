@@ -10,6 +10,18 @@ Define the first version of the Daily Weekly Planner iOS login experience. This 
 
 The original Web project, `daily_weekly_planner`, is the product reference. The iOS client uses a single unified login screen rather than reproducing the Web entry-mode chooser.
 
+## Current development mode — 2026-12-04
+
+**Current default: local development login bypass.** The login screen remains in place, but pressing Sign In enters the Planner without checking the username or password and without contacting Supabase. Empty fields are also accepted in this temporary mode. This is intentional so local UI and Planner feature development can continue before cloud services are configured.
+
+The integration boundary is retained:
+- `PlannerAuthenticating` is the interface used by `LoginViewModel`.
+- `DevelopmentAuthenticationService` is the current default and accepts all input without network access.
+- `PlannerAuthenticationService` remains implemented for the existing `planner_login` RPC, but is not the active default.
+- When cloud authentication is ready, switch the injected implementation to `PlannerAuthenticationService`, then configure and verify the Supabase URL/key and backend contract.
+
+This bypass is for development only. It does not authenticate a real user, establish a server session, prove identity, or provide production data authorization. Do not release this bypass as a production authentication mechanism. Cloud database access and data synchronization are deferred; no Supabase configuration is required for the current local development flow.
+
 ## 2. Confirmed decisions
 
 | Item | Confirmed decision |
@@ -77,7 +89,7 @@ All user-visible login-screen text must be localized. Avoid embedding language-s
 ### Username
 
 - Accept user-entered text; do not prefill a sample or default account.
-- Treat an empty or whitespace-only value as missing.
+- **Future cloud-authentication behavior:** treat an empty or whitespace-only value as missing. This validation is currently bypassed by DevelopmentAuthenticationService.
 - Do not silently change the user's account identifier beyond any normalization rule confirmed by the authentication contract.
 
 ### Password
@@ -89,7 +101,7 @@ All user-visible login-screen text must be localized. Avoid embedding language-s
 
 ### Sign-in action
 
-- Validate required fields before starting an authentication request.
+- **Future cloud-authentication behavior:** validate required fields before starting an authentication request. Current development mode intentionally skips credential and required-field validation.
 - Display a loading state while the request is in progress.
 - Prevent duplicate submissions during the loading state.
 - On success, transition to the authenticated app area.
@@ -160,7 +172,7 @@ The screen-level decisions in Sections 2–8 are the approved design baseline. B
 
 Implementation should follow the repository workflow: explain affected files and risks before substantial code changes, then implement incrementally, build at an appropriate milestone, and perform manual acceptance on the user's physical iPad when the login flow is ready.
 
-**Current status:** Design documented; SwiftUI implementation and authentication integration have not started.
+**Current status:** SwiftUI login screen is implemented. Local development bypass is active; the real Web RPC integration is retained but inactive. Supabase configuration, cloud database access, secure session, and physical iPad acceptance of this updated flow remain pending.
 
 
 ## 12. Verified Web authentication contract and initial iOS implementation
@@ -192,3 +204,17 @@ Implementation should follow the repository workflow: explain affected files and
 - Test network/service error presentation.
 - Deploy to the physical iPad for manual acceptance.
 - Decide on a secure persistent-session design only after the backend provides or agrees on a suitable session/token contract.
+
+
+## 13. Deferred cloud connection and reactivation checklist
+
+Cloud connection is intentionally deferred while the local Planner features are developed. When resuming it:
+
+1. Confirm the live Supabase project URL, public anon/publishable key, RPC availability, and current database function behavior.
+2. Confirm the username/password contract and decide whether the existing Boolean-only RPC is sufficient or a secure session/token API is needed.
+3. Configure the ignored local `Config/Config.xcconfig`; never place a Service Role Key in the iOS app.
+4. Change the default injected service from `DevelopmentAuthenticationService` to `PlannerAuthenticationService`.
+5. Restore required-field validation and test success, rejection, network failure, and session behavior.
+6. Design cloud data access, user scoping/RLS, and sync separately before enabling remote personal data.
+
+Until these steps are completed, use local SwiftData and local development behavior only.
