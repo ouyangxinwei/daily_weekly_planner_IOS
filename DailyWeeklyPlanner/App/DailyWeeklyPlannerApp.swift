@@ -4,6 +4,7 @@ import SwiftData
 @main
 struct DailyWeeklyPlannerApp: App {
     private let modelContainer: ModelContainer
+    @State private var loginViewModel = LoginViewModel()
 
     init() {
         do {
@@ -15,8 +16,15 @@ struct DailyWeeklyPlannerApp: App {
 
     var body: some Scene {
         WindowGroup {
-            MainTabView()
+            Group {
+                if loginViewModel.isAuthenticated {
+                    MainTabView()
+                } else {
+                    LoginView(viewModel: loginViewModel)
+                }
+            }
+            .environment(\.locale, loginViewModel.language.locale)
+            .modelContainer(modelContainer)
         }
-        .modelContainer(modelContainer)
     }
 }
