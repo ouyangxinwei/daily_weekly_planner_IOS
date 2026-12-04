@@ -227,3 +227,33 @@ The user explicitly chose to prioritize learning and feature development over re
 2. 检查本地配置并执行 Xcode Build。
 3. 在实体 iPad 上分别验证登录成功、认证失败和网络异常。
 4. 暂不设计持久登录；等待后端可提供安全 Session / Token 的方案再决定。
+
+
+## 2026-12-04 — Temporary local login mode; cloud integration deferred
+
+### User decision
+
+- Keep the unified login page and its username/password fields.
+- For the current development phase, do not require credential verification. Pressing Sign In proceeds to Planner even when the fields are empty.
+- Preserve the authentication connection point so the existing cloud RPC can be activated later.
+- Defer Supabase configuration, cloud database connection, and data synchronization while local Planner features are developed.
+
+### Implementation
+
+- Added the `PlannerAuthenticating` abstraction.
+- Added `DevelopmentAuthenticationService` as the default implementation; it accepts any input and performs no network request.
+- Retained `PlannerAuthenticationService` and its POST `/rest/v1/rpc/planner_login` implementation for later use.
+- Updated `LoginViewModel` to depend on the abstraction and use the development implementation by default.
+- Password is still cleared after the sign-in action; language preference behavior is unchanged.
+
+### Security and scope
+
+- This is a development-only bypass, not real authentication or proof of identity.
+- Do not ship the bypass in a production release.
+- Supabase URL/key configuration is not required for this development mode.
+- Cloud database access, RLS/user scoping, secure session/token design, and synchronization remain deferred.
+- No Web repository or database changes were made.
+
+### Verification
+
+- GitHub source changes were committed; local Mac mini Build, Unit Test, UI Test, and physical iPad acceptance have not yet been run for this change.
