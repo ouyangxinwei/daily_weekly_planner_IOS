@@ -1,6 +1,6 @@
 # Handoff — Daily Weekly Planner iOS
 
-**Last updated:** 2026-11-30  
+**Last updated:** 2026-12-04  
 **Repository:** https://github.com/ouyangxinwei/daily_weekly_planner_IOS  
 **Branch:** main
 
@@ -69,7 +69,7 @@ The iPad is on iPadOS 26.6.2. This is a screen-sharing feature limitation only; 
    - “All interface orientations must be supported unless the app requires full screen.”
    - “A launch configuration or launch storyboard or xib must be provided unless the app requires full screen.”
 4. Inspect project settings and current app configuration, then propose the smallest correct fix. Do not set “Requires Full Screen” merely to silence the messages. Obtain user approval before significant implementation/configuration changes.
-5. Continue the MVP feature work after resolving or explicitly deferring those issues. The app skeleton exists, but authentication, complete task CRUD, offline sync, Realtime, localization, and full interaction tests remain incomplete.
+5. Continue the MVP feature work after resolving or explicitly deferring those issues. The app skeleton exists. The initial SwiftUI login screen and call to the existing Web planner_login RPC are now committed; local Build and physical iPad acceptance are pending. Complete task CRUD, offline sync, Realtime, app-wide localization, and full interaction tests remain incomplete.
 6. At the next feature milestone, deploy to the physical iPad and manually verify the relevant user flow.
 
 ## 4. Simulator status
@@ -134,3 +134,37 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Use Docs/templates/FEATURE_RECORD_TEMPLATE.md for substantial feature work. Small changes can be summarized in Docs/DEVELOPMENT_LOG.md.
 - Keep long-term rules in the relevant guide, chronological facts in DEVELOPMENT_LOG.md, and unfinished work in ROADMAP.md or the relevant topic document.
 - Mark unverified items clearly. Never present planned work or unrun tests as completed.
+
+
+## 9. Login implementation status (2026-12-04)
+
+### Confirmed backend contract
+- The original Web app calls POST /rest/v1/rpc/planner_login.
+- JSON parameters: p_username, p_password.
+- The function returns Boolean and does not issue a JWT or session token.
+- The username is used directly; no username-to-email mapping is involved.
+- The current checked-in SQL restricts accepted username to oooo. This is repository evidence; the live database still needs to be tested.
+- The user chose to use the existing Web account oooo for the first iOS version and not modify the Web backend.
+
+### Code now committed
+- DailyWeeklyPlanner/Views/LoginView.swift
+- DailyWeeklyPlanner/ViewModels/LoginViewModel.swift
+- DailyWeeklyPlanner/Services/PlannerAuthenticationService.swift
+- DailyWeeklyPlanner/App/DailyWeeklyPlannerApp.swift
+- DailyWeeklyPlanner-iOS.xcodeproj/project.pbxproj
+- Related status updates in README, LOGIN_DESIGN, ROADMAP, and DEVELOPMENT_LOG.
+
+### Important session behavior
+- The RPC returns only true/false. iOS currently keeps the signed-in flag in memory only.
+- A full app restart returns to the login page; the user must sign in again.
+- Password is not saved to UserDefaults or SwiftData and is cleared after the request.
+- Do not claim persistent login or a durable server session.
+- No Web code, database schema, or SQL function was changed.
+
+### Next steps on Mac mini
+1. Sync the latest main after checking git status.
+2. Confirm local Config/Config.xcconfig contains the correct Supabase URL and anon/publishable key. Never use a Service Role Key in the iOS app.
+3. Open Xcode and build the DailyWeeklyPlanner scheme.
+4. Test login with username oooo, then test invalid credentials and a network failure.
+5. Deploy to the physical iPad for manual acceptance.
+6. If the backend rejects the call due to live SQL / function permissions differing from the repository, report the exact non-secret error category; do not change the Web backend without approval.
