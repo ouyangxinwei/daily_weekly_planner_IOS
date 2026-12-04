@@ -40,7 +40,7 @@ enum LoginMessage {
 final class LoginViewModel {
     private static let languagePreferenceKey = "app.selectedLanguage"
 
-    private let authenticationService: PlannerAuthenticationService
+    private let authenticationService: any PlannerAuthenticating
 
     var username = ""
     var password = ""
@@ -54,7 +54,7 @@ final class LoginViewModel {
         }
     }
 
-    init(authenticationService: PlannerAuthenticationService = PlannerAuthenticationService()) {
+    init(authenticationService: any PlannerAuthenticating = DevelopmentAuthenticationService()) {
         self.authenticationService = authenticationService
 
         if let savedLanguage = UserDefaults.standard.string(forKey: Self.languagePreferenceKey),
@@ -71,16 +71,6 @@ final class LoginViewModel {
 
     func signIn() async {
         guard !isLoading else { return }
-
-        guard !username.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
-            message = .usernameRequired
-            return
-        }
-
-        guard !password.isEmpty else {
-            message = .passwordRequired
-            return
-        }
 
         message = nil
         isLoading = true
