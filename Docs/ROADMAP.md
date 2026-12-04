@@ -56,7 +56,7 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 ## Phase 5 — Product polish
 
-- [ ] Chinese, English, and Japanese localization.
+- [ ] Chinese, English, and Japanese localization across the app.\n- [x] Confirm login-screen language preference behavior: remember the user's last explicitly selected language. App-wide localization implementation remains pending.
 - [ ] Accessibility and Human Interface Guidelines review.
 - [ ] Expand unit/UI test coverage for completed business flows.
 - [ ] Complete physical iPad acceptance checks for key user flows.
