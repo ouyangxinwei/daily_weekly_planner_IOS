@@ -28,7 +28,6 @@ struct LoginView: View {
                 .frame(maxWidth: .infinity)
             }
         }
-        .preferredColorScheme(.light)
     }
 
     private var header: some View {
