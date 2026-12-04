@@ -1,0 +1,163 @@
+# Login Screen Design
+
+**Status:** Design confirmed; implementation not started  
+**Confirmed on:** 2026-12-04  
+**Scope:** iOS native login screen (SwiftUI)
+
+## 1. Purpose
+
+Define the first version of the Daily Weekly Planner iOS login experience. This document records the confirmed UI and interaction requirements separately from the authentication implementation.
+
+The original Web project, `daily_weekly_planner`, is the product reference. The iOS client uses a single unified login screen rather than reproducing the Web entry-mode chooser.
+
+## 2. Confirmed decisions
+
+| Item | Confirmed decision |
+|---|---|
+| Entry method | One unified login screen |
+| Login fields | `username` and `password` |
+| Supported UI languages | Simplified Chinese, Japanese, English |
+| Language preference | Remember the user's last selected language across app launches |
+| First-version login methods | Username and password form only |
+| Personal/admin entry chooser | Not included in the iOS login screen |
+
+These are confirmed design decisions, not evidence that authentication has already been implemented.
+
+## 3. Screen structure
+
+The screen is a clean, native SwiftUI layout. The login form is the primary focus; avoid unnecessary decoration and secondary actions.
+
+1. **App identity**
+   - App icon or simple brand mark.
+   - Product name: 慢慢计划.
+   - Optional English subtitle: Daily Weekly Planner.
+2. **Welcome area**
+   - Localized welcome title.
+   - Short explanation that signing in opens the user's personal planning workspace.
+3. **Username field**
+   - Plain-text input.
+   - No hard-coded or prefilled account.
+   - Appropriate username-oriented keyboard configuration.
+4. **Password field**
+   - Secure input by default.
+   - A show/hide control.
+5. **Primary action**
+   - Localized Sign In button.
+   - Loading feedback while authentication is in progress.
+6. **Language selector**
+   - Chinese / 日本語 / English.
+   - Available on the login screen so the user can change language before signing in.
+7. **Footer**
+   - Optional app name or version information; exact presentation can be decided during implementation.
+
+## 4. Localization
+
+All user-visible login-screen text must be localized. Avoid embedding language-specific strings directly in view logic.
+
+| Meaning | 简体中文 | 日本語 | English |
+|---|---|---|---|
+| Welcome | 欢迎回来 | おかえりなさい | Welcome Back |
+| Username | 用户名 | ユーザー名 | Username |
+| Username placeholder | 请输入用户名 | ユーザー名を入力してください | Enter username |
+| Password | 密码 | パスワード | Password |
+| Password placeholder | 请输入密码 | パスワードを入力してください | Enter password |
+| Sign in | 登录 | ログイン | Sign In |
+| Language | 语言 | 言語 | Language |
+
+### Language preference behavior
+
+- The initial language-selection policy is to use the app's supported/system language when no saved user choice exists.
+- When the user explicitly selects a language, persist that choice locally.
+- On subsequent launches, restore the last explicitly selected language.
+- The selected language must be applied consistently across the app, not only on the login screen.
+- The exact persistence mechanism and localization resource organization are implementation decisions; do not couple the UI to a specific storage technology prematurely.
+
+## 5. Input and interaction behavior
+
+### Username
+
+- Accept user-entered text; do not prefill a sample or default account.
+- Treat an empty or whitespace-only value as missing.
+- Do not silently change the user's account identifier beyond any normalization rule confirmed by the authentication contract.
+
+### Password
+
+- Mask the value by default.
+- Provide a control to reveal or hide the password while editing.
+- Never store the password in plaintext in UserDefaults, SwiftData, logs, analytics, or other general-purpose local storage.
+- Do not log the password or include it in diagnostic messages.
+
+### Sign-in action
+
+- Validate required fields before starting an authentication request.
+- Display a loading state while the request is in progress.
+- Prevent duplicate submissions during the loading state.
+- On success, transition to the authenticated app area.
+- On failure, show a clear localized message without exposing sensitive backend details.
+- Keep authentication failures distinct from connectivity/service failures.
+- Whether to preserve the username and clear the password after a failed attempt can be finalized during implementation.
+
+## 6. Screen states
+
+| State | Expected presentation |
+|---|---|
+| Initial | Empty username and password fields |
+| Missing username | Localized required-field feedback |
+| Missing password | Localized required-field feedback |
+| Authenticating | Loading indicator; submit action disabled |
+| Authentication rejected | General localized sign-in failure message |
+| Network/service unavailable | Localized connection/service error |
+| Authenticated | Navigate to the personal Planner area |
+
+The exact error wording and whether validation appears inline or in a shared message area may be refined during implementation, while preserving the behavior above.
+
+## 7. App launch, session, and sign-out flow
+
+- If a valid persisted authentication session exists, restore it and enter the authenticated area.
+- If no valid session exists, show the unified login screen.
+- If the user signs out, clear the authentication session through the authentication service and return to the login screen.
+- Session persistence, refresh, expiry, and secure storage must follow the selected authentication SDK/backend contract. These details are not defined by the screen design alone.
+
+## 8. Architecture and security boundaries
+
+- The SwiftUI login view is responsible for rendering fields and forwarding user actions.
+- A ViewModel (or equivalent presentation layer) manages form state and invokes an authentication abstraction.
+- An Authentication Service owns sign-in, sign-out, session restoration, and authentication errors.
+- The View must not issue Supabase or direct database requests.
+- Do not place backend credentials, service-role keys, or authentication secrets in the client UI.
+- After sign-in, data access must be scoped to the authenticated user and enforced by the backend/database authorization policy. Hiding another user's data in the UI is not a security boundary.
+- Keep authentication implementation replaceable behind an interface until the backend contract is confirmed.
+
+## 9. Explicitly out of scope for the first login-screen iteration
+
+- Account registration.
+- Forgot-password / password-reset flow.
+- Sign in with Apple or Google.
+- Multi-factor authentication UI.
+- Device/session management UI.
+- Admin entry mode or admin dashboard.
+- User and role administration screens.
+
+These can be considered as separate future requirements.
+
+## 10. Open questions — do not assume
+
+| Topic | Status / next action |
+|---|---|
+| Username authentication support | **To Confirm.** The confirmed UI field is `username`; the current project README previously described an email/password Supabase Auth baseline. Inspect the actual Web login flow, Supabase functions/schema, and supported authentication contract before implementation. |
+| Authentication provider and SDK | To Confirm. Do not hard-code a provider-specific implementation in the screen. |
+| Backend sign-in API and request/response | To Confirm against the actual Web/backend contract. |
+| Session storage, refresh, and expiry | To Confirm with the selected SDK and security requirements. |
+| First-launch language fallback | Proposed: use the supported system/app language if there is no saved explicit choice; confirm during implementation. |
+| Username normalization/case sensitivity | To Confirm against the backend account rules. |
+| Login throttling / lockout | To Confirm from backend policy; do not copy a Web-only threshold into iOS without verification. |
+| Exact footer/version presentation | Can be decided during UI implementation. |
+| Post-login landing screen | Initially the personal Planner area; exact initial tab can be confirmed when navigation is designed. |
+
+## 11. Implementation readiness
+
+The screen-level decisions in Sections 2–8 are the approved design baseline. Before authentication is connected, verify the username-versus-email contract and session behavior with the Web/backend implementation.
+
+Implementation should follow the repository workflow: explain affected files and risks before substantial code changes, then implement incrementally, build at an appropriate milestone, and perform manual acceptance on the user's physical iPad when the login flow is ready.
+
+**Current status:** Design documented; SwiftUI implementation and authentication integration have not started.
