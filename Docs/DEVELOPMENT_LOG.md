@@ -173,3 +173,29 @@ The user explicitly chose to prioritize learning and feature development over re
 - 通过实际功能逐步讲解技术，并把可复用知识沉淀到学习指南。
 - 较完整功能使用模板；小改动写入开发日志。
 - 下一项实质功能开发时试用模板，再根据实际使用体验决定是否调整。
+
+
+## 2026-12-04 — 确认并正式记录 iOS 登录页面设计
+
+### 已确认的产品 / UI 决定
+
+- 登录入口采用统一登录页面，不显示个人入口 / 管理员入口选择。
+- 登录字段为 `username` 和 `password`。
+- 登录页面保留简体中文、日本語、English。
+- 用户明确选择记住上次选择的语言；后续启动时恢复用户上次主动选择的语言。
+- 登录页包含产品标识、欢迎说明、用户名输入框、默认隐藏并可切换显示的密码输入框、登录按钮和语言选择。
+- 已记录表单必填校验、登录中状态、防止重复提交、认证失败与网络错误区分，以及登录成功后的个人 Planner 入口。
+- 第一阶段不包含注册、忘记密码、Apple / Google 登录、MFA、管理员入口和用户管理界面。
+
+### 文档变更
+
+- 新增 [LOGIN_DESIGN.md](LOGIN_DESIGN.md)，作为登录页面的正式设计基线。
+- 更新 [Docs README](README.md) 文档索引。
+- 更新项目根 README 和 Roadmap，反映 username/password 登录界面决策及尚未完成的认证集成。
+
+### 待确认事项
+
+- 现有项目 README 曾记录 Supabase Auth 邮箱/密码认证基线；本次确认的是 UI 字段 username/password。必须检查 Web 登录流程和实际 Supabase / 后端接口，确认用户名登录支持方式或用户名到邮箱的映射，不可仅凭 UI 决定推断后端能力。
+- 认证提供方、API 契约、Session 安全存储 / 刷新 / 过期、用户名大小写规则、登录限流策略仍待确认。
+- 本次仅修改 Markdown 文档；未修改 Swift / Xcode 项目文件，未执行 Build、Unit Test 或 UI Test。
+- 登录页面 SwiftUI 实现与认证接入尚未开始。
