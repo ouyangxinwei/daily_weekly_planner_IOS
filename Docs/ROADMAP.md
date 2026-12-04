@@ -43,10 +43,10 @@ The current Web version at this baseline is the product reference for the iOS pr
 ## Phase 3 — Authentication and cloud access
 
 - [x] Confirm and document the unified iOS login-screen design: username/password fields, Chinese/Japanese/English, and remembered language selection. See [LOGIN_DESIGN.md](LOGIN_DESIGN.md).
-- [ ] Verify whether the existing Web / Supabase backend supports username-based sign-in or requires a username-to-email mapping. The UI decision is confirmed; the backend contract is not.
-- [ ] Confirm authentication provider, Supabase SDK integration, and sign-in API contract.
-- [ ] Implement the approved username/password authentication flow.
-- [ ] Persist and restore session safely.
+- [x] Inspect the existing Web authentication flow: username is passed directly to planner_login; no email mapping is used. Current checked-in SQL restricts login to oooo.
+- [x] Confirm the existing custom PostgREST RPC contract (planner_login, username/password parameters, Boolean response); initial iOS implementation uses URLSession without Supabase Auth.
+- [x] Implement the unified SwiftUI username/password screen and connect it to the existing RPC. Local Build and physical iPad acceptance remain pending.
+- [ ] Design a secure persistent session. Current RPC returns only Boolean; initial iOS implementation keeps authentication state in memory and requires sign-in after app restart.
 - [ ] Add remote task repository and error handling.
 
 ## Phase 4 — Offline sync
@@ -96,3 +96,15 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] Document progressive Swift / SwiftUI / Xcode learning guidance.
 - [x] Add a reusable feature record template.
 - [ ] Apply the template to the first substantial feature implementation and review whether it is useful.
+
+
+## 2026-12-04 — Login implementation follow-up
+
+- [x] Add SwiftUI login screen with Chinese, Japanese, and English.
+- [x] Persist the explicitly selected language locally.
+- [x] Call the existing Web planner_login RPC without modifying the Web repository.
+- [x] Keep the initial authenticated state in memory only; do not persist the password or claim a durable server session.
+- [ ] Configure local Supabase URL / anon key and build on Mac mini.
+- [ ] Verify valid and invalid credentials against the actual deployed backend.
+- [ ] Manually accept the login flow on the physical iPad.
+- [ ] Revisit persistent login only after a secure session/token contract is agreed.
