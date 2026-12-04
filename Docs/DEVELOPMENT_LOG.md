@@ -257,3 +257,28 @@ The user explicitly chose to prioritize learning and feature development over re
 ### Verification
 
 - GitHub source changes were committed; local Mac mini Build, Unit Test, UI Test, and physical iPad acceptance have not yet been run for this change.
+
+
+## 2026-12-04 — Development login verified in Simulator; pause point recorded
+
+### User-confirmed result
+- The user reported that sign-in succeeded in the Simulator and the Planner page was displayed.
+- This confirms the current development-only login path can navigate from the login screen into the existing Planner page in the user's Simulator session.
+- The development login bypass remains active: credentials may be empty or arbitrary; no credential verification or cloud request is made.
+
+### Current project position
+- Login UI and the authentication abstraction are retained.
+- `DevelopmentAuthenticationService` remains the default implementation.
+- The existing `PlannerAuthenticationService` / `planner_login` RPC connection point remains available for future cloud authentication work.
+- Supabase/cloud database setup and sync are intentionally postponed.
+- A “Planner 主页面设计方案 Draft 1.0” was prepared in the conversation. It is a proposal only; the user has not yet confirmed its five open design decisions.
+- No new Planner main-page implementation was started during this design discussion.
+
+### Next step after the pause
+Resume with confirming the main-page design: default landing view, week start day, iPad layout, optional/required plan time, and first-version archive/trash scope. After decisions are confirmed, propose the smallest implementation steps and wait for approval before substantial code changes.
+
+### Verification scope
+- User-confirmed Simulator login and Planner page display: **successful**.
+- Task create/edit/delete/complete, category management, and local persistence: **not yet verified as implemented**.
+- Cloud authentication/database/synchronization: **deferred**.
+- This entry records the user's reported result; it is not an independent build or test report from the assistant.
