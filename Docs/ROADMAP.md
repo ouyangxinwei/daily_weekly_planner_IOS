@@ -44,10 +44,12 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 - [x] Confirm and document the unified iOS login-screen design: username/password fields, Chinese/Japanese/English, and remembered language selection. See [LOGIN_DESIGN.md](LOGIN_DESIGN.md).
 - [x] Inspect the existing Web authentication flow: username is passed directly to planner_login; no email mapping is used. Current checked-in SQL restricts login to oooo.
-- [x] Confirm the existing custom PostgREST RPC contract (planner_login, username/password parameters, Boolean response); initial iOS implementation uses URLSession without Supabase Auth.
-- [x] Implement the unified SwiftUI username/password screen and connect it to the existing RPC. Local Build and physical iPad acceptance remain pending.
-- [ ] Design a secure persistent session. Current RPC returns only Boolean; initial iOS implementation keeps authentication state in memory and requires sign-in after app restart.
-- [ ] Add remote task repository and error handling.
+- [x] Confirm and document the existing custom PostgREST RPC contract (planner_login, username/password parameters, Boolean response).
+- [x] Implement the unified SwiftUI username/password screen and retain the RPC integration behind an authentication interface.
+- [x] Add a temporary local development login bypass; any input (including empty fields) enters Planner without network or credential verification.
+- [ ] Reactivate cloud authentication by switching to PlannerAuthenticationService, configuring local Supabase values, and validating the live backend.
+- [ ] Design a secure persistent session; the existing RPC returns only Boolean and does not issue a session/token.
+- [ ] Add remote task repository, user-scoped authorization, and error handling after schema/RLS review.
 
 ## Phase 4 — Offline sync
 
@@ -108,3 +110,13 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [ ] Verify valid and invalid credentials against the actual deployed backend.
 - [ ] Manually accept the login flow on the physical iPad.
 - [ ] Revisit persistent login only after a secure session/token contract is agreed.
+
+
+## 2026-12-04 — Development login mode and deferred cloud connection
+
+- [x] Keep the unified login screen and its username/password fields.
+- [x] Introduce the PlannerAuthenticating boundary and DevelopmentAuthenticationService.
+- [x] Make local development login the default; credentials are not checked and Supabase is not contacted.
+- [x] Retain PlannerAuthenticationService and the existing planner_login RPC implementation for later activation.
+- [ ] Configure and verify Supabase only when cloud authentication/data access work begins.
+- [ ] Re-enable credential validation and production-grade session/user authorization before any release.
