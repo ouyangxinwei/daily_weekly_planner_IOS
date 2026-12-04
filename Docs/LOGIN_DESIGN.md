@@ -1,6 +1,6 @@
 # Login Screen Design
 
-**Status:** Design confirmed; implementation not started  
+**Status:** Initial SwiftUI implementation committed; local build and physical-device acceptance pending  
 **Confirmed on:** 2026-12-04  
 **Scope:** iOS native login screen (SwiftUI)
 
@@ -144,10 +144,10 @@ These can be considered as separate future requirements.
 
 | Topic | Status / next action |
 |---|---|
-| Username authentication support | **To Confirm.** The confirmed UI field is `username`; the current project README previously described an email/password Supabase Auth baseline. Inspect the actual Web login flow, Supabase functions/schema, and supported authentication contract before implementation. |
-| Authentication provider and SDK | To Confirm. Do not hard-code a provider-specific implementation in the screen. |
-| Backend sign-in API and request/response | To Confirm against the actual Web/backend contract. |
-| Session storage, refresh, and expiry | To Confirm with the selected SDK and security requirements. |
+| Username authentication support | **Verified in the current Web repository:** username is passed directly to planner_credentials.username; no email conversion is used. |
+| Authentication provider and SDK | Initial iOS implementation uses URLSession with the existing Supabase REST RPC; it does not use Supabase Auth or add an SDK dependency. |
+| Backend sign-in API and request/response | Verified current Web contract: POST /rest/v1/rpc/planner_login, JSON fields p_username and p_password, Boolean response. |
+| Session storage, refresh, and expiry | The RPC returns only Boolean and no token. Initial iOS implementation keeps the authenticated flag in memory only; app restart requires login again. Persistent session is not implemented. |
 | First-launch language fallback | Proposed: use the supported system/app language if there is no saved explicit choice; confirm during implementation. |
 | Username normalization/case sensitivity | To Confirm against the backend account rules. |
 | Login throttling / lockout | To Confirm from backend policy; do not copy a Web-only threshold into iOS without verification. |
@@ -161,3 +161,34 @@ The screen-level decisions in Sections 2–8 are the approved design baseline. B
 Implementation should follow the repository workflow: explain affected files and risks before substantial code changes, then implement incrementally, build at an appropriate milestone, and perform manual acceptance on the user's physical iPad when the login flow is ready.
 
 **Current status:** Design documented; SwiftUI implementation and authentication integration have not started.
+
+
+## 12. Verified Web authentication contract and initial iOS implementation
+
+### Existing Web contract
+
+- The Web client calls POST /rest/v1/rpc/planner_login.
+- Request body fields are p_username and p_password.
+- The database function is public.planner_login(p_username text, p_password text) returns boolean.
+- The username is checked directly against public.planner_credentials.username; it is not converted to an email address.
+- The password is checked against the stored bcrypt hash in the database.
+- The current SQL in the Web repository contains an explicit restriction to username oooo. This confirms the checked-in SQL logic, not the current live database state.
+- The function returns only true or false; it does not issue a JWT or application session token.
+
+### Initial iOS behavior
+
+- LoginView renders the unified login form and language selector.
+- LoginViewModel handles required-field validation, loading state, duplicate-submit prevention, localized messages, and remembered language preference.
+- PlannerAuthenticationService sends the request to the existing RPC using the configured Supabase URL and anon/publishable key.
+- On success, the app enters the existing Planner screen. Authentication state is in memory only; the app asks the user to sign in again after a full restart.
+- The password is not persisted in UserDefaults or SwiftData and is cleared after the request completes.
+- No Web backend or database changes are part of this implementation.
+
+### Acceptance still pending
+
+- Configure local Config/Config.xcconfig with the correct project URL and anon/publishable key.
+- Build on the user's Mac mini.
+- Test a successful sign-in with the existing Web account oooo and a rejected credential.
+- Test network/service error presentation.
+- Deploy to the physical iPad for manual acceptance.
+- Decide on a secure persistent-session design only after the backend provides or agrees on a suitable session/token contract.
