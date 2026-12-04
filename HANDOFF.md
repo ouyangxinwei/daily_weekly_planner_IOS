@@ -69,7 +69,7 @@ The iPad is on iPadOS 26.6.2. This is a screen-sharing feature limitation only; 
    - “All interface orientations must be supported unless the app requires full screen.”
    - “A launch configuration or launch storyboard or xib must be provided unless the app requires full screen.”
 4. Inspect project settings and current app configuration, then propose the smallest correct fix. Do not set “Requires Full Screen” merely to silence the messages. Obtain user approval before significant implementation/configuration changes.
-5. Continue the MVP feature work after resolving or explicitly deferring those issues. The app skeleton exists. The initial SwiftUI login screen and call to the existing Web planner_login RPC are now committed; local Build and physical iPad acceptance are pending. Complete task CRUD, offline sync, Realtime, app-wide localization, and full interaction tests remain incomplete.
+5. Continue the MVP feature work after resolving or explicitly deferring those issues. The app skeleton and unified SwiftUI login screen are committed. Current default is a development-only login bypass: any input, including empty fields, proceeds to Planner without credential verification or Supabase access. The existing Web planner_login RPC implementation is retained behind an authentication interface for later activation. Supabase/cloud database connection is intentionally deferred while local Planner features are developed. Complete task CRUD, offline sync, Realtime, app-wide localization, and full interaction tests remain incomplete.
 6. At the next feature milestone, deploy to the physical iPad and manually verify the relevant user flow.
 
 ## 4. Simulator status
@@ -163,8 +163,18 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ### Next steps on Mac mini
 1. Sync the latest main after checking git status.
-2. Confirm local Config/Config.xcconfig contains the correct Supabase URL and anon/publishable key. Never use a Service Role Key in the iOS app.
+2. No Supabase Config/Config.xcconfig is required for the current local development login mode.
 3. Open Xcode and build the DailyWeeklyPlanner scheme.
-4. Test login with username oooo, then test invalid credentials and a network failure.
-5. Deploy to the physical iPad for manual acceptance.
-6. If the backend rejects the call due to live SQL / function permissions differing from the repository, report the exact non-secret error category; do not change the Web backend without approval.
+4. Verify that Sign In proceeds to Planner without credentials or network access.
+5. Deploy to the physical iPad at a suitable milestone for manual acceptance.
+6. When cloud integration is resumed, configure Supabase locally, switch the default service to PlannerAuthenticationService, restore validation, and verify the live backend before enabling remote data.
+
+
+## 10. Current login mode update (2026-12-04)
+
+- User decision: keep the login UI but temporarily allow entry without credential verification so local feature development can proceed.
+- `DevelopmentAuthenticationService` is the default; it accepts empty or arbitrary username/password input and makes no network request.
+- `PlannerAuthenticating` preserves the service interface; `PlannerAuthenticationService` and the existing RPC implementation remain available but inactive.
+- Do not configure Supabase now. Cloud database access, RLS/user scoping, secure session/token, and sync are later work.
+- This bypass is development-only and must be replaced before production release.
+- Local Build and device acceptance of this latest change are pending.
