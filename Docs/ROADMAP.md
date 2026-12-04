@@ -42,8 +42,10 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 ## Phase 3 — Authentication and cloud access
 
-- [ ] Add Supabase Swift SDK through SPM.
-- [ ] Implement email/password authentication.
+- [x] Confirm and document the unified iOS login-screen design: username/password fields, Chinese/Japanese/English, and remembered language selection. See [LOGIN_DESIGN.md](LOGIN_DESIGN.md).
+- [ ] Verify whether the existing Web / Supabase backend supports username-based sign-in or requires a username-to-email mapping. The UI decision is confirmed; the backend contract is not.
+- [ ] Confirm authentication provider, Supabase SDK integration, and sign-in API contract.
+- [ ] Implement the approved username/password authentication flow.
 - [ ] Persist and restore session safely.
 - [ ] Add remote task repository and error handling.
 
@@ -56,7 +58,8 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 ## Phase 5 — Product polish
 
-- [ ] Chinese, English, and Japanese localization across the app.\n- [x] Confirm login-screen language preference behavior: remember the user's last explicitly selected language. App-wide localization implementation remains pending.
+- [ ] Chinese, English, and Japanese localization across the app.
+- [x] Confirm login-screen language preference behavior: remember the user's last explicitly selected language. App-wide localization implementation remains pending.
 - [ ] Accessibility and Human Interface Guidelines review.
 - [ ] Expand unit/UI test coverage for completed business flows.
 - [ ] Complete physical iPad acceptance checks for key user flows.
