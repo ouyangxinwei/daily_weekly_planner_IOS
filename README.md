@@ -18,7 +18,7 @@
 | 最低系统版本 | iOS 17.0 | 使用现代 SwiftUI / Observation 能力 |
 | 本地持久化 | SwiftData | 离线优先的本地数据源 |
 | 云端 | Supabase PostgreSQL | 与 Web 端共享实例 |
-| 认证 | Supabase Auth | 邮箱/密码与 Session 持久化 |
+| 认证 | 待与 Web / Supabase 契约确认 | 登录界面已确定为 username/password；认证提供方、用户名映射和 Session 方案待确认 |
 | 网络 | Supabase Swift SDK | 通过 Swift Package Manager 管理 |
 | 并发 | Swift Concurrency | async/await、Task、Actor |
 | 测试 | XCTest / XCUITest | 单元测试与 UI 测试 |
@@ -67,7 +67,7 @@ open DailyWeeklyPlanner-iOS.xcodeproj
 
 ## MVP 范围
 
-1. 用户认证：邮箱/密码登录、Session 持久化。
+1. 用户认证：统一登录界面使用 username/password；后端认证方式、用户名与 Supabase Auth 的映射及 Session 持久化待确认。
 2. 任务管理：创建、编辑、删除、完成状态和优先级。
 3. 数据同步：与 Web 端约定的 tasks 数据契约双向同步。
 4. 离线支持：本地优先写入，网络恢复后同步。
@@ -124,7 +124,7 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 
 文档导航入口：[Docs/README.md](Docs/README.md)。
 
-- [开发流程](Docs/DEVELOPMENT_WORKFLOW.md)
+- [登录页面设计](Docs/LOGIN_DESIGN.md)\n- [开发流程](Docs/DEVELOPMENT_WORKFLOW.md)
 - [渐进式学习指南](Docs/LEARNING_GUIDE.md)
 - [功能开发记录模板](Docs/templates/FEATURE_RECORD_TEMPLATE.md)
 - [架构说明](Docs/ARCHITECTURE.md)
