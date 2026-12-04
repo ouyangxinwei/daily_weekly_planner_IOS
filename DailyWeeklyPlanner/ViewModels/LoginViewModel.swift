@@ -66,7 +66,7 @@ final class LoginViewModel {
     }
 
     var strings: LoginStrings {
-        LoginStrings(language: language)
+        LoginStrings(appLanguage: language)
     }
 
     func signIn() async {
