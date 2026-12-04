@@ -1,5 +1,20 @@
 import Foundation
 
+/// Stable boundary between the login flow and its authentication implementation.
+@MainActor
+protocol PlannerAuthenticating {
+    func signIn(username: String, password: String) async throws
+}
+
+/// Temporary local development implementation.
+/// It deliberately accepts any input and performs no credential or network verification.
+@MainActor
+struct DevelopmentAuthenticationService: PlannerAuthenticating {
+    func signIn(username: String, password: String) async throws {
+        // Intentionally empty: allow UI and local Planner feature development without Supabase.
+    }
+}
+
 enum PlannerAuthenticationError: Error {
     case notConfigured
     case invalidCredentials
@@ -7,8 +22,9 @@ enum PlannerAuthenticationError: Error {
     case serviceUnavailable
 }
 
-/// Calls the existing Web authentication RPC without changing the backend contract.
-struct PlannerAuthenticationService {
+/// Retained integration for the existing Web authentication RPC.
+/// Switch the LoginViewModel dependency to this service when cloud authentication is enabled.
+struct PlannerAuthenticationService: PlannerAuthenticating {
     private struct LoginRequest: Encodable {
         let p_username: String
         let p_password: String
