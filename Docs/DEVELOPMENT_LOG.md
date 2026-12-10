@@ -423,3 +423,22 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。Xcode Build、Unit Test 均未运行；编译错误需在后置测试阶段确认。
+
+
+## 2026-12-10 — 阶段 2：Today / Week 周期视图与 iPad 双栏（批次 D+E+F）
+
+### 完成事项
+
+- 新增 `ViewModels/PlannerViewModel.swift`、`Views/Planner/PlanRowView.swift`、`Views/Planner/PlanEditorSheet.swift`、`Views/Planner/PlanDetailView.swift`；重写 `PlannerHomeView`；`MainTabView` 创建共享 `PlannerViewModel`。
+- 视图规则：普通计划每个周期重复；随机计划仅在 `cycleId` 周期显示；完成按 `planId|period|periodKey` 独立；新建计划默认周期 = 当前模式。
+- 行操作：左滑编辑、右滑归档 / 删除（删除需确认，级联删除完成记录）、长按菜单（阶段 3 的部分操作随列表一起完成）。
+- iPad：regular 宽度左列表右详情；compact 宽度点击行打开编辑表单。
+
+### 已知风险
+
+- 现有 UI Test 断言 `navigationBars["Tasks"]`，但导航标题自之前版本起为 "Planner"，后置测试阶段需修正断言。
+- 未 Build：SwiftUI API 用法与 `project.pbxproj` 新增引用需后置确认。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。

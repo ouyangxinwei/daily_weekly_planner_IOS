@@ -186,3 +186,11 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] `PlannerRepository` + `SwiftDataPlannerRepository`
 - [x] `PlannerCalendarTests`（只写未运行）
 - 设计见 `Docs/PLANNER_DOMAIN_DESIGN.md`。Build / 测试：未执行（按当前开发策略后置）。
+
+## 2026-12-10 — 阶段 2 Today / Week / iPad 双栏（代码已写，未验证）
+
+- [x] `PlannerViewModel`：模式（Today / Week / Month / Year）、所选日期、可见计划（优先级降序）、按周期实例完成、错误提示、防重复保存
+- [x] `PlannerHomeView` 重写：Today = daily + 当日随机；Week = weekly + 本周随机；Month / Year 同理；Unscheduled 独立区（仅 Today）；空状态；完成进度
+- [x] `PlanEditorSheet`：周期、分类、优先级、可选截止时间、备注、参考链接；新增 / 编辑共用
+- [x] `PlanRowView`、`PlanDetailView`；iPad（regular 宽度）`NavigationSplitView` 双栏，窄屏单栏回退
+- Build / 测试：未执行（按当前开发策略后置）。

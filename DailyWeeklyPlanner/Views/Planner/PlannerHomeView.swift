@@ -1,331 +1,298 @@
 import SwiftUI
-import SwiftData
 
-/// Planner home shell with real local tasks shown as unscheduled items.
-/// Date assignment and Web period semantics are intentionally not inferred here.
+/// Planner home: Today / Week / Month / Year views following the Web period rules.
+/// Regular width (iPad) uses a two-column layout; compact width falls back to one column.
 struct PlannerHomeView: View {
-    private enum PlannerMode: String, CaseIterable, Identifiable {
-        case today = "Today"
-        case week = "Week"
-        var id: String { rawValue }
-    }
+    @Bindable var viewModel: PlannerViewModel
+    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \TaskItem.createdAt, order: .reverse) private var tasks: [TaskItem]
+    @State private var editorTarget: EditorTarget?
+    @State private var pendingDelete: TaskItem?
 
-    @State private var mode: PlannerMode = .today
-    @State private var selectedDate = Calendar.current.startOfDay(for: .now)
-    @State private var isPresentingNewPlan = false
-    @State private var saveError: String?
+    private enum EditorTarget: Identifiable {
+        case new
+        case edit(TaskItem)
 
-    private var plannerCalendar: Calendar {
-        var calendar = Calendar.current
-        calendar.firstWeekday = 2
-        calendar.minimumDaysInFirstWeek = 4
-        return calendar
-    }
-
-    private var weekDates: [Date] {
-        guard let interval = plannerCalendar.dateInterval(of: .weekOfYear, for: selectedDate) else { return [] }
-        return (0..<7).compactMap { plannerCalendar.date(byAdding: .day, value: $0, to: interval.start) }
-    }
-
-    private var weekTitle: String {
-        guard let first = weekDates.first, let last = weekDates.last else {
-            return selectedDate.formatted(date: .long, time: .omitted)
+        var id: String {
+            switch self {
+            case .new: return "new"
+            case .edit(let plan): return plan.id.uuidString
+            }
         }
-        return first.formatted(.dateTime.month(.abbreviated).day()) + " – " + last.formatted(.dateTime.month(.abbreviated).day().year())
     }
+
+    private var isRegular: Bool { horizontalSizeClass == .regular }
 
     var body: some View {
-        NavigationStack {
-            VStack(spacing: 20) {
-                Picker("Planner view", selection: $mode) {
-                    ForEach(PlannerMode.allCases) { option in
-                        Text(option.rawValue).tag(option)
-                    }
-                }
-                .pickerStyle(.segmented)
-                .accessibilityIdentifier("plannerViewPicker")
-
-                if mode == .today {
-                    dayNavigation
-                    todayContent
-                } else {
-                    weekNavigation
-                    weekDayPicker
-                    weekPlaceholder
-                }
-
-                Spacer(minLength: 0)
-            }
-            .padding()
-            .frame(maxWidth: 900)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-            .navigationTitle("Planner")
-            .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                        isPresentingNewPlan = true
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .accessibilityLabel("Add plan")
-                    .accessibilityIdentifier("addPlanButton")
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button("Today") {
-                        selectedDate = plannerCalendar.startOfDay(for: .now)
-                    }
-                    .disabled(plannerCalendar.isDateInToday(selectedDate))
-                    .accessibilityIdentifier("returnToTodayButton")
-                }
-            }
-            .sheet(isPresented: $isPresentingNewPlan) {
-                NewPlanSheet { title, notes in
-                    addPlan(title: title, notes: notes)
-                }
-            }
-            .alert("Unable to save plan", isPresented: saveErrorBinding) {
-                Button("OK", role: .cancel) { saveError = nil }
-            } message: {
-                Text(saveError ?? "Please try again.")
-            }
-        }
-    }
-
-    private var todayContent: some View {
         Group {
-            if tasks.isEmpty {
-                ContentUnavailableView {
-                    Label("No plans yet", systemImage: "calendar")
-                } description: {
-                    Text("Create a plan to start building your local planner.")
-                } actions: {
-                    Button("Add plan") {
-                        isPresentingNewPlan = true
-                    }
-                    .buttonStyle(.borderedProminent)
+            if isRegular {
+                NavigationSplitView {
+                    plannerColumn
+                        .navigationSplitViewColumnWidth(min: 340, ideal: 420, max: 520)
+                } detail: {
+                    NavigationStack { detailColumn }
                 }
-                .accessibilityIdentifier("emptyPlannerState")
             } else {
-                List {
-                    Section {
-                        ForEach(tasks) { task in
-                            taskRow(task)
-                        }
-                    } header: {
-                        Text("Unscheduled")
-                    } footer: {
-                        Text("These plans have no assigned date. They are not counted as plans for the selected day.")
-                    }
+                NavigationStack { plannerColumn }
+            }
+        }
+        .sheet(item: $editorTarget) { target in
+            editor(for: target)
+        }
+        .confirmationDialog(
+            "Delete this plan?",
+            isPresented: Binding(
+                get: { pendingDelete != nil },
+                set: { if !$0 { pendingDelete = nil } }
+            ),
+            titleVisibility: .visible,
+            presenting: pendingDelete
+        ) { plan in
+            Button("Delete", role: .destructive) { viewModel.delete(plan) }
+                .accessibilityIdentifier("confirmDeleteButton")
+            Button("Cancel", role: .cancel) {}
+        } message: { plan in
+            Text("\"\(plan.title)\" and its completion history will be removed. This cannot be undone.")
+        }
+        .alert(
+            "Something went wrong",
+            isPresented: Binding(
+                get: { viewModel.errorMessage != nil },
+                set: { if !$0 { viewModel.errorMessage = nil } }
+            )
+        ) {
+            Button("OK") { viewModel.errorMessage = nil }
+        } message: {
+            Text(viewModel.errorMessage ?? "")
+        }
+        .onAppear { viewModel.reload() }
+    }
+
+    // MARK: - Columns
+
+    private var plannerColumn: some View {
+        VStack(spacing: 12) {
+            header
+                .padding(.horizontal)
+            planList
+        }
+        .padding(.top, 8)
+        .navigationTitle("Planner")
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button("Today") { viewModel.goToToday() }
+                    .disabled(viewModel.isShowingCurrentPeriod)
+                    .accessibilityIdentifier("returnToTodayButton")
+            }
+            ToolbarItem(placement: .topBarTrailing) {
+                Button {
+                    editorTarget = .new
+                } label: {
+                    Image(systemName: "plus")
                 }
-                .listStyle(.insetGrouped)
-                .accessibilityIdentifier("unscheduledPlansList")
+                .accessibilityLabel("Add plan")
+                .accessibilityIdentifier("addPlanButton")
             }
         }
     }
 
-    private var dayNavigation: some View {
-        HStack {
-            Button {
-                moveDate(by: -1)
-            } label: {
-                Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44)
+    @ViewBuilder
+    private var detailColumn: some View {
+        if let plan = viewModel.selectedPlan {
+            PlanDetailView(
+                plan: plan,
+                isCompleted: viewModel.isCompleted(plan),
+                periodTitle: viewModel.periodTitle,
+                onToggle: { viewModel.toggle(plan) },
+                onEdit: { editorTarget = .edit(plan) },
+                onArchive: { viewModel.archive(plan) },
+                onDelete: { pendingDelete = plan }
+            )
+        } else {
+            ContentUnavailableView(
+                "Select a plan",
+                systemImage: "sidebar.right",
+                description: Text("Choose a plan to see its details.")
+            )
+            .accessibilityIdentifier("emptyDetailState")
+        }
+    }
+
+    // MARK: - Header
+
+    private var header: some View {
+        VStack(spacing: 12) {
+            Picker("Planner view", selection: $viewModel.mode) {
+                ForEach(PlannerMode.allCases) { option in
+                    Text(option.rawValue).tag(option)
+                }
             }
-            .accessibilityLabel("Previous day")
-            .accessibilityIdentifier("previousDateButton")
+            .pickerStyle(.segmented)
+            .accessibilityIdentifier("plannerViewPicker")
+
+            periodNavigation
+
+            if viewModel.mode == .week {
+                weekDayPicker
+            }
+        }
+    }
+
+    private var periodNavigation: some View {
+        let ids = navigationIdentifiers
+        return HStack {
+            Button {
+                viewModel.goToPrevious()
+            } label: {
+                Image(systemName: "chevron.left")
+            }
+            .accessibilityLabel("Previous")
+            .accessibilityIdentifier(ids.previous)
 
             Spacer()
 
-            VStack(spacing: 4) {
-                Text(selectedDate.formatted(.dateTime.weekday(.wide).month(.wide).day().year()))
-                    .font(.title3.weight(.semibold))
-                    .accessibilityIdentifier("selectedDateTitle")
-                if plannerCalendar.isDateInToday(selectedDate) {
-                    Text("Today").font(.caption).foregroundStyle(.secondary)
+            VStack(spacing: 2) {
+                Text(viewModel.periodTitle)
+                    .font(.headline)
+                    .accessibilityIdentifier(ids.title)
+                let total = viewModel.visiblePlans.count
+                if total > 0 {
+                    Text("\(viewModel.completedCount) of \(total) done")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityIdentifier("periodProgress")
                 }
             }
 
             Spacer()
 
             Button {
-                moveDate(by: 1)
+                viewModel.goToNext()
             } label: {
-                Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44)
+                Image(systemName: "chevron.right")
             }
-            .accessibilityLabel("Next day")
-            .accessibilityIdentifier("nextDateButton")
+            .accessibilityLabel("Next")
+            .accessibilityIdentifier(ids.next)
         }
     }
 
-    private var weekNavigation: some View {
-        HStack {
-            Button {
-                moveDate(by: -7)
-            } label: {
-                Image(systemName: "chevron.left").frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityLabel("Previous week")
-            .accessibilityIdentifier("previousWeekButton")
-
-            Spacer()
-
-            Text(weekTitle)
-                .font(.title3.weight(.semibold))
-                .accessibilityIdentifier("selectedWeekTitle")
-
-            Spacer()
-
-            Button {
-                moveDate(by: 7)
-            } label: {
-                Image(systemName: "chevron.right").frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityLabel("Next week")
-            .accessibilityIdentifier("nextWeekButton")
+    private var navigationIdentifiers: (previous: String, next: String, title: String) {
+        switch viewModel.mode {
+        case .today: return ("previousDateButton", "nextDateButton", "selectedDateTitle")
+        case .week: return ("previousWeekButton", "nextWeekButton", "selectedWeekTitle")
+        case .month, .year: return ("previousPeriodButton", "nextPeriodButton", "selectedPeriodTitle")
         }
     }
 
     private var weekDayPicker: some View {
-        HStack(spacing: 6) {
-            ForEach(weekDates, id: \.self) { date in
-                let selected = plannerCalendar.isDate(date, inSameDayAs: selectedDate)
+        let calendar = viewModel.calendar.calendar
+        return HStack(spacing: 6) {
+            ForEach(Array(viewModel.weekDates.enumerated()), id: \.offset) { index, day in
+                let isSelected = calendar.isDate(day, inSameDayAs: viewModel.selectedDate)
                 Button {
-                    selectedDate = plannerCalendar.startOfDay(for: date)
+                    viewModel.select(day: day)
                 } label: {
-                    VStack(spacing: 8) {
-                        Text(date.formatted(.dateTime.weekday(.narrow)))
-                            .font(.caption)
-                            .foregroundStyle(selected ? Color.white : Color.secondary)
-                        Text(date.formatted(.dateTime.day()))
-                            .font(.headline)
-                            .foregroundStyle(selected ? Color.white : Color.primary)
+                    VStack(spacing: 2) {
+                        Text(day.formatted(.dateTime.weekday(.abbreviated)))
+                            .font(.caption2)
+                        Text(day.formatted(.dateTime.day()))
+                            .font(.callout.weight(.semibold))
                     }
-                    .frame(maxWidth: .infinity)
-                    .padding(.vertical, 12)
+                    .frame(maxWidth: .infinity, minHeight: 44)
                     .background(
-                        RoundedRectangle(cornerRadius: 12)
-                            .fill(selected ? Color.accentColor : Color(uiColor: .secondarySystemBackground))
+                        isSelected ? Color.accentColor.opacity(0.18) : Color.clear,
+                        in: RoundedRectangle(cornerRadius: 8)
                     )
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(date.formatted(.dateTime.weekday(.wide).month(.wide).day()))
-                .accessibilityAddTraits(selected ? .isSelected : [])
-                .accessibilityIdentifier("weekDay-\(plannerCalendar.component(.weekday, from: date))")
+                .accessibilityIdentifier("weekDay-\(index)")
             }
         }
     }
 
-    private var weekPlaceholder: some View {
-        ContentUnavailableView(
-            "Week view is next",
-            systemImage: "calendar",
-            description: Text("The weekly layout is ready. Date-based plan assignment and weekly content will be connected after the local date rules are confirmed.")
-        )
-        .accessibilityIdentifier("weekPlanContentPlaceholder")
-    }
+    // MARK: - List
 
-    private func taskRow(_ task: TaskItem) -> some View {
-        Button {
-            toggleCompletion(task)
-        } label: {
-            HStack(alignment: .top, spacing: 12) {
-                Image(systemName: task.isCompleted ? "checkmark.circle.fill" : "circle")
-                    .font(.title3)
-                    .foregroundStyle(task.isCompleted ? Color.accentColor : Color.secondary)
-                    .padding(.top, 1)
-
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(task.title)
-                        .strikethrough(task.isCompleted)
-                        .foregroundStyle(task.isCompleted ? Color.secondary : Color.primary)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
-                    if !task.notes.isEmpty {
-                        Text(task.notes)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+    private var planList: some View {
+        let scheduled = viewModel.visiblePlans
+        let unscheduled = viewModel.unscheduledPlans
+        return List(selection: isRegular ? $viewModel.selectedPlanID : nil) {
+            if !scheduled.isEmpty {
+                Section(viewModel.mode.basePeriod.displayName) {
+                    ForEach(scheduled) { plan in
+                        row(for: plan)
                     }
                 }
             }
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel(task.isCompleted ? "Mark \(task.title) incomplete" : "Mark \(task.title) complete")
-        .accessibilityIdentifier("plan-\(task.id.uuidString)")
-    }
-
-    private var saveErrorBinding: Binding<Bool> {
-        Binding(
-            get: { saveError != nil },
-            set: { if !$0 { saveError = nil } }
-        )
-    }
-
-    private func addPlan(title: String, notes: String) {
-        do {
-            try TaskViewModel(modelContext: modelContext).addTask(title: title, notes: notes)
-        } catch {
-            saveError = error.localizedDescription
-        }
-    }
-
-    private func toggleCompletion(_ task: TaskItem) {
-        do {
-            try TaskViewModel(modelContext: modelContext).toggleCompletion(for: task)
-        } catch {
-            saveError = error.localizedDescription
-        }
-    }
-
-    private func moveDate(by days: Int) {
-        guard let newDate = plannerCalendar.date(byAdding: .day, value: days, to: selectedDate) else { return }
-        selectedDate = plannerCalendar.startOfDay(for: newDate)
-    }
-}
-
-private struct NewPlanSheet: View {
-    @Environment(\.dismiss) private var dismiss
-    @State private var title = ""
-    @State private var notes = ""
-
-    let onSave: (String, String) -> Void
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section("Plan") {
-                    TextField("Title", text: $title)
-                        .accessibilityIdentifier("newPlanTitleField")
-                    TextField("Notes (optional)", text: $notes, axis: .vertical)
-                        .lineLimit(3...6)
-                        .accessibilityIdentifier("newPlanNotesField")
-                }
-
+            if !unscheduled.isEmpty {
                 Section {
-                    Text("This plan is saved locally without an assigned date or time.")
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    ForEach(unscheduled) { plan in
+                        row(for: plan)
+                    }
+                } header: {
+                    Text("Unscheduled")
+                } footer: {
+                    Text("Created before periods were available. Edit a plan to give it a period.")
                 }
+                .accessibilityIdentifier("unscheduledPlansList")
             }
-            .navigationTitle("New Plan")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button("Cancel") {
-                        dismiss()
-                    }
+        }
+        .listStyle(.insetGrouped)
+        .overlay {
+            if scheduled.isEmpty && unscheduled.isEmpty {
+                ContentUnavailableView {
+                    Label("No \(viewModel.mode.basePeriod.displayName.lowercased()) plans", systemImage: "calendar")
+                } description: {
+                    Text("Tap + to add a plan for this period.")
+                } actions: {
+                    Button("Add Plan") { editorTarget = .new }
                 }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("Save") {
-                        onSave(title, notes)
-                        dismiss()
-                    }
-                    .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .accessibilityIdentifier("saveNewPlanButton")
-                }
+                .accessibilityIdentifier("emptyPlannerState")
+            }
+        }
+    }
+
+    private func row(for plan: TaskItem) -> some View {
+        PlanRowView(
+            plan: plan,
+            isCompleted: viewModel.isCompleted(plan),
+            onToggle: { viewModel.toggle(plan) }
+        )
+        .tag(plan.id)
+        .onTapGesture {
+            if isRegular {
+                viewModel.selectedPlanID = plan.id
+            } else {
+                editorTarget = .edit(plan)
+            }
+        }
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = plan }
+            Button("Archive", systemImage: "archivebox") { viewModel.archive(plan) }
+                .tint(.orange)
+        }
+        .swipeActions(edge: .leading) {
+            Button("Edit", systemImage: "pencil") { editorTarget = .edit(plan) }
+                .tint(.blue)
+        }
+        .contextMenu {
+            Button("Edit", systemImage: "pencil") { editorTarget = .edit(plan) }
+            Button("Archive", systemImage: "archivebox") { viewModel.archive(plan) }
+            Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = plan }
+        }
+    }
+
+    // MARK: - Editor
+
+    @ViewBuilder
+    private func editor(for target: EditorTarget) -> some View {
+        switch target {
+        case .new:
+            PlanEditorSheet(draft: viewModel.newDraft(), isEditing: false, isSaving: viewModel.isSaving) { draft in
+                viewModel.save(draft, editing: nil)
+            }
+        case .edit(let plan):
+            PlanEditorSheet(draft: PlanDraft(plan: plan), isEditing: true, isSaving: viewModel.isSaving) { draft in
+                viewModel.save(draft, editing: plan)
             }
         }
     }
