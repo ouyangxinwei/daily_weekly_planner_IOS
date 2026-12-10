@@ -360,3 +360,39 @@ Resume with confirming the main-page design: default landing view, week start da
 1. Map Web period / cycleId rules to a local scheduled-plan representation before assigning plans to a selected date.
 2. Complete Week content using the confirmed mapping.
 3. Add edit and archive flows, then adaptive iPad two-column layout.
+
+
+## 2026-12-10 — 确认 Web 一致的日 / 周周期归属规则并暂停
+
+### 本次核对与决定
+
+- 检查 Web 仓库 `daily_weekly_planner` 中的 `src/planner/planner-domain.js`，重点核对 `PERIODS`、随机周期基类、`periodKey`、`cycleId`、完成键和计划筛选逻辑。
+- 用户明确选择方案 A：iOS 与 Web 版保持一致。
+- 普通 daily / weekly / monthly / yearly 计划按周期类型重复出现在相应周期，不固定绑定到创建日期。
+- daily_random / weekly_random / monthly_random 计划通过 `cycleId` 限定在创建时所属周期；随机周期过期后不再显示。
+- 完成状态按计划、周期类型和周期键独立保存；同一个日计划在不同日期、同一个周计划在不同周分别记录完成状态。
+- 周周期从周一开始；今日视图按选中日期计算日周期，周视图按选中日期所属周计算周周期。
+- `dueAt` 是提醒/截止日期时间，不是计划归属日期；`createdAt` / `updatedAt` 也不能作为计划归属日期。
+- 详细规则写入 `Docs/PLANNER_HOME_DESIGN.md` 第 12 节。
+
+### 当前实现边界
+
+- 既有 Today 页面连接 SwiftData 的 `TaskItem`，但模型没有周期归属字段；旧记录仍显示为 Unscheduled。
+- 此前新增的创建和完成操作仍是本地 SwiftData 操作；完成状态目前还是 TaskItem 上的单一状态，**尚未实现按日/周周期独立完成**。
+- Week 页面仍是占位内容；不能声称日/周周期归属已经在 iOS 中实现。
+- 本次没有修改 Swift 源码、Xcode 工程、SwiftData schema / migration，也没有接入 Supabase。
+- 本次只做规则核对、产品决定记录和交接文档更新。
+
+### 验证情况
+
+- 已检查 Web 周期规则及 iOS 现有设计/交接文档。
+- 文档内容与现有代码边界进行一致性检查。
+- 本次没有运行 Xcode Build、Unit Test、UI Test 或实体 iPad 验收；之前新增的 XCTest 仍未在 Xcode 中执行。
+- 本次没有执行 Swift 代码改动，因此不将本次描述为构建或测试通过。
+
+### 下次继续
+
+1. 先阅读根目录 `HANDOFF.md`，同步最新 `main`。
+2. 先设计最小化的本地周期完成记录方案，至少说明记录键如何对应 `planID + period + periodKey`、普通计划与随机计划如何筛选、旧 TaskItem 如何兼容。
+3. 将方案和受影响文件告知用户，等待明确确认；确认前不要修改 SwiftData 模型或代码。
+4. 方案确认后再实现日/周周期内容和独立完成状态；随后安排适当的 Xcode Build / Unit Test，并在功能里程碑用实体 iPad 验收。
