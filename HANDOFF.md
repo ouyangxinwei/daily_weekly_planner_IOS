@@ -234,3 +234,68 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - The Week view remains an explicit placeholder until Web period/cycle semantics are mapped to local date assignment.
 - Added in-memory SwiftData tests for create, validation, notes, and completion. These tests are added but not yet run in Xcode.
 - Supabase, cloud CRUD, and sync remain deferred.
+
+
+## 6. Latest pause point — 2026-12-10 (read this first)
+
+### Confirmed product rule
+
+The user explicitly selected **Option A: keep iOS behavior aligned with the Web planner**.
+
+- A plan belongs to a period type, not one fixed creation date.
+- Ordinary daily / weekly / monthly / yearly plans appear in every period of their type.
+- Random daily / weekly / monthly plans are temporary and appear only in the cycle identified by their `cycleId`.
+- Completion is period-specific: the same daily plan can be completed independently on different dates; the same weekly plan can be completed independently in different weeks.
+- Week starts Monday.
+- Today uses the selected calendar date's daily period; Week uses the selected date's Monday-based weekly period.
+- `dueAt` is a reminder/deadline only. It does not assign a plan to a day or week. Do not infer ownership from `createdAt` or `updatedAt`, either.
+- The Web reference logic was checked in `src/planner/planner-domain.js`; the full product rule is recorded in [Docs/PLANNER_HOME_DESIGN.md](Docs/PLANNER_HOME_DESIGN.md), section 12.
+
+### Current iOS implementation boundary
+
+- `PlannerHomeView.swift` is the Tasks tab landing page with Today / Week navigation.
+- Today is connected to the existing SwiftData `TaskItem` records. Existing records are explicitly shown as **Unscheduled** because the current model has no period ownership.
+- Creating a plan currently saves title and optional notes locally, without a date/time assignment.
+- Completion currently toggles the single `TaskItem.isCompleted` value. It is **not yet period-specific** and must be redesigned before claiming Web-equivalent completion behavior.
+- Week content is still a placeholder.
+- No period fields, separate completion-record model, or SwiftData migration has been implemented.
+- Supabase authentication/data/sync remains deferred; development login bypass is still the active default.
+
+### Next task — design only, no coding yet
+
+1. Review the Web period semantics and current iOS `TaskItem` / `TaskViewModel` / SwiftData container.
+2. Propose the smallest local representation for completion keyed by plan ID + period + period key, including how existing unscheduled TaskItem records are handled.
+3. Explain expected file/model changes, migration and compatibility risks, and tests.
+4. Present the proposal and wait for the user's explicit approval before changing SwiftData or Swift code.
+
+After approval, implement daily and weekly period filtering and period-specific completion. Then complete Week content, edit/archive flows, and adaptive iPad layout in sensible small steps.
+
+### How to resume on the Mac mini
+
+The repository is `ouyangxinwei/daily_weekly_planner_IOS`, branch `main`.
+
+1. Open Terminal and run:
+
+       cd ~/Projects/daily_weekly_planner_IOS
+       git status --short --branch
+
+2. If the working tree is clean, synchronize:
+
+       git pull --ff-only origin main
+
+   If it is not clean, do not discard or overwrite local work. Inspect `git diff` and `git status` first, preserve or commit the work as appropriate, then sync.
+
+3. Open the Xcode project:
+
+       open DailyWeeklyPlanner-iOS.xcodeproj
+
+4. For the next ChatGPT / developer session, start with:
+
+   > 继续开发慢慢计划 iOS 版。先阅读仓库 HANDOFF.md、AGENTS.md、Docs/PLANNER_HOME_DESIGN.md 和 Docs/ROADMAP.md。今天已确认 iOS 与 Web 版采用相同的 period / cycleId / periodKey 规则。先检查当前代码并提出最小化的本地周期完成状态设计，说明旧 TaskItem 如何兼容；先给我方案，等我确认后再改 SwiftData 或代码。不要接入 Supabase，也不要把 dueAt 当作计划日期。
+
+### Verification boundary at this pause
+
+- Today's work is product-rule confirmation and documentation only; no Swift source, Xcode project, SwiftData schema, or Supabase code was changed.
+- No Xcode Build / Unit Test / UI Test or physical iPad acceptance was run today.
+- The XCTest cases added during the earlier Today local-data work remain unexecuted in Xcode.
+- This is a documentation / design checkpoint, not a claim that correct period ownership or period-specific completion has been implemented.
