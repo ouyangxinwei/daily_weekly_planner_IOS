@@ -483,3 +483,17 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：2 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 6：工作区模块
+
+### 完成事项
+
+- 新增 `Domain/WorkspaceModule.swift`、`Models/ModuleItem.swift`（`ModuleItem`、`ModuleCategory`，注册到 `ModelContainerFactory`）、`Repositories/ModuleRepository.swift`、`ViewModels/ModuleViewModel.swift`、`Views/Modules/ModuleWorkspaceView.swift`、`ModuleRepositoryTests.swift`（未运行）、`Docs/WORKSPACE_MODULES.md`。
+- `ModulesView` 改为 6 个工作区模块入口 + 外语学习工作区（阶段 7）/ 开发日记（阶段 9）占位。
+- `CategoryManagerView` 改为泛型（`CategoryManaging` 协议），计划与模块共用。
+- 决定：6 个模块共用一套实现（Web 本身共用 `normalizePlan`）；整理模块完成状态按 Web 规则每日重置。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：6 个新文件均有四处引用。

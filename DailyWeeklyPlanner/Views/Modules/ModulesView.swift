@@ -1,65 +1,84 @@
 import SwiftUI
+import SwiftData
 
-/// Workspace modules planned after the core planner (roadmap stages 6–9).
-enum PlannerModule: String, CaseIterable, Identifiable, Hashable {
-    case work, language, organize, results, future, memo, devDiary
-
-    var id: String { rawValue }
-
-    var title: String {
-        switch self {
-        case .work: return "Work"
-        case .language: return "Language Learning"
-        case .organize: return "Organize"
-        case .results: return "Results"
-        case .future: return "Future"
-        case .memo: return "Memo"
-        case .devDiary: return "Development Diary"
-        }
-    }
-
-    var systemImage: String {
-        switch self {
-        case .work: return "briefcase"
-        case .language: return "character.book.closed"
-        case .organize: return "tray.full"
-        case .results: return "chart.bar"
-        case .future: return "sparkles"
-        case .memo: return "note.text"
-        case .devDiary: return "book.pages"
-        }
-    }
-
-    var plannedStage: Int {
-        switch self {
-        case .work: return 6
-        case .language: return 7
-        case .organize, .results, .future, .memo: return 8
-        case .devDiary: return 9
-        }
-    }
+/// Entries of the Modules tab: six workspace modules (stage 6) and later modules.
+enum ModuleDestination: Hashable {
+    case workspace(WorkspaceModule)
+    case languageLearning
+    case devDiary
 }
 
-/// Modules tab root. Push navigation; back returns to this list.
+/// Modules tab root. Push navigation; the system back button returns to this list.
 struct ModulesView: View {
+    @Query(filter: #Predicate<ModuleItem> { $0.archivedAt == nil }) private var activeItems: [ModuleItem]
+
     var body: some View {
         NavigationStack {
-            List(PlannerModule.allCases) { module in
-                NavigationLink(value: module) {
-                    Label(module.title, systemImage: module.systemImage)
+            List {
+                Section("Workspaces") {
+                    ForEach(WorkspaceModule.allCases) { module in
+                        NavigationLink(value: ModuleDestination.workspace(module)) {
+                            moduleRow(module)
+                        }
+                        .accessibilityIdentifier("module-\(module.rawValue)")
+                    }
                 }
-                .accessibilityIdentifier("module-\(module.rawValue)")
+                Section("Coming later") {
+                    NavigationLink(value: ModuleDestination.languageLearning) {
+                        Label("Language Learning Workspace", systemImage: "globe")
+                    }
+                    .accessibilityIdentifier("module-languageLearning")
+                    NavigationLink(value: ModuleDestination.devDiary) {
+                        Label("Development Diary", systemImage: "book.pages")
+                    }
+                    .accessibilityIdentifier("module-devDiary")
+                }
             }
             .navigationTitle("Modules")
-            .navigationDestination(for: PlannerModule.self) { module in
-                EmptyStateView(
-                    title: module.title,
-                    systemImage: module.systemImage,
-                    message: "This module is planned for roadmap stage \(module.plannedStage)."
-                )
-                .navigationTitle(module.title)
-                .navigationBarTitleDisplayMode(.inline)
+            .navigationDestination(for: ModuleDestination.self) { destination in
+                switch destination {
+                case .workspace(let module):
+                    ModuleWorkspaceScreen(module: module)
+                case .languageLearning:
+                    laterModule("Language Learning Workspace", systemImage: "globe", stage: 7)
+                case .devDiary:
+                    laterModule("Development Diary", systemImage: "book.pages", stage: 9)
+                }
             }
         }
+    }
+
+    private func moduleRow(_ module: WorkspaceModule) -> some View {
+        let items = activeItems.filter { $0.moduleRaw == module.rawValue }
+        let open = items.filter { !$0.isCompleted(on: .now) }.count
+        return HStack {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(module.title)
+                    Text(module.subtitle)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+            } icon: {
+                Image(systemName: module.systemImage)
+            }
+            Spacer()
+            if open > 0 {
+                Text("\(open)")
+                    .font(.callout.monospacedDigit())
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("\(open) open items")
+            }
+        }
+    }
+
+    private func laterModule(_ title: String, systemImage: String, stage: Int) -> some View {
+        EmptyStateView(
+            title: title,
+            systemImage: systemImage,
+            message: "This module is planned for roadmap stage \(stage)."
+        )
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
     }
 }

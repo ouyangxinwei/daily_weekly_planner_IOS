@@ -1,8 +1,11 @@
 import SwiftUI
 
-/// Add, rename, reorder and delete plan categories (Web category dialog equivalent).
-struct CategoryManagerView: View {
-    @Bindable var viewModel: PlannerViewModel
+/// Add, rename, reorder and delete categories (Web category dialog equivalent).
+/// Works for the planner and for every workspace module (`CategoryManaging`).
+struct CategoryManagerView<Model: CategoryManaging>: View {
+    @Bindable var viewModel: Model
+    /// Module screens show their own error alert; the planner relies on the root alert.
+    var showsErrorAlert = false
 
     @State private var newName = ""
     @State private var renaming: String?
@@ -63,6 +66,7 @@ struct CategoryManagerView: View {
             }
         }
         .onAppear { viewModel.reload() }
+        .modifier(OptionalErrorAlert(isEnabled: showsErrorAlert, message: $viewModel.errorMessage))
     }
 
     private func deleteSheet(for name: String) -> some View {
@@ -70,8 +74,8 @@ struct CategoryManagerView: View {
         return NavigationStack {
             Form {
                 Section {
-                    Text("\(viewModel.planCount(inCategory: name)) plan(s) in \"\(name)\" will be moved.")
-                    Picker("Move plans to", selection: $deleteTarget) {
+                    Text("\(viewModel.planCount(inCategory: name)) item(s) in \"\(name)\" will be moved.")
+                    Picker("Move items to", selection: $deleteTarget) {
                         ForEach(targets, id: \.self) { Text($0).tag($0) }
                     }
                     .accessibilityIdentifier("categoryDeleteTarget")
@@ -113,5 +117,18 @@ struct CategoryManagerView: View {
         }
         deleteTarget = viewModel.categories.first { $0 != name } ?? ""
         deleting = name
+    }
+}
+
+private struct OptionalErrorAlert: ViewModifier {
+    let isEnabled: Bool
+    @Binding var message: String?
+
+    func body(content: Content) -> some View {
+        if isEnabled {
+            content.errorAlert($message)
+        } else {
+            content
+        }
     }
 }
