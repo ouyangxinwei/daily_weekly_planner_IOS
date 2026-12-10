@@ -8,6 +8,7 @@ enum ModuleDestination: Hashable {
     case workspaceSearch(WorkspaceModule, String)
     case languageLearning
     case devDiary
+    case aiTools
 }
 
 /// Modules tab root. Push navigation; the system back button returns to this list.
@@ -42,7 +43,9 @@ struct ModulesView: View {
                 case .languageLearning:
                     LanguageStudyScreen()
                 case .devDiary:
-                    laterModule("Development Diary", systemImage: "book.pages", stage: 9)
+                    DiaryScreen()
+                case .aiTools:
+                    AIToolsScreen()
                 }
             }
         }
@@ -119,11 +122,19 @@ struct ModulesView: View {
                     }
                     .accessibilityIdentifier("module-languageLearning")
                 }
-                Section("Coming later") {
+                Section {
                     NavigationLink(value: ModuleDestination.devDiary) {
                         Label("Development Diary", systemImage: "book.pages")
                     }
                     .accessibilityIdentifier("module-devDiary")
+                    NavigationLink(value: ModuleDestination.aiTools) {
+                        Label("AI Tools", systemImage: "sparkles.rectangle.stack")
+                    }
+                    .accessibilityIdentifier("module-aiTools")
+                } header: {
+                    Text("Tools")
+                } footer: {
+                    Text("Stored on this device only. Company and admin features of the Web app are not available on iOS.")
                 }
             }
     }

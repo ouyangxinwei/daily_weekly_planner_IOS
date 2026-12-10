@@ -524,3 +524,16 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：2 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 9：开发日记与 AI 工作管理
+
+### 完成事项
+
+- 新增 `Domain/AuxiliaryDomain.swift`、`Models/AuxiliaryModels.swift`（`DiaryEntry`、`AITool`、`AIToolCategory`，注册到 `ModelContainerFactory`）、`Repositories/AuxiliaryRepositories.swift`、`ViewModels/AuxiliaryViewModels.swift`、`Views/Auxiliary/DiaryView.swift`、`Views/Auxiliary/AIToolsView.swift`、`AuxiliaryModuleTests.swift`（未运行）、`Docs/AUXILIARY_MODULES.md`。
+- Modules 页新增 Tools 分区（开发日记、AI Tools）。
+- 决定：开发日记在 iOS 先本地保存（Web 只存云端），同步方案留到阶段 12；学习会议暂不纳入。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：7 个新文件均有四处引用。

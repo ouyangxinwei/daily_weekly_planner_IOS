@@ -238,7 +238,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ## 6. Latest pause point — 2026-12-10 evening (read this first)
 
-Stages 0–8 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
+Stages 0–9 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
 
 ### What exists now (code written, unverified)
 
@@ -251,17 +251,18 @@ Stages 0–8 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.
 - Stage 6: six workspace modules (work, language tasks, organize, results, future, memo) sharing the Web plan shape — `WorkspaceModule`, `ModuleItem` / `ModuleCategory`, `ModuleRepository`, `ModuleViewModel`, `ModuleWorkspaceView`; generic `CategoryManagerView`. Scope and not-doing list: [Docs/WORKSPACE_MODULES.md](Docs/WORKSPACE_MODULES.md).
 - Stage 7: language-learning workspace mirroring Web V2.1.0 (home, content, TOEIC bank, practice, review, records, notes, Web-compatible JSON import/export) — `StudyDomain`, `StudyItem`/`StudyRecord`/`StudyNote`, `StudyRepository`, `LanguageStudyViewModel`, `Views/LanguageLearning/`. See [Docs/LANGUAGE_LEARNING.md](Docs/LANGUAGE_LEARNING.md).
 - Stage 8: module item detail page, memo source tag, global search across plans and the six modules (Modules tab search bar). Results metrics / future milestones / memo pinning do not exist on Web and are parked. See [Docs/PERSONAL_MODULES.md](Docs/PERSONAL_MODULES.md).
+- Stage 9: development diary (local on iOS; Web keeps it in Supabase) with week/day views, weekly review and search; AI tools manager with Web-compatible JSON merge import/export. See [Docs/AUXILIARY_MODULES.md](Docs/AUXILIARY_MODULES.md).
 - Random plans are never deleted on iOS (Web deletes expired ones); they are filtered by the selected period.
 
 ### Next task — first verification pass on the Mac mini
 
 1. `git pull --ff-only origin main`, open `DailyWeeklyPlanner-iOS.xcodeproj`.
-2. Build. Expect to fix compile errors: the `project.pbxproj` entries (Domain, Repositories, Archive, Categories, Modules, LanguageLearning groups; 30 new app files + 5 test files) and new SwiftUI code were written by hand without Xcode.
+2. Build. Expect to fix compile errors: the `project.pbxproj` entries (Domain, Repositories, Archive, Categories, Modules, LanguageLearning, Auxiliary groups; 36 new app files + 6 test files) and new SwiftUI code were written by hand without Xcode.
 3. Run Unit Tests (`TaskItemTests`, new `PlannerCalendarTests`). The UI test now asserts `navigationBars["Planner"]` (changed in stage 5, not yet run).
 4. Check SwiftData lightweight migration on a store that already has old `TaskItem` rows (iPad).
 5. Check reminder permission prompt and a scheduled notification on the iPad.
 6. Import a Web language-workspace backup JSON on the iPad and check the TOEIC pages.
-7. Then continue with roadmap stage 9.
+7. Then continue with roadmap stage 10.
 
 ### Verification boundary at this pause
 
