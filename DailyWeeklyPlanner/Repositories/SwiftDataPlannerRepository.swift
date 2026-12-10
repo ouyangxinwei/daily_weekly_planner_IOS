@@ -96,6 +96,86 @@ final class SwiftDataPlannerRepository: PlannerRepository {
         try save()
     }
 
+    // MARK: - Categories
+
+    func categories() throws -> [String] {
+        try categoryRecords().map(\.name)
+    }
+
+    func addCategory(_ name: String) throws {
+        let records = try categoryRecords()
+        let clean = try CategoryRules.validate(name, existing: records.map(\.name))
+        context.insert(PlannerCategory(name: clean, sortOrder: (records.last?.sortOrder ?? -1) + 1))
+        try save()
+    }
+
+    func renameCategory(_ old: String, to new: String) throws {
+        let records = try categoryRecords()
+        guard let record = records.first(where: { $0.name == old }) else { throw PlannerError.categoryNotFound }
+        let clean = try CategoryRules.validate(new, existing: records.map(\.name), replacing: old)
+        guard clean != old else { return }
+        record.name = clean
+        record.syncState = "pending"
+        for plan in try plans(inCategory: old) {
+            plan.category = clean
+            touch(plan)
+        }
+        try save()
+    }
+
+    func deleteCategory(_ name: String, movingPlansTo target: String) throws {
+        let records = try categoryRecords()
+        guard records.count > 1 else { throw PlannerError.lastCategory }
+        guard let record = records.first(where: { $0.name == name }),
+              target != name,
+              records.contains(where: { $0.name == target })
+        else { throw PlannerError.categoryNotFound }
+        for plan in try plans(inCategory: name) {
+            plan.category = target
+            touch(plan)
+        }
+        context.delete(record)
+        try save()
+    }
+
+    func moveCategory(fromOffsets: IndexSet, toOffset: Int) throws {
+        var records = try categoryRecords()
+        records.move(fromOffsets: fromOffsets, toOffset: toOffset)
+        for (index, record) in records.enumerated() where record.sortOrder != index {
+            record.sortOrder = index
+            record.syncState = "pending"
+        }
+        try save()
+    }
+
+    func planCount(inCategory name: String) throws -> Int {
+        try plans(inCategory: name).count
+    }
+
+    private func categoryRecords() throws -> [PlannerCategory] {
+        let descriptor = FetchDescriptor<PlannerCategory>(sortBy: [SortDescriptor(\.sortOrder)])
+        let records = try context.fetch(descriptor)
+        guard records.isEmpty else { return records }
+        // First use: seed the Web defaults plus any category already used by plans.
+        var names = PlanCategory.defaults
+        for plan in try context.fetch(FetchDescriptor<TaskItem>()) {
+            if let used = plan.category, !names.contains(where: { $0.caseInsensitiveCompare(used) == .orderedSame }) {
+                names.append(used)
+            }
+        }
+        let seeded = names.enumerated().map { PlannerCategory(name: $0.element, sortOrder: $0.offset) }
+        seeded.forEach(context.insert)
+        try save()
+        return seeded
+    }
+
+    /// Plans whose category is `name`. Plans without a category count as the fallback category.
+    private func plans(inCategory name: String) throws -> [TaskItem] {
+        try context.fetch(FetchDescriptor<TaskItem>()).filter {
+            ($0.category ?? PlanCategory.fallback) == name && $0.isScheduled
+        }
+    }
+
     // MARK: - Private
 
     private func apply(_ draft: PlanDraft, to plan: TaskItem, on date: Date, isNew: Bool) {

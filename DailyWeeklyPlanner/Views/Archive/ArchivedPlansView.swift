@@ -17,6 +17,17 @@ struct MoreView: View {
                     }
                 }
                 .accessibilityIdentifier("archivedPlansLink")
+
+                NavigationLink {
+                    CategoryManagerView(viewModel: viewModel)
+                } label: {
+                    LabeledContent {
+                        Text("\(viewModel.categories.count)")
+                    } label: {
+                        Label("Categories", systemImage: "tag")
+                    }
+                }
+                .accessibilityIdentifier("categoriesLink")
             }
             .navigationTitle("More")
             .onAppear { viewModel.reload() }

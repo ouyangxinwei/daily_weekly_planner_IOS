@@ -50,9 +50,9 @@ struct PlanRowView: View {
                         .padding(.horizontal, 6)
                         .padding(.vertical, 2)
                         .background(.quaternary, in: Capsule())
+                        .foregroundStyle(item.hasPrefix("Overdue") ? Color.red : Color.secondary)
                 }
             }
-            .foregroundStyle(.secondary)
         }
     }
 
@@ -60,9 +60,10 @@ struct PlanRowView: View {
         var items: [String] = []
         if let period = plan.period, period.isRandom { items.append("One-off") }
         if let category = plan.category { items.append(category) }
-        if plan.priority > 1 { items.append("P\(plan.priority)") }
+        if plan.priority > 1 { items.append(String(repeating: "★", count: plan.priority)) }
         if let dueAt = plan.dueAt {
-            items.append(dueAt.formatted(date: .abbreviated, time: .shortened))
+            let prefix = (!isCompleted && dueAt < .now) ? "Overdue · " : ""
+            items.append(prefix + dueAt.formatted(date: .abbreviated, time: .shortened))
         }
         if plan.referenceURL != nil { items.append("Link") }
         return items

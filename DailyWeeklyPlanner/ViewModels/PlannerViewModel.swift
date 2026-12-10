@@ -31,6 +31,11 @@ final class PlannerViewModel {
     var selectedPlanID: UUID?
     var errorMessage: String?
     private(set) var isSaving = false
+    var listOptions = PlanListOptions(sort: PlannerViewModel.storedSortMode) {
+        didSet { UserDefaults.standard.set(listOptions.sort.rawValue, forKey: Self.sortModeKey) }
+    }
+    private(set) var categories: [String] = PlanCategory.defaults
+    private(set) var reminderAuthorization: ReminderAuthorization = .notDetermined
 
     private(set) var plans: [TaskItem] = []
     private(set) var archived: [TaskItem] = []
@@ -38,27 +43,44 @@ final class PlannerViewModel {
 
     let calendar: PlannerCalendar
     private let repository: PlannerRepository
+    private let reminders: ReminderScheduling
 
-    init(repository: PlannerRepository, calendar: PlannerCalendar = .current, now: Date = .now) {
+    private static let sortModeKey = "planner.sortMode"
+    private static var storedSortMode: PlanSortMode {
+        UserDefaults.standard.string(forKey: sortModeKey).flatMap(PlanSortMode.init(rawValue:)) ?? .priorityDesc
+    }
+
+    init(
+        repository: PlannerRepository,
+        reminders: ReminderScheduling? = nil,
+        calendar: PlannerCalendar = .current,
+        now: Date = .now
+    ) {
         self.repository = repository
+        self.reminders = reminders ?? LocalReminderScheduler()
         self.calendar = calendar
         self.selectedDate = calendar.calendar.startOfDay(for: now)
     }
 
     // MARK: - Derived data
 
-    /// Scheduled plans of the current mode for the selected date, highest priority first.
+    /// All scheduled plans of the current period instance, before filtering.
+    var periodPlans: [TaskItem] {
+        plans.filter { $0.isVisible(in: mode.basePeriod, on: selectedDate, calendar: calendar) }
+    }
+
+    /// Period plans after category filter, search and sort (Web `getPlanList` order).
     var visiblePlans: [TaskItem] {
-        plans
-            .filter { $0.isVisible(in: mode.basePeriod, on: selectedDate, calendar: calendar) }
-            .sorted(by: Self.priorityOrder)
+        listOptions.sorted(periodPlans.filter(listOptions.matches)) { self.isCompleted($0) }
     }
 
     /// Legacy records without a period; only shown in Today.
     var unscheduledPlans: [TaskItem] {
         guard mode == .today else { return [] }
-        return plans.filter { !$0.isScheduled }
+        return plans.filter { !$0.isScheduled && listOptions.matches($0) }
     }
+
+    var periodPlanCount: Int { periodPlans.count }
 
     var selectedPlan: TaskItem? {
         guard let selectedPlanID else { return nil }
@@ -87,7 +109,7 @@ final class PlannerViewModel {
         }
     }
 
-    var completedCount: Int { visiblePlans.filter(isCompleted).count }
+    var completedCount: Int { periodPlans.filter { isCompleted($0) }.count }
 
     func isCompleted(_ plan: TaskItem) -> Bool {
         guard let period = plan.period else { return plan.isCompleted }
@@ -112,6 +134,10 @@ final class PlannerViewModel {
         do {
             plans = try repository.allPlans()
             archived = try repository.archivedPlans()
+            categories = try repository.categories()
+            if listOptions.category != PlanListOptions.allCategories && !categories.contains(listOptions.category) {
+                listOptions.category = PlanListOptions.allCategories
+            }
             refreshCompletions()
         } catch {
             errorMessage = error.localizedDescription
@@ -132,6 +158,12 @@ final class PlannerViewModel {
     func newDraft() -> PlanDraft {
         var draft = PlanDraft()
         draft.period = mode.basePeriod
+        if !categories.contains(draft.category), let first = categories.first {
+            draft.category = first // Web fallback = categories[0]
+        }
+        if listOptions.category != PlanListOptions.allCategories {
+            draft.category = listOptions.category
+        }
         return draft
     }
 
@@ -142,13 +174,16 @@ final class PlannerViewModel {
         isSaving = true
         defer { isSaving = false }
         do {
+            let saved: TaskItem
             if let plan {
                 try repository.update(plan, with: draft, on: selectedDate)
+                saved = plan
             } else {
-                let created = try repository.create(draft, on: selectedDate)
-                selectedPlanID = created.id
+                saved = try repository.create(draft, on: selectedDate)
+                selectedPlanID = saved.id
             }
             reload()
+            syncReminder(for: saved, requestingAuthorization: draft.hasDueAt)
             return true
         } catch {
             errorMessage = error.localizedDescription
@@ -161,17 +196,77 @@ final class PlannerViewModel {
     }
 
     func archive(_ plan: TaskItem) {
+        reminders.cancel(planID: plan.id)
         perform { try repository.archive(plan) }
         if selectedPlanID == plan.id { selectedPlanID = nil }
     }
 
     func unarchive(_ plan: TaskItem) {
         perform { try repository.unarchive(plan) }
+        syncReminder(for: plan, requestingAuthorization: false)
     }
 
     func delete(_ plan: TaskItem) {
         if selectedPlanID == plan.id { selectedPlanID = nil }
+        reminders.cancel(planID: plan.id)
         perform { try repository.delete(plan) }
+    }
+
+    // MARK: - Categories
+
+    func addCategory(_ name: String) -> Bool {
+        attempt { try repository.addCategory(name) }
+    }
+
+    func renameCategory(_ old: String, to new: String) -> Bool {
+        let ok = attempt { try repository.renameCategory(old, to: new) }
+        if ok, listOptions.category == old {
+            listOptions.category = new.trimmingCharacters(in: .whitespacesAndNewlines)
+        }
+        return ok
+    }
+
+    func deleteCategory(_ name: String, movingPlansTo target: String) -> Bool {
+        attempt { try repository.deleteCategory(name, movingPlansTo: target) }
+    }
+
+    func moveCategories(fromOffsets: IndexSet, toOffset: Int) {
+        _ = attempt { try repository.moveCategory(fromOffsets: fromOffsets, toOffset: toOffset) }
+    }
+
+    func planCount(inCategory name: String) -> Int {
+        (try? repository.planCount(inCategory: name)) ?? 0
+    }
+
+    // MARK: - Reminders
+
+    func refreshReminderAuthorization() async {
+        reminderAuthorization = await reminders.authorizationStatus()
+    }
+
+    /// Called when the user turns on a due time in the editor.
+    func requestReminderAuthorization() async {
+        reminderAuthorization = await reminders.requestAuthorization()
+    }
+
+    private func syncReminder(for plan: TaskItem, requestingAuthorization: Bool) {
+        Task {
+            if requestingAuthorization && reminderAuthorization == .notDetermined {
+                reminderAuthorization = await reminders.requestAuthorization()
+            }
+            await reminders.sync(plan)
+        }
+    }
+
+    private func attempt(_ action: () throws -> Void) -> Bool {
+        do {
+            try action()
+            reload()
+            return true
+        } catch {
+            errorMessage = error.localizedDescription
+            return false
+        }
     }
 
     private func perform(_ action: () throws -> Void) {

@@ -62,4 +62,15 @@ protocol PlannerRepository {
     func archive(_ plan: TaskItem) throws
     func unarchive(_ plan: TaskItem) throws
     func delete(_ plan: TaskItem) throws
+
+    // Categories (Web `categories` array semantics)
+    /// Ordered category names; seeds the Web defaults on first use.
+    func categories() throws -> [String]
+    func addCategory(_ name: String) throws
+    /// Renames a category and moves every plan that used it.
+    func renameCategory(_ old: String, to new: String) throws
+    /// Deletes a category and moves its plans (including archived ones) to `target`.
+    func deleteCategory(_ name: String, movingPlansTo target: String) throws
+    func moveCategory(fromOffsets: IndexSet, toOffset: Int) throws
+    func planCount(inCategory name: String) throws -> Int
 }

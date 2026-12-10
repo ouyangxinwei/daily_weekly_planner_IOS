@@ -455,3 +455,16 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：12 个新文件均有 BuildFile、FileRef、Group、Sources 引用。
+
+
+## 2026-12-10 — 阶段 4：分类、优先级、时间与提醒
+
+### 完成事项
+
+- 新增 `Models/PlannerCategory.swift`（注册到 `ModelContainerFactory`）、`Domain/PlanListOptions.swift`（排序 / 筛选 / 搜索、分类名称规则）、`Services/ReminderScheduler.swift`、`Views/Categories/CategoryManagerView.swift`、`PlannerListTests.swift`（未运行）、`Docs/FIELD_CONTRACT.md`。
+- 修改 `PlannerError`、`PlannerRepository` / `SwiftDataPlannerRepository`（分类增删改排、删除时移动计划）、`PlannerViewModel`（列表选项、分类、提醒）、`PlannerHomeView`（搜索栏、排序 / 筛选菜单、无结果状态）、`PlanEditorSheet`（动态分类、提醒授权状态、周期与提醒说明）、`PlanRowView`（★ 优先级、逾期标红）、`MoreView`（分类入口）。
+- 决定：不另设"计划时间"字段，`dueAt` 即 Web 的"日期与提醒时间（选填）"；Web 的 `notifiedFor`、`status` 暂不映射（见契约表）。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：5 个新文件均有四处引用。

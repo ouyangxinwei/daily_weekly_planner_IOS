@@ -6,23 +6,37 @@ struct PlanEditorSheet: View {
 
     let isEditing: Bool
     let isSaving: Bool
+    let availableCategories: [String]
+    let reminderAuthorization: ReminderAuthorization
+    let onRequestReminderAuthorization: () async -> Void
     /// Returns true when the plan was saved and the sheet may close.
     let onSave: (PlanDraft) -> Bool
 
     @State private var draft: PlanDraft
     @State private var validationMessage: String?
 
-    init(draft: PlanDraft, isEditing: Bool, isSaving: Bool = false, onSave: @escaping (PlanDraft) -> Bool) {
+    init(
+        draft: PlanDraft,
+        isEditing: Bool,
+        isSaving: Bool = false,
+        availableCategories: [String] = PlanCategory.defaults,
+        reminderAuthorization: ReminderAuthorization = .notDetermined,
+        onRequestReminderAuthorization: @escaping () async -> Void = {},
+        onSave: @escaping (PlanDraft) -> Bool
+    ) {
         _draft = State(initialValue: draft)
         self.isEditing = isEditing
         self.isSaving = isSaving
+        self.availableCategories = availableCategories.isEmpty ? PlanCategory.defaults : availableCategories
+        self.reminderAuthorization = reminderAuthorization
+        self.onRequestReminderAuthorization = onRequestReminderAuthorization
         self.onSave = onSave
     }
 
     private var categories: [String] {
-        PlanCategory.defaults.contains(draft.category)
-            ? PlanCategory.defaults
-            : PlanCategory.defaults + [draft.category]
+        availableCategories.contains(draft.category)
+            ? availableCategories
+            : availableCategories + [draft.category]
     }
 
     var body: some View {
@@ -36,7 +50,7 @@ struct PlanEditorSheet: View {
                         .accessibilityIdentifier("newPlanNotesField")
                 }
 
-                Section("Schedule") {
+                Section {
                     Picker("Period", selection: $draft.period) {
                         ForEach(PlanPeriod.allCases) { period in
                             Text(period.displayName).tag(period)
@@ -44,10 +58,17 @@ struct PlanEditorSheet: View {
                     }
                     .accessibilityIdentifier("planPeriodPicker")
 
-                    Toggle("Due time", isOn: $draft.hasDueAt.animation())
+                    Toggle("Date & reminder time", isOn: $draft.hasDueAt.animation())
+                        .accessibilityIdentifier("planDueToggle")
                     if draft.hasDueAt {
                         DatePicker("Due", selection: $draft.dueAt)
+                            .accessibilityIdentifier("planDuePicker")
+                        reminderStatus
                     }
+                } header: {
+                    Text("Schedule")
+                } footer: {
+                    Text("The period decides where the plan appears. The optional date & time is a deadline and reminder only.")
                 }
 
                 Section("Details") {
@@ -85,6 +106,27 @@ struct PlanEditorSheet: View {
                         .accessibilityIdentifier("saveNewPlanButton")
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var reminderStatus: some View {
+        switch reminderAuthorization {
+        case .authorized:
+            Label("A reminder will be sent at this time.", systemImage: "bell")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        case .denied:
+            Label("Notifications are off for this app. Enable them in Settings to get reminders.", systemImage: "bell.slash")
+                .font(.caption)
+                .foregroundStyle(.orange)
+                .accessibilityIdentifier("reminderDeniedNotice")
+        case .notDetermined:
+            Button("Allow reminders") {
+                Task { await onRequestReminderAuthorization() }
+            }
+            .font(.caption)
+            .accessibilityIdentifier("allowRemindersButton")
         }
     }
 

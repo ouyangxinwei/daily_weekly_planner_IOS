@@ -66,6 +66,7 @@ struct PlannerHomeView: View {
             Text(viewModel.errorMessage ?? "")
         }
         .onAppear { viewModel.reload() }
+        .task { await viewModel.refreshReminderAuthorization() }
     }
 
     // MARK: - Columns
@@ -78,7 +79,11 @@ struct PlannerHomeView: View {
         }
         .padding(.top, 8)
         .navigationTitle("Planner")
+        .searchable(text: $viewModel.listOptions.query, prompt: "Search title, notes, link")
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                listOptionsMenu
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Today") { viewModel.goToToday() }
                     .disabled(viewModel.isShowingCurrentPeriod)
@@ -118,6 +123,30 @@ struct PlannerHomeView: View {
         }
     }
 
+    // MARK: - Filter / sort
+
+    private var listOptionsMenu: some View {
+        Menu {
+            Picker("Sort", selection: $viewModel.listOptions.sort) {
+                ForEach(PlanSortMode.allCases) { mode in
+                    Text(mode.displayName).tag(mode)
+                }
+            }
+            Picker("Category", selection: $viewModel.listOptions.category) {
+                Text("All categories").tag(PlanListOptions.allCategories)
+                ForEach(viewModel.categories, id: \.self) { name in
+                    Text(name).tag(name)
+                }
+            }
+        } label: {
+            Image(systemName: viewModel.listOptions.category == PlanListOptions.allCategories
+                  ? "line.3.horizontal.decrease.circle"
+                  : "line.3.horizontal.decrease.circle.fill")
+        }
+        .accessibilityLabel("Sort and filter")
+        .accessibilityIdentifier("listOptionsMenu")
+    }
+
     // MARK: - Header
 
     private var header: some View {
@@ -155,7 +184,7 @@ struct PlannerHomeView: View {
                 Text(viewModel.periodTitle)
                     .font(.headline)
                     .accessibilityIdentifier(ids.title)
-                let total = viewModel.visiblePlans.count
+                let total = viewModel.periodPlanCount
                 if total > 0 {
                     Text("\(viewModel.completedCount) of \(total) done")
                         .font(.caption)
@@ -238,7 +267,10 @@ struct PlannerHomeView: View {
         }
         .listStyle(.insetGrouped)
         .overlay {
-            if scheduled.isEmpty && unscheduled.isEmpty {
+            if scheduled.isEmpty && unscheduled.isEmpty && viewModel.listOptions.isFiltering {
+                ContentUnavailableView.search(text: viewModel.listOptions.query)
+                    .accessibilityIdentifier("noFilterResultsState")
+            } else if scheduled.isEmpty && unscheduled.isEmpty {
                 ContentUnavailableView {
                     Label("No \(viewModel.mode.basePeriod.displayName.lowercased()) plans", systemImage: "calendar")
                 } description: {
@@ -287,11 +319,25 @@ struct PlannerHomeView: View {
     private func editor(for target: EditorTarget) -> some View {
         switch target {
         case .new:
-            PlanEditorSheet(draft: viewModel.newDraft(), isEditing: false, isSaving: viewModel.isSaving) { draft in
+            PlanEditorSheet(
+                draft: viewModel.newDraft(),
+                isEditing: false,
+                isSaving: viewModel.isSaving,
+                availableCategories: viewModel.categories,
+                reminderAuthorization: viewModel.reminderAuthorization,
+                onRequestReminderAuthorization: { await viewModel.requestReminderAuthorization() }
+            ) { draft in
                 viewModel.save(draft, editing: nil)
             }
         case .edit(let plan):
-            PlanEditorSheet(draft: PlanDraft(plan: plan), isEditing: true, isSaving: viewModel.isSaving) { draft in
+            PlanEditorSheet(
+                draft: PlanDraft(plan: plan),
+                isEditing: true,
+                isSaving: viewModel.isSaving,
+                availableCategories: viewModel.categories,
+                reminderAuthorization: viewModel.reminderAuthorization,
+                onRequestReminderAuthorization: { await viewModel.requestReminderAuthorization() }
+            ) { draft in
                 viewModel.save(draft, editing: plan)
             }
         }
