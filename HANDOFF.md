@@ -188,7 +188,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Uncertain details are listed in the design document's “保留 / 待确认事项” section. Do not block independent UI work on these details; revisit each before implementing the affected behavior.
 - The current default remains `DevelopmentAuthenticationService`: empty or arbitrary credentials enter Planner without network access or credential verification.
 - Supabase/cloud database configuration and integration remain intentionally deferred.
-- The first home-shell step is implemented: Today / Week switching, day/week navigation, return-to-today, and Monday–Sunday date selection. The plan-content area remains a placeholder. Next: connect actual local data to Today, then complete Week content, adaptive layout, local interactions/persistence, and archive.
+- The first home-shell step is implemented: Today / Week switching, day/week navigation, return-to-today, and Monday–Sunday date selection. Today is now connected to existing SwiftData TaskItem records. Existing/new records without date assignment appear in an explicit Unscheduled section; create (title + optional notes) and completion persist locally. No schema migration or Supabase access was added. Week content remains a placeholder pending Web period/cycle-to-local-date mapping. Next: confirm that mapping, implement scheduled-date assignment and Week content, then editing, archive, and adaptive iPad layout.
 
 ### Next action when resuming
 1. Read the restart documents in Section 1, especially this file, `Docs/ROADMAP.md`, and the latest `Docs/DEVELOPMENT_LOG.md` entry.
@@ -219,3 +219,15 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 1. Connect Today to actual local task/plan data and implement empty-state / optional-time presentation.
 2. Complete the Week content view and selected-day plan linkage.
 3. Implement adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
+
+
+### 13. Today local data connection (2026-12-10)
+
+- PlannerHomeView reads real TaskItem records from SwiftData.
+- Records without date assignment are shown under **Unscheduled** and are explicitly not treated as belonging to the selected day.
+- Users can create a local plan with a required title and optional notes; the record is persisted immediately.
+- Tapping a plan toggles completion; the ViewModel updates updatedAt, preserves the pending sync marker, and saves.
+- No new model fields or SwiftData migration were introduced.
+- The Week view remains an explicit placeholder until Web period/cycle semantics are mapped to local date assignment.
+- Added in-memory SwiftData tests for create, validation, notes, and completion. These tests are added but not yet run in Xcode.
+- Supabase, cloud CRUD, and sync remain deferred.

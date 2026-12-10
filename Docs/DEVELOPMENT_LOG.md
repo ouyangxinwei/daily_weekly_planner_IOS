@@ -333,3 +333,30 @@ Resume with confirming the main-page design: default landing view, week start da
 1. Connect Today to actual local task/plan data and implement empty-state / unscheduled-plan presentation.
 2. Complete Week plan content and selected-day plan linkage.
 3. Implement adaptive iPad wide two-column / narrow single-column layout.
+
+
+## 2026-12-10 — Planner Today connected to local SwiftData
+
+### Implementation
+- Replaced the Today placeholder with a live SwiftData @Query over the existing TaskItem model.
+- Existing records are shown in an explicit **Unscheduled** section. The current model has no plan date/period field, so the app does not infer a date from createdAt, updatedAt, or the Web dueAt deadline field.
+- Added a local create sheet for title and optional notes. New records remain unscheduled and have no assigned time.
+- Completion toggles are routed through TaskViewModel, update updatedAt, retain syncState = pending, and save to the local model context.
+- The Week navigation shell remains, but its content explicitly says weekly data is a later step after date/period semantics are mapped.
+- No SwiftData schema changes, migrations, Supabase calls, or Web repository changes were made.
+
+### Tests added
+- In-memory SwiftData test for trimmed title / notes persistence.
+- Empty-title validation test.
+- Completion persistence and pending-sync marker test.
+
+### Review and verification
+- Reviewed the complete source changes, existing model/container boundaries, and documentation updates.
+- Xcode Build / Unit Test: not run; this environment does not provide the user's Mac/Xcode toolchain.
+- Physical iPad acceptance: not run.
+- The new XCTest cases are added but not reported as passed until run in Xcode.
+
+### Next
+1. Map Web period / cycleId rules to a local scheduled-plan representation before assigning plans to a selected date.
+2. Complete Week content using the confirmed mapping.
+3. Add edit and archive flows, then adaptive iPad two-column layout.

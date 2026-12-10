@@ -11,10 +11,17 @@ final class TaskViewModel {
         self.modelContext = modelContext
     }
 
-    func addTask(title: String) throws {
+    func addTask(title: String, notes: String = "") throws {
         let normalizedTitle = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !normalizedTitle.isEmpty else { return }
-        modelContext.insert(TaskItem(title: normalizedTitle))
+
+        let normalizedNotes = notes.trimmingCharacters(in: .whitespacesAndNewlines)
+        modelContext.insert(
+            TaskItem(
+                title: normalizedTitle,
+                notes: normalizedNotes
+            )
+        )
         try modelContext.save()
     }
 

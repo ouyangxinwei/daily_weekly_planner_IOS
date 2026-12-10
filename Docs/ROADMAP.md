@@ -38,10 +38,11 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 - [x] Confirm Planner home design baseline: Today default, Monday week start, adaptive iPad two-column / iPhone single-column, optional plan time, archive in v1 and no trash.
 - [x] Implement Planner home shell and Today / Week view switching (view state and date navigation; real plan data remains the next step).
-- [ ] Implement Today plan list, date navigation, empty state, and unscheduled plan display.
+- [x] Connect Today to SwiftData; display existing local records in an explicitly unscheduled section, with empty state and create/complete actions.
+- [ ] Define date/period assignment and connect scheduled plans to the selected day (Web cycle semantics must be mapped first).
 - [ ] Implement Week view (Monday–Sunday), week navigation, and selected-day content.
 - [ ] Add adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
-- [ ] Complete local task create/edit/complete flows and persistence.
+- [ ] Complete local task edit/archive flows and persistence; creation and completion are now connected to SwiftData.
 - [ ] Add minimal archive flow after confirming archive browsing / unarchive behavior.
 - [ ] Add local repository and SwiftData migration tests.
 - [ ] Add priority and due-date behavior after confirming product requirements.
@@ -148,3 +149,15 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [ ] Connect actual local plan data and the Today list in the next step.
 - [ ] Complete the Week plan content and adaptive iPad two-column layout in subsequent steps.
 - Verification: source and project-file review performed; Xcode Build and tests not run in this environment.
+
+
+## 2026-12-10 — Today local data connection
+
+- [x] Connect Planner Today to the existing SwiftData TaskItem records.
+- [x] Display legacy/local records as **Unscheduled**; do not infer a selected date or Web daily/weekly period from createdAt or dueAt.
+- [x] Add a local create form for title and optional notes; no date or time is assigned.
+- [x] Persist completion changes through TaskViewModel and retain the existing pending sync marker.
+- [x] Add in-memory SwiftData unit tests for create, title validation, notes, and completion.
+- [ ] Confirm Web plan period / cycle mapping before adding scheduled-date fields or selected-day filtering.
+- [ ] Implement editing, archive, Week content, and adaptive iPad layout in later steps.
+- Verification: source and diff review performed; Xcode Build / Unit Test and physical iPad acceptance are not run in the GitHub-connected environment.
