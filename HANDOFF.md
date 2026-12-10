@@ -182,21 +182,20 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ## 11. Current pause point — Planner main page (2026-12-04)
 
-### Confirmed latest status
-- The user pulled the latest login-mode fix and confirmed that sign-in succeeds in the iOS Simulator and the Planner page is displayed.
+### Confirmed latest status (2026-12-10)
+- The user confirmed the Planner home design baseline. The formal specification is `Docs/PLANNER_HOME_DESIGN.md`.
+- Decisions: Today is the default landing view; weeks run Monday–Sunday; iPad uses adaptive two-column layout when wide enough; iPhone/narrow windows use one column; plan time is optional; v1 includes archive but no trash/recovery.
+- Uncertain details are listed in the design document's “保留 / 待确认事项” section. Do not block independent UI work on these details; revisit each before implementing the affected behavior.
 - The current default remains `DevelopmentAuthenticationService`: empty or arbitrary credentials enter Planner without network access or credential verification.
-- The login UI and the future authentication service/RPC connection point remain in place.
 - Supabase/cloud database configuration and integration remain intentionally deferred.
-- The current main-page design proposal has been prepared in the ChatGPT conversation as **“Planner 主页面设计方案 Draft 1.0”**. It has not yet been approved as a final design baseline or committed as a standalone design document.
-- Five design decisions remain unconfirmed: default landing view (Today / Week / last view), week start day, iPad layout, whether plan time is optional, and whether archive/trash are included in the first version.
-- No Planner main-page feature code has been started in this phase. Do not assume that the design choices have been finalized.
+- Main-page implementation has not yet started. The next implementation sequence is home shell + Today/Week switch, Today list/date navigation, Week view, adaptive layout, local task interactions/persistence, then archive.
 
 ### Next action when resuming
-1. Read the restart documents in Section 1, especially this file and the latest entries in `Docs/DEVELOPMENT_LOG.md`.
+1. Read the restart documents in Section 1, especially this file, `Docs/ROADMAP.md`, and the latest `Docs/DEVELOPMENT_LOG.md` entry.
 2. On the Mac mini, run `cd ~/Projects/daily_weekly_planner_IOS` and `git status --short --branch`. Preserve any local changes.
 3. If the working tree is clean, run `git pull origin main`; then open `DailyWeeklyPlanner-iOS.xcodeproj`.
-4. Resume from **Planner main-page design confirmation**, not from cloud integration. Review the Draft 1.0 proposal in the 2026-12-04 ChatGPT conversation, confirm or revise the five open decisions, and only then prepare the implementation proposal.
-5. Before changing code, explain the intended approach, files, and risks; obtain the user's approval for substantial changes. Continue with small steps and direct updates to `main`.
+4. Read `Docs/PLANNER_HOME_DESIGN.md` and inspect `MainTabView.swift`, `TaskListView.swift`, `TaskViewModel.swift`, `TaskItem.swift`, and the SwiftData app configuration.
+5. Start with the smallest useful home-shell implementation. Explain affected files and risks before substantial code changes; continue with small steps and direct updates to `main`.
 6. At an appropriate milestone, manually verify the feature on the physical iPad. Simulator troubleshooting is not a prerequisite.
 
 ### Suggested message to restart the work
