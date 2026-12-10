@@ -282,3 +282,31 @@ Resume with confirming the main-page design: default landing view, week start da
 - Task create/edit/delete/complete, category management, and local persistence: **not yet verified as implemented**.
 - Cloud authentication/database/synchronization: **deferred**.
 - This entry records the user's reported result; it is not an independent build or test report from the assistant.
+
+
+## 2026-12-10 — Planner 主页面设计确认
+
+### 用户确认的设计决定
+- 默认首页为今日计划。
+- 周计划从周一开始，按周一至周日展示。
+- iPad 宽窗口采用自适应双栏；iPhone 和较窄窗口采用单栏。
+- 计划时间可选，无具体时间的计划仍可创建和展示。
+- 第一版支持归档，暂不实现回收站和恢复机制。
+- 用户要求详细推进、优先速度；实在无法确定的事项允许先保留并写入文档，不应让非关键未决事项阻塞独立工作。
+
+### 文档变更
+- 新增 `Docs/PLANNER_HOME_DESIGN.md`，记录页面信息架构、今日/周视图、跨设备布局、第一版范围、实现顺序、验收标准和保留事项。
+- 更新 `Docs/README.md` 文档索引。
+- 更新 `Docs/ROADMAP.md`，将首页骨架与视图切换列为 Phase 2 下一项工作。
+- 更新根目录 `HANDOFF.md`，将恢复入口改为按已确认设计开始首页骨架实现。
+
+### 当前代码检查结论
+- `MainTabView.swift` 当前仅有 Tasks 与 More 两个 Tab，More 是占位页。
+- 已存在 `TaskListView.swift`、`TaskViewModel.swift` 和 `TaskItem.swift`，但不能仅凭文件存在就认定完整 CRUD 或 SwiftData 持久化已完成。
+- 本次没有修改 Swift 源码、Xcode 工程配置或数据模型。
+- 本次只提交设计/状态文档；没有执行 Xcode Build、Unit Test、UI Test 或实体 iPad 验收。
+
+### 下一步
+- 快速核对任务视图、ViewModel、模型和 SwiftData 容器的实际能力。
+- 从首页骨架与 Today/Week 切换开始实现，避免先做云端连接或过度抽象。
+- 对归档入口、取消归档、删除确认、卡片字段密度等未决事项，在对应功能开发前再核验 Web 基线并决定。
