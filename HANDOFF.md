@@ -251,20 +251,39 @@ Stages 0–11 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10
 - Stage 6: six workspace modules (work, language tasks, organize, results, future, memo) sharing the Web plan shape — `WorkspaceModule`, `ModuleItem` / `ModuleCategory`, `ModuleRepository`, `ModuleViewModel`, `ModuleWorkspaceView`; generic `CategoryManagerView`. Scope and not-doing list: [Docs/WORKSPACE_MODULES.md](Docs/WORKSPACE_MODULES.md).
 - Stage 7: language-learning workspace mirroring Web V2.1.0 (home, content, TOEIC bank, practice, review, records, notes, Web-compatible JSON import/export) — `StudyDomain`, `StudyItem`/`StudyRecord`/`StudyNote`, `StudyRepository`, `LanguageStudyViewModel`, `Views/LanguageLearning/`. See [Docs/LANGUAGE_LEARNING.md](Docs/LANGUAGE_LEARNING.md).
 - Stage 8: module item detail page, memo source tag, global search across plans and the six modules (Modules tab search bar). Results metrics / future milestones / memo pinning do not exist on Web and are parked. See [Docs/PERSONAL_MODULES.md](Docs/PERSONAL_MODULES.md).
-- Stage 11: String Catalog `Resources/Localizable.xcstrings` (465 keys, en / zh-Hans / ja), runtime messages and domain names localized through `LocalizedStringKey`, VoiceOver announcements, reduce-motion and haptics in shared feedback. On first build, open the catalog in Xcode and merge any keys whose interpolation type was guessed wrong. See [Docs/LOCALIZATION_AND_ACCESSIBILITY.md](Docs/LOCALIZATION_AND_ACCESSIBILITY.md).
-- Stage 10: More → Settings (language, appearance, launch tab), full JSON backup compatible with the Web full export plus an `ios` extension, import preview with merge / replace per section, local data clearing. See [Docs/SETTINGS_AND_BACKUP.md](Docs/SETTINGS_AND_BACKUP.md).
 - Stage 9: development diary (local on iOS; Web keeps it in Supabase) with week/day views, weekly review and search; AI tools manager with Web-compatible JSON merge import/export. See [Docs/AUXILIARY_MODULES.md](Docs/AUXILIARY_MODULES.md).
+- Stage 10: More → Settings (language, appearance, launch tab), full JSON backup compatible with the Web full export plus an `ios` extension, import preview with merge / replace per section, local data clearing. See [Docs/SETTINGS_AND_BACKUP.md](Docs/SETTINGS_AND_BACKUP.md).
+- Stage 11: String Catalog `Resources/Localizable.xcstrings` (465 keys, en / zh-Hans / ja), runtime messages and domain names localized through `LocalizedStringKey`, VoiceOver announcements, reduce-motion and haptics in shared feedback. On first build, open the catalog in Xcode and merge any keys whose interpolation type was guessed wrong. See [Docs/LOCALIZATION_AND_ACCESSIBILITY.md](Docs/LOCALIZATION_AND_ACCESSIBILITY.md).
 - Random plans are never deleted on iOS (Web deletes expired ones); they are filtered by the selected period.
 
 ### Next task — first verification pass on the Mac mini
 
 1. `git pull --ff-only origin main`, open `DailyWeeklyPlanner-iOS.xcodeproj`.
 2. Build. Expect to fix compile errors: the `project.pbxproj` entries (Domain, Repositories, Archive, Categories, Modules, LanguageLearning, Auxiliary, Settings groups; 40 new app files + 7 test files) and new SwiftUI code were written by hand without Xcode.
-3. Run Unit Tests (`TaskItemTests`, new `PlannerCalendarTests`). The UI test now asserts `navigationBars["Planner"]` (changed in stage 5, not yet run).
+3. Run Unit Tests: `TaskItemTests`, `PlannerCalendarTests`, `PlannerListTests`, `ModuleRepositoryTests`, `StudyWorkspaceTests`, `GlobalSearchTests`, `AuxiliaryModuleTests`, `BackupServiceTests` (all written, none run). The UI test asserts `navigationBars["Planner"]` (changed in stage 5, not yet run).
 4. Check SwiftData lightweight migration on a store that already has old `TaskItem` rows (iPad).
 5. Check reminder permission prompt and a scheduled notification on the iPad.
 6. Import a Web language-workspace backup JSON on the iPad and check the TOEIC pages.
-7. Then continue with roadmap stage 12.
+7. Export a full backup from Settings, import it back (merge and replace), and import a Web full export.
+8. Open `Resources/Localizable.xcstrings` in Xcode, merge keys whose `%@` / `%lld` type was guessed wrong, then check the app in Chinese, English and Japanese, with the largest text size, VoiceOver and dark mode.
+9. Only then continue with roadmap stage 12.
+
+### Remaining work after this pause (status at end of 2026-12-10)
+
+| Item | Status |
+|---|---|
+| Roadmap stages 1–11 (about 85–105 subtasks) | Code written, **not built or tested** |
+| First Build / test fix pass (steps above) | Not started — the next task |
+| Stage 12 Supabase auth and remote data (10 subtasks) | Not started; deferred. Needs the real Schema / RLS / RPC first; Web `planner_login` returns only a Boolean (no session/token) |
+| Stage 13 offline sync, conflicts, Realtime, release (13 subtasks) | Not started; deferred |
+
+Parked pending a product decision (not scheduled in any stage):
+
+- Learning meetings module (Web `src/learning-meetings`).
+- Trash / recycle bin (v1 has archive only).
+- Results score trends, future-goal milestones, memo pinning (not in Web).
+- Whether local-only diary entries are uploaded once stage 12 connects the cloud.
+- Company / repository / stock / agent / weather features: not planned for iOS.
 
 ### Verification boundary at this pause
 
