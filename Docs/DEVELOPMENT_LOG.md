@@ -409,3 +409,17 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。
+
+
+## 2026-12-10 — 阶段 1：Domain 与 SwiftData 数据层（批次 B+C）
+
+### 完成事项
+
+- 新增 `Domain/PlanPeriod.swift`、`Domain/PlannerCalendar.swift`、`Domain/PlannerError.swift`、`Models/PlanCompletion.swift`、`Repositories/PlannerRepository.swift`、`Repositories/SwiftDataPlannerRepository.swift`。
+- `TaskItem` 增加可选/默认字段（轻量迁移）；`ModelContainerFactory` 注册 `PlanCompletion`。
+- `project.pbxproj` 新增 Domain、Repositories 分组及 7 个文件的四处引用。
+- 新增 `PlannerCalendarTests.swift`，详细设计见 `Docs/PLANNER_DOMAIN_DESIGN.md`。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。Xcode Build、Unit Test 均未运行；编译错误需在后置测试阶段确认。

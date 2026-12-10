@@ -178,3 +178,11 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 
 - 盘点结果见 `Docs/PHASE0_INVENTORY.md`：工程配置、文件处置、Web→iOS 功能映射、差异决策、冻结实施顺序。
 - 下一步：阶段 1 Domain / SwiftData 数据层。
+
+## 2026-12-10 — 阶段 1 Domain / 数据层（代码已写，未验证）
+
+- [x] `PlanPeriod`、`PlannerCalendar`、`PlannerError`（Domain）
+- [x] `TaskItem` 扩展周期/分类/优先级/截止/归档/链接字段；新增 `PlanCompletion`
+- [x] `PlannerRepository` + `SwiftDataPlannerRepository`
+- [x] `PlannerCalendarTests`（只写未运行）
+- 设计见 `Docs/PLANNER_DOMAIN_DESIGN.md`。Build / 测试：未执行（按当前开发策略后置）。

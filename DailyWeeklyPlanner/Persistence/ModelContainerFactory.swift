@@ -2,7 +2,7 @@ import SwiftData
 
 enum ModelContainerFactory {
     static func makeContainer(inMemory: Bool = false) throws -> ModelContainer {
-        let schema = Schema([TaskItem.self])
+        let schema = Schema([TaskItem.self, PlanCompletion.self])
         let configuration = ModelConfiguration(
             schema: schema,
             isStoredInMemoryOnly: inMemory
