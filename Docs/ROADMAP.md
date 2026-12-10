@@ -36,6 +36,16 @@ The current Web version at this baseline is the product reference for the iOS pr
 
 ## Phase 2 — Local task MVP
 
+- [x] Confirm Planner home design baseline: Today default, Monday week start, adaptive iPad two-column / iPhone single-column, optional plan time, archive in v1 and no trash.
+- [ ] Implement Planner home shell and Today / Week view switching.
+- [ ] Implement Today plan list, date navigation, empty state, and unscheduled plan display.
+- [ ] Implement Week view (Monday–Sunday), week navigation, and selected-day content.
+- [ ] Add adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
+- [ ] Complete local task create/edit/complete flows and persistence.
+- [ ] Add minimal archive flow after confirming archive browsing / unarchive behavior.
+- [ ] Add local repository and SwiftData migration tests.
+- [ ] Add priority and due-date behavior after confirming product requirements.
+
 - [ ] Implement task create/edit/delete/complete flows.
 - [ ] Add local repository and SwiftData migration tests.
 - [ ] Add priority and due-date behavior after confirming product requirements.
@@ -120,3 +130,11 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] Retain PlannerAuthenticationService and the existing planner_login RPC implementation for later activation.
 - [ ] Configure and verify Supabase only when cloud authentication/data access work begins.
 - [ ] Re-enable credential validation and production-grade session/user authorization before any release.
+
+
+## 2026-12-10 — Planner home design confirmed
+
+- [x] User approved the five primary design decisions and the detailed design baseline is recorded in [PLANNER_HOME_DESIGN.md](PLANNER_HOME_DESIGN.md).
+- [x] Default landing view is Today; week starts Monday; iPad uses adaptive two-column layout; iPhone/narrow windows use one column; plan time is optional; v1 includes archive but no trash/recovery.
+- [ ] Build the home shell and core navigation next. Uncertain details are explicitly listed in the design document and should not block independent work.
+- Cloud authentication, Supabase database access, and sync remain deferred.
