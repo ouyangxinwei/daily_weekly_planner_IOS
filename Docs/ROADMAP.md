@@ -161,3 +161,15 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [ ] Confirm Web plan period / cycle mapping before adding scheduled-date fields or selected-day filtering.
 - [ ] Implement editing, archive, Week content, and adaptive iPad layout in later steps.
 - Verification: source and diff review performed; Xcode Build / Unit Test and physical iPad acceptance are not run in the GitHub-connected environment.
+
+
+## 2026-12-10 — Web / iOS 计划周期语义确认
+
+- [x] 核对 Web 的 `period`、`cycleId`、`periodKey`、完成键和 `dueAt` 语义。
+- [x] 用户确认 iOS 采用方案 A，与 Web 周期行为保持一致。
+- [x] 记录普通周期计划跨周期重复显示、随机计划仅在创建周期有效、完成状态按周期独立、`dueAt` 仅为提醒/截止时间等规则，详见 [PLANNER_HOME_DESIGN.md](PLANNER_HOME_DESIGN.md) 第 12 节。
+- [ ] 设计最小化的本地完成状态存储方案（包括旧 TaskItem 数据如何兼容）；先提交方案给用户确认，不要直接修改 SwiftData。
+- [ ] 用户确认数据方案后，再实现正确的日/周周期筛选与周期独立完成状态。
+- [ ] 完成 Week 计划内容、编辑/归档流程和 iPad 自适应双栏布局。
+- 当前 Today 中的旧记录仍以 Unscheduled 展示；不能把 createdAt 或 dueAt 当成计划归属日期。
+- 本次为规则确认和文档工作；没有新增 Swift 字段、SwiftData 模型、迁移或 Supabase 功能。
