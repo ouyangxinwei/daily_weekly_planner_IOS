@@ -20,6 +20,9 @@ final class ModuleItem {
     var createdAt: Date
     var updatedAt: Date
     var syncState: String = "pending"
+    /// Memo items moved from another module keep their origin (Web `memoSourceModule` / `memoSourcePeriod`).
+    var memoSourceModule: String? = nil
+    var memoSourcePeriod: String? = nil
 
     init(
         id: UUID = UUID(),
@@ -54,6 +57,14 @@ final class ModuleItem {
     }
 
     var isArchived: Bool { archivedAt != nil }
+
+    /// "From Work" / "From Plan · Weekly" tag for memo items.
+    var memoSourceLabel: String? {
+        guard let raw = memoSourceModule, !raw.isEmpty else { return nil }
+        let name = raw == "plan" ? "Plan" : (WorkspaceModule(rawValue: raw)?.title ?? raw)
+        let period = memoSourcePeriod.flatMap(PlanPeriod.init(rawValue:))?.displayName
+        return "From " + name + (period.map { " · \($0)" } ?? "")
+    }
 
     func isCompleted(on date: Date, calendar: PlannerCalendar = .current) -> Bool {
         guard let module, let completionKey else { return false }

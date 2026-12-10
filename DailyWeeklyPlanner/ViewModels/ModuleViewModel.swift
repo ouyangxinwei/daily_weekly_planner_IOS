@@ -58,6 +58,10 @@ final class ModuleViewModel: CategoryManaging {
     var isFiltering: Bool { listOptions.isFiltering || statusFilter != nil }
     var completedCount: Int { items.filter(isCompleted).count }
 
+    func item(withID id: UUID) -> ModuleItem? {
+        items.first { $0.id == id } ?? archivedItems.first { $0.id == id }
+    }
+
     func isCompleted(_ item: ModuleItem) -> Bool {
         item.isCompleted(on: .now, calendar: calendar)
     }

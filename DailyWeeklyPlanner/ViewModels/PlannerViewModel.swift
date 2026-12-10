@@ -125,6 +125,19 @@ final class PlannerViewModel {
 
     // MARK: - Navigation
 
+    /// Shows `plan` from global search: switches to its period view, clears filters and selects it.
+    func open(_ plan: TaskItem) {
+        switch plan.period?.basePeriod {
+        case .weekly: mode = .week
+        case .monthly: mode = .month
+        case .yearly: mode = .year
+        default: mode = .today
+        }
+        listOptions.query = ""
+        listOptions.category = PlanListOptions.allCategories
+        selectedPlanID = plan.id
+    }
+
     func goToPrevious() { selectedDate = calendar.shift(selectedDate, by: -1, period: mode.basePeriod) }
     func goToNext() { selectedDate = calendar.shift(selectedDate, by: 1, period: mode.basePeriod) }
     func goToToday() { selectedDate = calendar.calendar.startOfDay(for: .now) }

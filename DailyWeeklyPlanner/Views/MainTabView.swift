@@ -35,7 +35,10 @@ struct MainTabView: View {
                 .tabItem { Label("Tasks", systemImage: "checklist") }
                 .tag(AppTab.planner)
 
-            ModulesView()
+            ModulesView(onOpenPlan: { plan in
+                viewModel.open(plan)
+                selectedTab = .planner
+            })
                 .tabItem { Label("Modules", systemImage: "square.grid.2x2") }
                 .tag(AppTab.modules)
 

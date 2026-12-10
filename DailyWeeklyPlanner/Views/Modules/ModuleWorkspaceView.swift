@@ -4,6 +4,8 @@ import SwiftData
 /// Creates the module view model from the environment's model context.
 struct ModuleWorkspaceScreen: View {
     let module: WorkspaceModule
+    /// Prefilled search text, e.g. when opened from global search.
+    var initialQuery = ""
     @Environment(\.modelContext) private var modelContext
     @State private var viewModel: ModuleViewModel?
 
@@ -18,6 +20,7 @@ struct ModuleWorkspaceScreen: View {
         .task {
             guard viewModel == nil else { return }
             let model = ModuleViewModel(repository: SwiftDataModuleRepository(module: module, context: modelContext))
+            model.listOptions.query = initialQuery
             model.reload()
             viewModel = model
         }
@@ -54,7 +57,9 @@ struct ModuleWorkspaceView: View {
             }
             Section {
                 ForEach(viewModel.visibleItems) { item in
-                    row(for: item)
+                    NavigationLink(value: ModuleItemRoute(id: item.id)) {
+                        row(for: item)
+                    }
                 }
             }
         }
@@ -76,6 +81,18 @@ struct ModuleWorkspaceView: View {
         }
         .sheet(item: $editorTarget) { target in
             editor(for: target)
+        }
+        .navigationDestination(for: ModuleItemRoute.self) { route in
+            if let item = viewModel.item(withID: route.id) {
+                ModuleItemDetailView(
+                    item: item,
+                    viewModel: viewModel,
+                    onEdit: { editorTarget = .edit(item) },
+                    onDelete: { pendingDelete = item }
+                )
+            } else {
+                EmptyStateView(title: "Item removed", systemImage: "trash", message: "This item no longer exists.")
+            }
         }
         .confirmationDialog(
             "Delete this item?",
@@ -181,6 +198,7 @@ struct ModuleWorkspaceView: View {
                     MetadataChip(text: item.category)
                     if item.status != .pending { MetadataChip(text: item.status.displayName) }
                     if item.priority > 1 { MetadataChip(text: String(repeating: "★", count: item.priority)) }
+                    if let source = item.memoSourceLabel { MetadataChip(text: source) }
                     if let dueAt = item.dueAt {
                         MetadataChip(
                             text: dueAt.formatted(date: .abbreviated, time: .shortened),
@@ -195,8 +213,6 @@ struct ModuleWorkspaceView: View {
             }
             Spacer(minLength: 0)
         }
-        .contentShape(Rectangle())
-        .onTapGesture { if !item.isArchived { editorTarget = .edit(item) } }
         .accessibilityIdentifier("moduleItem-\(item.id.uuidString)")
         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
             Button("Delete", systemImage: "trash", role: .destructive) { pendingDelete = item }
@@ -311,6 +327,83 @@ struct ModuleItemEditorSheet: View {
                     }
                     .accessibilityIdentifier("saveModuleItemButton")
                 }
+            }
+        }
+    }
+}
+
+struct ModuleItemRoute: Hashable {
+    let id: UUID
+}
+
+/// Read-only detail of a module item with link, completion and actions (stage 8.1).
+struct ModuleItemDetailView: View {
+    let item: ModuleItem
+    let viewModel: ModuleViewModel
+    let onEdit: () -> Void
+    let onDelete: () -> Void
+
+    var body: some View {
+        let done = viewModel.isCompleted(item)
+        Form {
+            Section {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(item.title)
+                        .font(.title3.weight(.semibold))
+                        .strikethrough(done)
+                        .textSelection(.enabled)
+                    if !item.notes.isEmpty {
+                        Text(item.notes).textSelection(.enabled)
+                    }
+                }
+                Button(done ? "Mark as not completed" : "Mark as completed",
+                       systemImage: done ? "arrow.uturn.backward.circle" : "checkmark.circle") {
+                    viewModel.toggle(item)
+                }
+                .disabled(item.isArchived)
+                .accessibilityIdentifier("moduleDetailToggle")
+            }
+            Section("Details") {
+                LabeledContent("Category", value: item.category)
+                LabeledContent("Status", value: item.status.displayName)
+                LabeledContent("Priority", value: item.priority > 1 ? String(repeating: "★", count: item.priority) : "1")
+                if let dueAt = item.dueAt {
+                    LabeledContent("Date & time", value: dueAt.formatted(date: .abbreviated, time: .shortened))
+                }
+                if let source = item.memoSourceLabel {
+                    LabeledContent("Source", value: source)
+                }
+            }
+            if let link = item.referenceURL, let url = URL(string: link) {
+                Section("Link") {
+                    Link(destination: url) {
+                        Label(link, systemImage: "safari")
+                            .lineLimit(2)
+                    }
+                    ShareLink(item: url) {
+                        Label("Share link", systemImage: "square.and.arrow.up")
+                    }
+                }
+            }
+            Section {
+                LabeledContent("Created", value: item.createdAt.formatted(date: .abbreviated, time: .shortened))
+                LabeledContent("Updated", value: item.updatedAt.formatted(date: .abbreviated, time: .shortened))
+                if let archivedAt = item.archivedAt {
+                    LabeledContent("Archived", value: archivedAt.formatted(date: .abbreviated, time: .shortened))
+                }
+            }
+        }
+        .navigationTitle(viewModel.module.title)
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if item.isArchived {
+                    Button("Restore", systemImage: "arrow.uturn.backward") { viewModel.unarchive(item) }
+                } else {
+                    Button("Edit", action: onEdit)
+                    Button("Archive", systemImage: "archivebox") { viewModel.archive(item) }
+                }
+                Button("Delete", systemImage: "trash", role: .destructive, action: onDelete)
             }
         }
     }

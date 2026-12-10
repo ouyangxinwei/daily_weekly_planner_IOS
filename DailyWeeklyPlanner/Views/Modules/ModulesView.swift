@@ -4,6 +4,8 @@ import SwiftData
 /// Entries of the Modules tab: six workspace modules (stage 6) and later modules.
 enum ModuleDestination: Hashable {
     case workspace(WorkspaceModule)
+    /// Opened from global search with the query prefilled.
+    case workspaceSearch(WorkspaceModule, String)
     case languageLearning
     case devDiary
 }
@@ -11,9 +13,88 @@ enum ModuleDestination: Hashable {
 /// Modules tab root. Push navigation; the system back button returns to this list.
 struct ModulesView: View {
     @Query(filter: #Predicate<ModuleItem> { $0.archivedAt == nil }) private var activeItems: [ModuleItem]
+    @Environment(\.modelContext) private var modelContext
+    @State private var searchText = ""
+    /// Opens a plan in the Tasks tab (set by `MainTabView`).
+    var onOpenPlan: (TaskItem) -> Void = { _ in }
+
+    private var searchResults: GlobalSearchResults {
+        (try? GlobalSearch.search(searchText, in: modelContext)) ?? GlobalSearchResults()
+    }
 
     var body: some View {
         NavigationStack {
+            Group {
+                if searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                    moduleList
+                } else {
+                    searchList
+                }
+            }
+            .searchable(text: $searchText, prompt: "Search plans and all modules")
+            .navigationTitle("Modules")
+            .navigationDestination(for: ModuleDestination.self) { destination in
+                switch destination {
+                case .workspace(let module):
+                    ModuleWorkspaceScreen(module: module)
+                case .workspaceSearch(let module, let query):
+                    ModuleWorkspaceScreen(module: module, initialQuery: query)
+                case .languageLearning:
+                    LanguageStudyScreen()
+                case .devDiary:
+                    laterModule("Development Diary", systemImage: "book.pages", stage: 9)
+                }
+            }
+        }
+    }
+
+    // MARK: - Global search (stage 8.9)
+
+    private var searchList: some View {
+        let results = searchResults
+        return List {
+            if !results.plans.isEmpty {
+                Section("Plans") {
+                    ForEach(results.plans) { plan in
+                        Button {
+                            onOpenPlan(plan)
+                        } label: {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(plan.title).foregroundStyle(.primary)
+                                Text(plan.period?.displayName ?? "Unscheduled")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                        .accessibilityIdentifier("searchPlan-\(plan.id.uuidString)")
+                    }
+                }
+            }
+            ForEach(results.modules, id: \.module) { group in
+                Section(group.module.title) {
+                    ForEach(group.items) { item in
+                        NavigationLink(value: ModuleDestination.workspaceSearch(group.module, item.title)) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(item.title)
+                                Text([item.category, item.status.displayName].joined(separator: " · "))
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .overlay {
+            if results.isEmpty {
+                ContentUnavailableView.search(text: searchText)
+            }
+        }
+    }
+
+    // MARK: - Module list
+
+    private var moduleList: some View {
             List {
                 Section("Workspaces") {
                     ForEach(WorkspaceModule.allCases) { module in
@@ -45,18 +126,6 @@ struct ModulesView: View {
                     .accessibilityIdentifier("module-devDiary")
                 }
             }
-            .navigationTitle("Modules")
-            .navigationDestination(for: ModuleDestination.self) { destination in
-                switch destination {
-                case .workspace(let module):
-                    ModuleWorkspaceScreen(module: module)
-                case .languageLearning:
-                    LanguageStudyScreen()
-                case .devDiary:
-                    laterModule("Development Diary", systemImage: "book.pages", stage: 9)
-                }
-            }
-        }
     }
 
     private func moduleRow(_ module: WorkspaceModule) -> some View {

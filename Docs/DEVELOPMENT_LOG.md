@@ -510,3 +510,17 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：7 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 8：个人模块补齐与全局搜索
+
+### 完成事项
+
+- 新增 `Domain/GlobalSearch.swift`、`GlobalSearchTests.swift`（未运行）、`Docs/PERSONAL_MODULES.md`。
+- `ModuleItem` 增加 `memoSourceModule` / `memoSourcePeriod`（可选，轻量迁移）与来源标签；`ModuleWorkspaceView` 行改为进入新的 `ModuleItemDetailView`。
+- `ModulesView` 增加全局搜索；`PlannerViewModel.open(_:)` + `MainTabView` 支持从搜索结果跳到 Tasks。
+- 决定：成绩指标 / 趋势、未来节点、备忘置顶 Web 没有，不在 iOS 先行实现，待产品确认。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：2 个新文件均有四处引用。
