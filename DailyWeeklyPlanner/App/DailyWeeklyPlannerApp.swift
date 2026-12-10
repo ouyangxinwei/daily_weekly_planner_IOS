@@ -5,6 +5,8 @@ import SwiftData
 struct DailyWeeklyPlannerApp: App {
     private let modelContainer: ModelContainer
     @State private var loginViewModel = LoginViewModel()
+    @AppStorage(SettingsKeys.language) private var languageRaw = ""
+    @AppStorage(SettingsKeys.appearance) private var appearanceRaw = AppearanceMode.system.rawValue
 
     init() {
         do {
@@ -23,7 +25,8 @@ struct DailyWeeklyPlannerApp: App {
                     LoginView(viewModel: loginViewModel)
                 }
             }
-            .environment(\.locale, loginViewModel.language.locale)
+            .environment(\.locale, (AppLanguage(rawValue: languageRaw) ?? loginViewModel.language).locale)
+            .preferredColorScheme(AppearanceMode(rawValue: appearanceRaw)?.colorScheme)
             .modelContainer(modelContainer)
         }
     }

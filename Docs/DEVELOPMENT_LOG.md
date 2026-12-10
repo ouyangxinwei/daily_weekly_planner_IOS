@@ -537,3 +537,16 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：7 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 10：设置、备份恢复与数据管理
+
+### 完成事项
+
+- 新增 `Domain/AppSettings.swift`（设置键、外观、启动标签、备份分区、导入方式）、`Services/BackupService.swift`（导出、解析预览、合并 / 覆盖导入、清除）、`ViewModels/SettingsViewModel.swift`、`Views/Settings/SettingsView.swift`（设置、导入预览、本机数据）、`BackupServiceTests.swift`（未运行）、`Docs/SETTINGS_AND_BACKUP.md`。
+- More 页新增 Settings 入口；App 根视图按设置应用语言与外观；MainTabView 按设置选择启动标签。
+- 决定：备份沿用 Web 整体备份格式并加 `ios` 扩展；Web 非 UUID ID 映射为固定 UUID；导入默认合并。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：5 个新文件均有四处引用，新增 Settings 分组。

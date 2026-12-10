@@ -22,6 +22,9 @@ struct MainTabView: View {
         }
         .task {
             guard plannerViewModel == nil else { return }
+            // Settings > Open On Launch; `last` keeps the scene-restored tab.
+            let preferred = UserDefaults.standard.string(forKey: SettingsKeys.defaultTab)
+            if let tab = preferred.flatMap(DefaultTab.init(rawValue:))?.tab { selectedTab = tab }
             let viewModel = PlannerViewModel(repository: SwiftDataPlannerRepository(context: modelContext))
             viewModel.reload()
             plannerViewModel = viewModel

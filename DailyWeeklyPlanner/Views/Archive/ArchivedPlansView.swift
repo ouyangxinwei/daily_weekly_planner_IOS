@@ -28,6 +28,15 @@ struct MoreView: View {
                     }
                 }
                 .accessibilityIdentifier("categoriesLink")
+
+                Section {
+                    NavigationLink {
+                        SettingsScreen(onDataChanged: { viewModel.reload() })
+                    } label: {
+                        Label("Settings", systemImage: "gearshape")
+                    }
+                    .accessibilityIdentifier("settingsLink")
+                }
             }
             .navigationTitle("More")
             .onAppear { viewModel.reload() }
