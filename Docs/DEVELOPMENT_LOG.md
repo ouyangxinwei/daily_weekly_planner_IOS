@@ -468,3 +468,18 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：5 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 5：主导航与通用 UI 组件
+
+### 完成事项
+
+- 新增 `Views/Components/CommonUI.swift`、`Views/Modules/ModulesView.swift`、`Docs/NAVIGATION_AND_UI.md`。
+- `MainTabView`：Tasks / Modules / More 三个 Tab，`@SceneStorage` 记住选择，iOS 18+ `.sidebarAdaptable`；根部统一错误提示与成功反馈。
+- `PlannerViewModel`：新增 `feedbackMessage`；`save` 改为返回错误文本，由编辑表单内联显示。
+- `PlannerHomeView`、`ArchivedPlansView`、`CategoryManagerView`、`PlanRowView`、`PlanEditorSheet` 改用通用组件。
+- 修正 UI Test 导航标题断言（"Tasks" → "Planner"）。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：2 个新文件均有四处引用。

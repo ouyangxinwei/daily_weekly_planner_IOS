@@ -1,26 +1,23 @@
 import SwiftUI
 import SwiftData
 
+/// Top-level tabs. iPhone: bottom tab bar. iPad: tab bar, adaptable to a sidebar on iOS 18+.
+enum AppTab: String, Hashable {
+    case planner, modules, more
+}
+
 struct MainTabView: View {
     @Environment(\.modelContext) private var modelContext
     @State private var plannerViewModel: PlannerViewModel?
+    @SceneStorage("main.selectedTab") private var selectedTab: AppTab = .planner
 
     var body: some View {
         Group {
             if let plannerViewModel {
-                TabView {
-                    PlannerHomeView(viewModel: plannerViewModel)
-                        .tabItem {
-                            Label("Tasks", systemImage: "checklist")
-                        }
-
-                    MoreView(viewModel: plannerViewModel)
-                        .tabItem {
-                            Label("More", systemImage: "square.grid.2x2")
-                        }
-                }
+                tabs(plannerViewModel)
             } else {
                 ProgressView()
+                    .accessibilityIdentifier("appLoadingIndicator")
             }
         }
         .task {
@@ -28,6 +25,37 @@ struct MainTabView: View {
             let viewModel = PlannerViewModel(repository: SwiftDataPlannerRepository(context: modelContext))
             viewModel.reload()
             plannerViewModel = viewModel
+        }
+    }
+
+    @ViewBuilder
+    private func tabs(_ viewModel: PlannerViewModel) -> some View {
+        let view = TabView(selection: $selectedTab) {
+            PlannerHomeView(viewModel: viewModel)
+                .tabItem { Label("Tasks", systemImage: "checklist") }
+                .tag(AppTab.planner)
+
+            ModulesView()
+                .tabItem { Label("Modules", systemImage: "square.grid.2x2") }
+                .tag(AppTab.modules)
+
+            MoreView(viewModel: viewModel)
+                .tabItem { Label("More", systemImage: "ellipsis.circle") }
+                .tag(AppTab.more)
+        }
+        .feedbackToast(Binding(
+            get: { viewModel.feedbackMessage },
+            set: { viewModel.feedbackMessage = $0 }
+        ))
+        .errorAlert(Binding(
+            get: { viewModel.errorMessage },
+            set: { viewModel.errorMessage = $0 }
+        ))
+
+        if #available(iOS 18.0, *) {
+            view.tabViewStyle(.sidebarAdaptable)
+        } else {
+            view
         }
     }
 }

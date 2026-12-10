@@ -212,3 +212,11 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] 4.8 搜索 + 分类筛选 + 排序组合
 - [x] 4.9 Web / iOS 字段契约表
 - Build / 测试：未执行（按当前开发策略后置）。
+
+## 2026-12-10 — 阶段 5 主导航与通用 UI 组件（代码已写，未验证）
+
+- [x] 5.1～5.2、5.6、5.8 入口盘点、iPhone / iPad 导航方式、导航路径与返回行为（`Docs/NAVIGATION_AND_UI.md`）
+- [x] Tab：Tasks / Modules / More；iOS 18+ iPad 可切换侧边栏；记住所选 Tab
+- [x] 5.3～5.5、5.7 通用组件 `CommonUI.swift`：错误提示、删除确认、成功反馈、空状态、元数据标签、提交按钮；三个页面去掉重复 alert / 确认代码
+- [x] UI Test 断言改为 `navigationBars["Planner"]`
+- Build / 测试：未执行（按当前开发策略后置）。

@@ -39,32 +39,7 @@ struct PlannerHomeView: View {
         .sheet(item: $editorTarget) { target in
             editor(for: target)
         }
-        .confirmationDialog(
-            "Delete this plan?",
-            isPresented: Binding(
-                get: { pendingDelete != nil },
-                set: { if !$0 { pendingDelete = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: pendingDelete
-        ) { plan in
-            Button("Delete", role: .destructive) { viewModel.delete(plan) }
-                .accessibilityIdentifier("confirmDeleteButton")
-            Button("Cancel", role: .cancel) {}
-        } message: { plan in
-            Text("\"\(plan.title)\" and its completion history will be removed. This cannot be undone.")
-        }
-        .alert(
-            "Something went wrong",
-            isPresented: Binding(
-                get: { viewModel.errorMessage != nil },
-                set: { if !$0 { viewModel.errorMessage = nil } }
-            )
-        ) {
-            Button("OK") { viewModel.errorMessage = nil }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
-        }
+        .deletePlanConfirmation($pendingDelete) { viewModel.delete($0) }
         .onAppear { viewModel.reload() }
         .task { await viewModel.refreshReminderAuthorization() }
     }
@@ -271,13 +246,13 @@ struct PlannerHomeView: View {
                 ContentUnavailableView.search(text: viewModel.listOptions.query)
                     .accessibilityIdentifier("noFilterResultsState")
             } else if scheduled.isEmpty && unscheduled.isEmpty {
-                ContentUnavailableView {
-                    Label("No \(viewModel.mode.basePeriod.displayName.lowercased()) plans", systemImage: "calendar")
-                } description: {
-                    Text("Tap + to add a plan for this period.")
-                } actions: {
-                    Button("Add Plan") { editorTarget = .new }
-                }
+                EmptyStateView(
+                    title: "No \(viewModel.mode.basePeriod.displayName.lowercased()) plans",
+                    systemImage: "calendar",
+                    message: "Tap + to add a plan for this period.",
+                    actionTitle: "Add Plan",
+                    action: { editorTarget = .new }
+                )
                 .accessibilityIdentifier("emptyPlannerState")
             }
         }

@@ -45,12 +45,7 @@ struct PlanRowView: View {
         if !items.isEmpty {
             HStack(spacing: 8) {
                 ForEach(items, id: \.self) { item in
-                    Text(item)
-                        .font(.caption2)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 2)
-                        .background(.quaternary, in: Capsule())
-                        .foregroundStyle(item.hasPrefix("Overdue") ? Color.red : Color.secondary)
+                    MetadataChip(text: item, isWarning: item.hasPrefix("Overdue"))
                 }
             }
         }

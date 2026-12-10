@@ -49,10 +49,7 @@ struct CategoryManagerView: View {
         }
         .navigationTitle("Categories")
         .toolbar { EditButton() }
-        .alert("Rename category", isPresented: Binding(
-            get: { renaming != nil },
-            set: { if !$0 { renaming = nil } }
-        )) {
+        .alert("Rename category", isPresented: Binding(isPresent: $renaming)) {
             TextField("Name", text: $renameText)
             Button("Save") {
                 if let old = renaming { _ = viewModel.renameCategory(old, to: renameText) }
@@ -60,24 +57,10 @@ struct CategoryManagerView: View {
             }
             Button("Cancel", role: .cancel) { renaming = nil }
         }
-        .sheet(isPresented: Binding(
-            get: { deleting != nil },
-            set: { if !$0 { deleting = nil } }
-        )) {
+        .sheet(isPresented: Binding(isPresent: $deleting)) {
             if let name = deleting {
                 deleteSheet(for: name)
             }
-        }
-        .alert(
-            "Something went wrong",
-            isPresented: Binding(
-                get: { viewModel.errorMessage != nil },
-                set: { if !$0 { viewModel.errorMessage = nil } }
-            )
-        ) {
-            Button("OK") { viewModel.errorMessage = nil }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
         }
         .onAppear { viewModel.reload() }
     }

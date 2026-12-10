@@ -68,39 +68,15 @@ struct ArchivedPlansView: View {
         }
         .overlay {
             if viewModel.archived.isEmpty {
-                ContentUnavailableView(
-                    "No archived plans",
+                EmptyStateView(
+                    title: "No archived plans",
                     systemImage: "archivebox",
-                    description: Text("Archived plans appear here and can be restored.")
+                    message: "Archived plans appear here and can be restored."
                 )
                 .accessibilityIdentifier("emptyArchiveState")
             }
         }
         .navigationTitle("Archived Plans")
-        .confirmationDialog(
-            "Delete this plan permanently?",
-            isPresented: Binding(
-                get: { pendingDelete != nil },
-                set: { if !$0 { pendingDelete = nil } }
-            ),
-            titleVisibility: .visible,
-            presenting: pendingDelete
-        ) { plan in
-            Button("Delete", role: .destructive) { viewModel.delete(plan) }
-            Button("Cancel", role: .cancel) {}
-        } message: { plan in
-            Text("\"\(plan.title)\" and its completion history will be removed. This cannot be undone.")
-        }
-        .alert(
-            "Something went wrong",
-            isPresented: Binding(
-                get: { viewModel.errorMessage != nil },
-                set: { if !$0 { viewModel.errorMessage = nil } }
-            )
-        ) {
-            Button("OK") { viewModel.errorMessage = nil }
-        } message: {
-            Text(viewModel.errorMessage ?? "")
-        }
+        .deletePlanConfirmation($pendingDelete) { viewModel.delete($0) }
     }
 }

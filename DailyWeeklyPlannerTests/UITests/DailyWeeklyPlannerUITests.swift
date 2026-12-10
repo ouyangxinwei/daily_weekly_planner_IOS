@@ -5,6 +5,6 @@ final class DailyWeeklyPlannerUITests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
 
-        XCTAssertTrue(app.navigationBars["Tasks"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.navigationBars["Planner"].waitForExistence(timeout: 5))
     }
 }

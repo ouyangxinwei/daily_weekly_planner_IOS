@@ -9,8 +9,8 @@ struct PlanEditorSheet: View {
     let availableCategories: [String]
     let reminderAuthorization: ReminderAuthorization
     let onRequestReminderAuthorization: () async -> Void
-    /// Returns true when the plan was saved and the sheet may close.
-    let onSave: (PlanDraft) -> Bool
+    /// Returns nil when the plan was saved and the sheet may close, otherwise an error message.
+    let onSave: (PlanDraft) -> String?
 
     @State private var draft: PlanDraft
     @State private var validationMessage: String?
@@ -22,7 +22,7 @@ struct PlanEditorSheet: View {
         availableCategories: [String] = PlanCategory.defaults,
         reminderAuthorization: ReminderAuthorization = .notDetermined,
         onRequestReminderAuthorization: @escaping () async -> Void = {},
-        onSave: @escaping (PlanDraft) -> Bool
+        onSave: @escaping (PlanDraft) -> String?
     ) {
         _draft = State(initialValue: draft)
         self.isEditing = isEditing
@@ -101,9 +101,13 @@ struct PlanEditorSheet: View {
                     Button("Cancel") { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Save", action: save)
-                        .disabled(isSaving || draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityIdentifier("saveNewPlanButton")
+                    SubmitButton(
+                        title: "Save",
+                        isSubmitting: isSaving,
+                        isDisabled: draft.title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+                        action: save
+                    )
+                    .accessibilityIdentifier("saveNewPlanButton")
                 }
             }
         }
@@ -134,7 +138,11 @@ struct PlanEditorSheet: View {
         do {
             let clean = try draft.validated()
             validationMessage = nil
-            if onSave(clean) { dismiss() }
+            if let failure = onSave(clean) {
+                validationMessage = failure
+            } else {
+                dismiss()
+            }
         } catch {
             validationMessage = error.localizedDescription
         }

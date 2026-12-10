@@ -238,7 +238,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ## 6. Latest pause point — 2026-12-10 evening (read this first)
 
-Stages 0–4 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
+Stages 0–5 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
 
 ### What exists now (code written, unverified)
 
@@ -247,16 +247,17 @@ Stages 0–4 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.
 - Stage 2: `PlannerViewModel`; rewritten `PlannerHomeView` with Today / Week / Month / Year, Unscheduled section for legacy records, `PlanEditorSheet` (create/edit), `PlanRowView`, `PlanDetailView`; iPad regular width uses `NavigationSplitView`, compact falls back to one column.
 - Stage 3: swipe/context actions for edit, archive, delete (confirmation; cascades completion records); `MoreView` + `ArchivedPlansView` (restore / permanent delete). No trash in v1.
 - Stage 4: category management (`PlannerCategory`, More → Categories), Web sort modes + category filter + search (`PlanListOptions`), ★ priority, overdue `dueAt`, local reminders (`ReminderScheduler`) with permission states. Field contract: [Docs/FIELD_CONTRACT.md](Docs/FIELD_CONTRACT.md).
+- Stage 5: tabs Tasks / Modules / More (`@SceneStorage`, iOS 18 `.sidebarAdaptable`), shared UI in `Views/Components/CommonUI.swift` (error alert, delete confirmation, success toast, empty state, chips, submit button). See [Docs/NAVIGATION_AND_UI.md](Docs/NAVIGATION_AND_UI.md).
 - Random plans are never deleted on iOS (Web deletes expired ones); they are filtered by the selected period.
 
 ### Next task — first verification pass on the Mac mini
 
 1. `git pull --ff-only origin main`, open `DailyWeeklyPlanner-iOS.xcodeproj`.
-2. Build. Expect to fix compile errors: the `project.pbxproj` entries (Domain, Repositories, Archive, Categories groups; 16 new app files + 2 test files) and new SwiftUI code were written by hand without Xcode.
-3. Run Unit Tests (`TaskItemTests`, new `PlannerCalendarTests`). Fix the existing UI test, which asserts `navigationBars["Tasks"]` while the title is "Planner".
+2. Build. Expect to fix compile errors: the `project.pbxproj` entries (Domain, Repositories, Archive, Categories, Modules groups; 18 new app files + 2 test files) and new SwiftUI code were written by hand without Xcode.
+3. Run Unit Tests (`TaskItemTests`, new `PlannerCalendarTests`). The UI test now asserts `navigationBars["Planner"]` (changed in stage 5, not yet run).
 4. Check SwiftData lightweight migration on a store that already has old `TaskItem` rows (iPad).
 5. Check reminder permission prompt and a scheduled notification on the iPad.
-6. Then continue with roadmap stage 5.
+6. Then continue with roadmap stage 6.
 
 ### Verification boundary at this pause
 

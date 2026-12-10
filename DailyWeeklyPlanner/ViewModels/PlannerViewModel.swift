@@ -30,6 +30,8 @@ final class PlannerViewModel {
     }
     var selectedPlanID: UUID?
     var errorMessage: String?
+    /// Short success message shown by the root toast.
+    var feedbackMessage: String?
     private(set) var isSaving = false
     var listOptions = PlanListOptions(sort: PlannerViewModel.storedSortMode) {
         didSet { UserDefaults.standard.set(listOptions.sort.rawValue, forKey: Self.sortModeKey) }
@@ -167,10 +169,11 @@ final class PlannerViewModel {
         return draft
     }
 
-    /// Creates or updates a plan. Returns true on success so the editor can close.
+    /// Creates or updates a plan. Returns nil on success, or an error message the editor shows inline
+    /// (a root alert cannot appear above a presented sheet).
     @discardableResult
-    func save(_ draft: PlanDraft, editing plan: TaskItem?) -> Bool {
-        guard !isSaving else { return false }
+    func save(_ draft: PlanDraft, editing plan: TaskItem?) -> String? {
+        guard !isSaving else { return "Already saving." }
         isSaving = true
         defer { isSaving = false }
         do {
@@ -184,10 +187,10 @@ final class PlannerViewModel {
             }
             reload()
             syncReminder(for: saved, requestingAuthorization: draft.hasDueAt)
-            return true
+            feedbackMessage = plan == nil ? "Plan added" : "Plan saved"
+            return nil
         } catch {
-            errorMessage = error.localizedDescription
-            return false
+            return error.localizedDescription
         }
     }
 
@@ -197,29 +200,29 @@ final class PlannerViewModel {
 
     func archive(_ plan: TaskItem) {
         reminders.cancel(planID: plan.id)
-        perform { try repository.archive(plan) }
+        perform(success: "Plan archived") { try repository.archive(plan) }
         if selectedPlanID == plan.id { selectedPlanID = nil }
     }
 
     func unarchive(_ plan: TaskItem) {
-        perform { try repository.unarchive(plan) }
+        perform(success: "Plan restored") { try repository.unarchive(plan) }
         syncReminder(for: plan, requestingAuthorization: false)
     }
 
     func delete(_ plan: TaskItem) {
         if selectedPlanID == plan.id { selectedPlanID = nil }
         reminders.cancel(planID: plan.id)
-        perform { try repository.delete(plan) }
+        perform(success: "Plan deleted") { try repository.delete(plan) }
     }
 
     // MARK: - Categories
 
     func addCategory(_ name: String) -> Bool {
-        attempt { try repository.addCategory(name) }
+        attempt(success: "Category added") { try repository.addCategory(name) }
     }
 
     func renameCategory(_ old: String, to new: String) -> Bool {
-        let ok = attempt { try repository.renameCategory(old, to: new) }
+        let ok = attempt(success: "Category renamed") { try repository.renameCategory(old, to: new) }
         if ok, listOptions.category == old {
             listOptions.category = new.trimmingCharacters(in: .whitespacesAndNewlines)
         }
@@ -227,7 +230,7 @@ final class PlannerViewModel {
     }
 
     func deleteCategory(_ name: String, movingPlansTo target: String) -> Bool {
-        attempt { try repository.deleteCategory(name, movingPlansTo: target) }
+        attempt(success: "Category deleted") { try repository.deleteCategory(name, movingPlansTo: target) }
     }
 
     func moveCategories(fromOffsets: IndexSet, toOffset: Int) {
@@ -258,10 +261,11 @@ final class PlannerViewModel {
         }
     }
 
-    private func attempt(_ action: () throws -> Void) -> Bool {
+    private func attempt(success: String? = nil, _ action: () throws -> Void) -> Bool {
         do {
             try action()
             reload()
+            if let success { feedbackMessage = success }
             return true
         } catch {
             errorMessage = error.localizedDescription
@@ -269,10 +273,11 @@ final class PlannerViewModel {
         }
     }
 
-    private func perform(_ action: () throws -> Void) {
+    private func perform(success: String? = nil, _ action: () throws -> Void) {
         do {
             try action()
             reload()
+            if let success { feedbackMessage = success }
         } catch {
             errorMessage = error.localizedDescription
         }
