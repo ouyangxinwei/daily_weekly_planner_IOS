@@ -173,3 +173,8 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [ ] 完成 Week 计划内容、编辑/归档流程和 iPad 自适应双栏布局。
 - 当前 Today 中的旧记录仍以 Unscheduled 展示；不能把 createdAt 或 dueAt 当成计划归属日期。
 - 本次为规则确认和文档工作；没有新增 Swift 字段、SwiftData 模型、迁移或 Supabase 功能。
+
+## 2026-12-10 — 阶段 0 代码现状盘点完成
+
+- 盘点结果见 `Docs/PHASE0_INVENTORY.md`：工程配置、文件处置、Web→iOS 功能映射、差异决策、冻结实施顺序。
+- 下一步：阶段 1 Domain / SwiftData 数据层。

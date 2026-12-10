@@ -396,3 +396,16 @@ Resume with confirming the main-page design: default landing view, week start da
 2. 先设计最小化的本地周期完成记录方案，至少说明记录键如何对应 `planID + period + periodKey`、普通计划与随机计划如何筛选、旧 TaskItem 如何兼容。
 3. 将方案和受影响文件告知用户，等待明确确认；确认前不要修改 SwiftData 模型或代码。
 4. 方案确认后再实现日/周周期内容和独立完成状态；随后安排适当的 Xcode Build / Unit Test，并在功能里程碑用实体 iPad 验收。
+
+
+## 2026-12-10 — 阶段 0：代码现状盘点（批次 A）
+
+### 本次核对与决定
+
+- 按主仓库 `docs/ios-development-roadmap-2026-12-10.md` 阶段 0 完成盘点，新增 `Docs/PHASE0_INVENTORY.md`。
+- 开发策略（用户确认）：速度优先，只开发不测试；不运行 Build / Unit Test / UI Test，不启动 Simulator，不部署 iPad，不接入 Supabase；直接提交 `main`。
+- 用户已确认阶段 1 数据方案：`TaskItem` 增加可选周期字段，完成记录独立为 `PlanCompletion`（键 `planId|period|periodKey`）。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。
