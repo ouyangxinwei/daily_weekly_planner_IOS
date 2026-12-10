@@ -180,7 +180,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Local Build and device acceptance of this latest change are pending.
 
 
-## 11. Current pause point — Planner main page (2026-12-04)
+## 11. Planner main page status (updated 2026-12-10)
 
 ### Confirmed latest status (2026-12-10)
 - The user confirmed the Planner home design baseline. The formal specification is `Docs/PLANNER_HOME_DESIGN.md`.
@@ -188,7 +188,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Uncertain details are listed in the design document's “保留 / 待确认事项” section. Do not block independent UI work on these details; revisit each before implementing the affected behavior.
 - The current default remains `DevelopmentAuthenticationService`: empty or arbitrary credentials enter Planner without network access or credential verification.
 - Supabase/cloud database configuration and integration remain intentionally deferred.
-- Main-page implementation has not yet started. The next implementation sequence is home shell + Today/Week switch, Today list/date navigation, Week view, adaptive layout, local task interactions/persistence, then archive.
+- The first home-shell step is implemented: Today / Week switching, day/week navigation, return-to-today, and Monday–Sunday date selection. The plan-content area remains a placeholder. Next: connect actual local data to Today, then complete Week content, adaptive layout, local interactions/persistence, and archive.
 
 ### Next action when resuming
 1. Read the restart documents in Section 1, especially this file, `Docs/ROADMAP.md`, and the latest `Docs/DEVELOPMENT_LOG.md` entry.
@@ -199,7 +199,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 6. At an appropriate milestone, manually verify the feature on the physical iPad. Simulator troubleshooting is not a prerequisite.
 
 ### Suggested message to restart the work
-“继续 daily_weekly_planner_IOS。请先阅读 GitHub main 中最新的 HANDOFF.md、ROADMAP.md 和 DEVELOPMENT_LOG.md，按记录恢复进度。当前登录已在模拟器成功进入 Planner；下一步从 Planner 主页面设计确认开始，不要接入云数据库，也不要直接修改代码。先继续确认尚未决定的设计项目。”
+“继续 daily_weekly_planner_IOS。请先阅读 GitHub main 中最新的 HANDOFF.md、ROADMAP.md 和 DEVELOPMENT_LOG.md，按记录恢复进度。Planner 首页骨架和 Today / Week 切换已经提交；下一步接入实际本地计划数据，不要接入 Supabase。先检查现有模型与数据层，说明最小改动方案。”
 
 ### Verification boundary
 - Confirmed by the user: latest development login successfully enters and displays the Planner page in Simulator.
