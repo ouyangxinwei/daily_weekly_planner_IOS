@@ -17,7 +17,8 @@
 
 | 文档 | 负责内容 |
 |---|---|
-| [LOGIN_DESIGN.md](LOGIN_DESIGN.md) | 已确认的 iOS 统一登录页面、输入行为、多语言和待确认认证接口事项 |\n| [ARCHITECTURE.md](ARCHITECTURE.md) | iOS 分层、模块边界和架构决策 |
+| [LOGIN_DESIGN.md](LOGIN_DESIGN.md) | 已确认的 iOS 统一登录页面、输入行为、多语言和待确认认证接口事项 |
+| [PLANNER_HOME_DESIGN.md](PLANNER_HOME_DESIGN.md) | Planner 主页面已确认的首页结构、日/周视图、iPad/iPhone 布局、第一版范围和保留事项 |\n| [ARCHITECTURE.md](ARCHITECTURE.md) | iOS 分层、模块边界和架构决策 |
 | [DEVELOPMENT_WORKFLOW.md](DEVELOPMENT_WORKFLOW.md) | 需求分析、方案确认、实现、讲解、验证和提交流程 |
 | [LEARNING_GUIDE.md](LEARNING_GUIDE.md) | Swift / SwiftUI / Xcode 渐进式学习 |
 | [DEVELOPMENT_GUIDE.md](DEVELOPMENT_GUIDE.md) | 开发环境、日常操作、Build 和测试策略 |
