@@ -195,11 +195,11 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 2. On the Mac mini, run `cd ~/Projects/daily_weekly_planner_IOS` and `git status --short --branch`. Preserve any local changes.
 3. If the working tree is clean, run `git pull origin main`; then open `DailyWeeklyPlanner-iOS.xcodeproj`.
 4. Read `Docs/PLANNER_HOME_DESIGN.md` and inspect `MainTabView.swift`, `TaskListView.swift`, `TaskViewModel.swift`, `TaskItem.swift`, and the SwiftData app configuration.
-5. Start with the smallest useful home-shell implementation. Explain affected files and risks before substantial code changes; continue with small steps and direct updates to `main`.
+5. Continue from the latest Today local-data implementation. First confirm Web period / cycleId semantics and the local scheduled-date mapping; do not treat dueAt as the plan date. Then implement date assignment and Week content. Explain any new schema/migration impact before expanding the model.
 6. At an appropriate milestone, manually verify the feature on the physical iPad. Simulator troubleshooting is not a prerequisite.
 
 ### Suggested message to restart the work
-“继续 daily_weekly_planner_IOS。请先阅读 GitHub main 中最新的 HANDOFF.md、ROADMAP.md 和 DEVELOPMENT_LOG.md，按记录恢复进度。Planner 首页骨架和 Today / Week 切换已经提交；下一步接入实际本地计划数据，不要接入 Supabase。先检查现有模型与数据层，说明最小改动方案。”
+“继续 daily_weekly_planner_IOS。请先阅读 GitHub main 中最新的 HANDOFF.md、ROADMAP.md 和 DEVELOPMENT_LOG.md。Today 已接入 SwiftData，未安排日期的记录可新增和完成；下一步核对 Web period / cycleId 规则，设计本地计划日期映射，再实现日期计划和 Week 内容。不要接入 Supabase。”
 
 ### Verification boundary
 - Confirmed by the user: latest development login successfully enters and displays the Planner page in Simulator.
@@ -211,14 +211,16 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 - The Tasks tab now opens PlannerHomeView.
 - Today / Week switching, previous/next day and week navigation, return-to-today, and Monday–Sunday date selection are implemented as UI state.
-- The plan content remains an explicit placeholder. Actual local data, create/edit/complete flows, and SwiftData schema are not connected or changed.
+- Today reads existing SwiftData TaskItem records; title/optional notes creation and completion are persisted locally. Records without a date remain explicitly Unscheduled. No schema migration was introduced.
 - More tab, login, and development authentication remain unchanged.
 - Xcode Build, automated tests, and physical iPad acceptance have not yet been run for this change.
 
 ### Next development sequence
-1. Connect Today to actual local task/plan data and implement empty-state / optional-time presentation.
-2. Complete the Week content view and selected-day plan linkage.
-3. Implement adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
+1. Confirm Web period / cycleId semantics and design a local scheduled-date mapping without confusing dueAt (deadline) with the plan date.
+2. Implement date assignment and connect selected-day / Week content to scheduled records.
+3. Add editing and the minimal archive flow.
+4. Implement adaptive iPad wide two-column / narrow single-column layout.
+5. Run Xcode Build and Unit Tests, then manually accept the Today create/complete flow on the physical iPad.
 
 
 ### 13. Today local data connection (2026-12-10)
