@@ -37,7 +37,7 @@ The current Web version at this baseline is the product reference for the iOS pr
 ## Phase 2 — Local task MVP
 
 - [x] Confirm Planner home design baseline: Today default, Monday week start, adaptive iPad two-column / iPhone single-column, optional plan time, archive in v1 and no trash.
-- [ ] Implement Planner home shell and Today / Week view switching.
+- [x] Implement Planner home shell and Today / Week view switching (view state and date navigation; real plan data remains the next step).
 - [ ] Implement Today plan list, date navigation, empty state, and unscheduled plan display.
 - [ ] Implement Week view (Monday–Sunday), week navigation, and selected-day content.
 - [ ] Add adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
@@ -138,3 +138,13 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] Default landing view is Today; week starts Monday; iPad uses adaptive two-column layout; iPhone/narrow windows use one column; plan time is optional; v1 includes archive but no trash/recovery.
 - [ ] Build the home shell and core navigation next. Uncertain details are explicitly listed in the design document and should not block independent work.
 - Cloud authentication, Supabase database access, and sync remain deferred.
+
+
+## 2026-12-10 — Planner home shell implementation
+
+- [x] Add PlannerHomeView as the Tasks tab landing page.
+- [x] Add Today / Week switching, previous/next day and week navigation, return-to-today, and Monday–Sunday date selection.
+- [x] Keep the plan content explicitly marked as a placeholder; no sample tasks are represented as persisted data.
+- [ ] Connect actual local plan data and the Today list in the next step.
+- [ ] Complete the Week plan content and adaptive iPad two-column layout in subsequent steps.
+- Verification: source and project-file review performed; Xcode Build and tests not run in this environment.
