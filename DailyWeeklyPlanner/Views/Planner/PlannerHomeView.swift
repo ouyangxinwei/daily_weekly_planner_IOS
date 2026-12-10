@@ -102,8 +102,8 @@ struct PlannerHomeView: View {
                 let selected = plannerCalendar.isDate(date, inSameDayAs: selectedDate)
                 Button { selectedDate = plannerCalendar.startOfDay(for: date) } label: {
                     VStack(spacing: 8) {
-                        Text(date.formatted(.dateTime.weekday(.narrow))).font(.caption).foregroundStyle(selected ? .white : .secondary)
-                        Text(date.formatted(.dateTime.day())).font(.headline).foregroundStyle(selected ? .white : .primary)
+                        Text(date.formatted(.dateTime.weekday(.narrow))).font(.caption).foregroundStyle(selected ? Color.white : Color.secondary)
+                        Text(date.formatted(.dateTime.day())).font(.headline).foregroundStyle(selected ? Color.white : Color.primary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
