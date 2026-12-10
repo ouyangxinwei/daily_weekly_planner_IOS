@@ -1,6 +1,6 @@
 # Handoff — Daily Weekly Planner iOS
 
-**Last updated:** 2026-12-04  
+**Last updated:** 2026-12-10  
 **Repository:** https://github.com/ouyangxinwei/daily_weekly_planner_IOS  
 **Branch:** main
 
@@ -205,3 +205,17 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 - Confirmed by the user: latest development login successfully enters and displays the Planner page in Simulator.
 - This confirms the login-to-Planner navigation in that run. It does not establish that task CRUD, category management, persistence, cloud access, or all other interactions are implemented.
 - Do not claim that the latest changes were independently built or tested on the assistant's side.
+
+
+## 12. Planner home shell implemented — 2026-12-10
+
+- The Tasks tab now opens PlannerHomeView.
+- Today / Week switching, previous/next day and week navigation, return-to-today, and Monday–Sunday date selection are implemented as UI state.
+- The plan content remains an explicit placeholder. Actual local data, create/edit/complete flows, and SwiftData schema are not connected or changed.
+- More tab, login, and development authentication remain unchanged.
+- Xcode Build, automated tests, and physical iPad acceptance have not yet been run for this change.
+
+### Next development sequence
+1. Connect Today to actual local task/plan data and implement empty-state / optional-time presentation.
+2. Complete the Week content view and selected-day plan linkage.
+3. Implement adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
