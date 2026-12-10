@@ -37,7 +37,7 @@ The current Web version at this baseline is the product reference for the iOS pr
 ## Phase 2 — Local task MVP
 
 - [x] Confirm Planner home design baseline: Today default, Monday week start, adaptive iPad two-column / iPhone single-column, optional plan time, archive in v1 and no trash.
-- [x] Implement Planner home shell and Today / Week view switching (view state and date navigation; real plan data remains the next step).
+- [x] Implement Planner home shell and Today / Week view switching (view state and date navigation; Today local records are now connected, while date-linked content remains next).
 - [x] Connect Today to SwiftData; display existing local records in an explicitly unscheduled section, with empty state and create/complete actions.
 - [ ] Define date/period assignment and connect scheduled plans to the selected day (Web cycle semantics must be mapped first).
 - [ ] Implement Week view (Monday–Sunday), week navigation, and selected-day content.
@@ -146,8 +146,8 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] Add PlannerHomeView as the Tasks tab landing page.
 - [x] Add Today / Week switching, previous/next day and week navigation, return-to-today, and Monday–Sunday date selection.
 - [x] Keep the plan content explicitly marked as a placeholder; no sample tasks are represented as persisted data.
-- [ ] Connect actual local plan data and the Today list in the next step.
-- [ ] Complete the Week plan content and adaptive iPad two-column layout in subsequent steps.
+- [x] Connect Today to existing SwiftData records, create and completion actions; see the 2026-12-10 Today local data connection entry.
+- [ ] Complete date/period mapping, Week plan content, and adaptive iPad two-column layout in subsequent steps.
 - Verification: source and project-file review performed; Xcode Build and tests not run in this environment.
 
 
