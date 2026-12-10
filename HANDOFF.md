@@ -203,7 +203,8 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ### Verification boundary
 - Confirmed by the user: latest development login successfully enters and displays the Planner page in Simulator.
-- This confirms the login-to-Planner navigation in that run. It does not establish that task CRUD, category management, persistence, cloud access, or all other interactions are implemented.
+- This confirms the login-to-Planner navigation in that run. The subsequent local Today implementation now adds SwiftData-backed plan creation (title + optional notes) and completion, but its new XCTest cases have not yet been run and the flow has not yet been accepted on the physical iPad.
+- Editing, archive, date assignment, Week content, category management, cloud access, and the remaining interactions are not yet complete.
 - Do not claim that the latest changes were independently built or tested on the assistant's side.
 
 
