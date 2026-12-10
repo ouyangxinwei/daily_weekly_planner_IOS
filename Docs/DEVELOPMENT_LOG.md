@@ -442,3 +442,16 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。
+
+
+## 2026-12-10 — 阶段 3：计划生命周期（批次 G）
+
+### 完成事项
+
+- 新增 `Views/Archive/ArchivedPlansView.swift`（`MoreView`、`ArchivedPlansView`）；`MainTabView` 的 More 页改为 `MoreView`；`project.pbxproj` 新增 Archive 分组。
+- 归档计划不在周期视图显示；可恢复或永久删除（确认后删除，并删除完成记录）。
+- 更新 `HANDOFF.md` 暂停点：下一步是在 Mac mini 首次 Build 与测试修正。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：12 个新文件均有 BuildFile、FileRef、Group、Sources 引用。

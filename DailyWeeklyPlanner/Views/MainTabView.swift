@@ -14,7 +14,7 @@ struct MainTabView: View {
                             Label("Tasks", systemImage: "checklist")
                         }
 
-                    PlaceholderView(title: "More", systemImage: "square.grid.2x2")
+                    MoreView(viewModel: plannerViewModel)
                         .tabItem {
                             Label("More", systemImage: "square.grid.2x2")
                         }

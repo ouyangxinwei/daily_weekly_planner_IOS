@@ -194,3 +194,10 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 - [x] `PlanEditorSheet`：周期、分类、优先级、可选截止时间、备注、参考链接；新增 / 编辑共用
 - [x] `PlanRowView`、`PlanDetailView`；iPad（regular 宽度）`NavigationSplitView` 双栏，窄屏单栏回退
 - Build / 测试：未执行（按当前开发策略后置）。
+
+## 2026-12-10 — 阶段 3 计划生命周期（代码已写，未验证）
+
+- [x] 编辑（左滑 / 长按 / iPad 详情）、删除确认（级联删除完成记录）、归档 / 取消归档
+- [x] More 页 `MoreView` + `ArchivedPlansView`（恢复、永久删除）；v1 不做回收站
+- [x] 保存中防重复点击（`isSaving`）
+- 下一步：Mac mini 首次 Build / 测试修正，然后阶段 4。Build / 测试：未执行（按当前开发策略后置）。
