@@ -310,3 +310,26 @@ Resume with confirming the main-page design: default landing view, week start da
 - 快速核对任务视图、ViewModel、模型和 SwiftData 容器的实际能力。
 - 从首页骨架与 Today/Week 切换开始实现，避免先做云端连接或过度抽象。
 - 对归档入口、取消归档、删除确认、卡片字段密度等未决事项，在对应功能开发前再核验 Web 基线并决定。
+
+
+## 2026-12-10 — Planner home shell and Today / Week switching
+
+### Implementation
+- Added DailyWeeklyPlanner/Views/Planner/PlannerHomeView.swift and made it the Tasks tab landing page.
+- Added Today / Week segmented switching, date and week-range headings, previous/next navigation, return-to-today, and Monday–Sunday date selection.
+- Week calculations use Calendar with Monday as the first weekday; selected date and view mode are UI state only.
+- The plan-content area is an explicit placeholder. No mock tasks are fabricated; SwiftData models, migrations, network access, and Supabase behavior are unchanged.
+- Preserved the existing More tab and login flow.
+- Registered the new source file in the Xcode project file and Planner group.
+
+### Review and verification
+- Reviewed AGENTS.md, Planner design baseline, MainTabView, project source membership, roadmap, and handoff.
+- Source-level and project-reference review: completed.
+- Xcode Build / Unit Test / UI Test: not run; this GitHub-connected environment does not provide the user's Mac/Xcode build environment.
+- Physical iPad acceptance: not run.
+- Complete Week plan content and adaptive iPad two-column layout remain later steps.
+
+### Next
+1. Connect Today to actual local task/plan data and implement empty-state / unscheduled-plan presentation.
+2. Complete Week plan content and selected-day plan linkage.
+3. Implement adaptive iPad wide two-column / narrow single-column layout.
