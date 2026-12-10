@@ -23,11 +23,22 @@ struct ModulesView: View {
                         .accessibilityIdentifier("module-\(module.rawValue)")
                     }
                 }
-                Section("Coming later") {
+                Section("Study") {
                     NavigationLink(value: ModuleDestination.languageLearning) {
-                        Label("Language Learning Workspace", systemImage: "globe")
+                        Label {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Language Learning Workspace")
+                                Text("Vocabulary, grammar, reading, TOEIC, practice and review")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        } icon: {
+                            Image(systemName: "globe")
+                        }
                     }
                     .accessibilityIdentifier("module-languageLearning")
+                }
+                Section("Coming later") {
                     NavigationLink(value: ModuleDestination.devDiary) {
                         Label("Development Diary", systemImage: "book.pages")
                     }
@@ -40,7 +51,7 @@ struct ModulesView: View {
                 case .workspace(let module):
                     ModuleWorkspaceScreen(module: module)
                 case .languageLearning:
-                    laterModule("Language Learning Workspace", systemImage: "globe", stage: 7)
+                    LanguageStudyScreen()
                 case .devDiary:
                     laterModule("Development Diary", systemImage: "book.pages", stage: 9)
                 }

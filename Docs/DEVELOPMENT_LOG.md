@@ -497,3 +497,16 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：6 个新文件均有四处引用。
+
+
+## 2026-12-10 — 阶段 7：外语学习工作区
+
+### 完成事项
+
+- 新增 `Domain/StudyDomain.swift`、`Models/StudyModels.swift`（`StudyItem`、`StudyRecord`、`StudyNote`，注册到 `ModelContainerFactory`）、`Repositories/StudyRepository.swift`、`ViewModels/LanguageStudyViewModel.swift`、`Views/LanguageLearning/LanguageStudyView.swift`、`Views/LanguageLearning/StudyItemViews.swift`、`StudyWorkspaceTests.swift`（未运行）、`Docs/LANGUAGE_LEARNING.md`。
+- Modules 新增 Study 分区进入外语学习工作区。
+- 决定：数据结构、状态、操作、托业规则、导入导出格式与 Web V2.1.0 一致；界面文字沿用 Web 中文；删除内容保留记录和笔记。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：7 个新文件均有四处引用。
