@@ -13,7 +13,7 @@ enum AppearanceMode: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var label: LocalizedStringKey {
+    var label: String {
         switch self {
         case .system: return "Follow System"
         case .light: return "Light"
@@ -36,7 +36,7 @@ enum DefaultTab: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var label: LocalizedStringKey {
+    var label: String {
         switch self {
         case .last: return "Last Used"
         case .planner: return "Tasks"

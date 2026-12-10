@@ -238,7 +238,7 @@ See Docs/DEVELOPMENT_LOG.md for the detailed chronological record.
 
 ## 6. Latest pause point — 2026-12-10 evening (read this first)
 
-Stages 0–10 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
+Stages 0–11 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10.md`) were implemented in one speed-first session. **Nothing has been built or tested yet.** The user chose this strategy: develop only; no Build, Unit Test, UI Test, Simulator or iPad deployment; no Supabase; commit directly to `main`.
 
 ### What exists now (code written, unverified)
 
@@ -251,6 +251,7 @@ Stages 0–10 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10
 - Stage 6: six workspace modules (work, language tasks, organize, results, future, memo) sharing the Web plan shape — `WorkspaceModule`, `ModuleItem` / `ModuleCategory`, `ModuleRepository`, `ModuleViewModel`, `ModuleWorkspaceView`; generic `CategoryManagerView`. Scope and not-doing list: [Docs/WORKSPACE_MODULES.md](Docs/WORKSPACE_MODULES.md).
 - Stage 7: language-learning workspace mirroring Web V2.1.0 (home, content, TOEIC bank, practice, review, records, notes, Web-compatible JSON import/export) — `StudyDomain`, `StudyItem`/`StudyRecord`/`StudyNote`, `StudyRepository`, `LanguageStudyViewModel`, `Views/LanguageLearning/`. See [Docs/LANGUAGE_LEARNING.md](Docs/LANGUAGE_LEARNING.md).
 - Stage 8: module item detail page, memo source tag, global search across plans and the six modules (Modules tab search bar). Results metrics / future milestones / memo pinning do not exist on Web and are parked. See [Docs/PERSONAL_MODULES.md](Docs/PERSONAL_MODULES.md).
+- Stage 11: String Catalog `Resources/Localizable.xcstrings` (465 keys, en / zh-Hans / ja), runtime messages and domain names localized through `LocalizedStringKey`, VoiceOver announcements, reduce-motion and haptics in shared feedback. On first build, open the catalog in Xcode and merge any keys whose interpolation type was guessed wrong. See [Docs/LOCALIZATION_AND_ACCESSIBILITY.md](Docs/LOCALIZATION_AND_ACCESSIBILITY.md).
 - Stage 10: More → Settings (language, appearance, launch tab), full JSON backup compatible with the Web full export plus an `ios` extension, import preview with merge / replace per section, local data clearing. See [Docs/SETTINGS_AND_BACKUP.md](Docs/SETTINGS_AND_BACKUP.md).
 - Stage 9: development diary (local on iOS; Web keeps it in Supabase) with week/day views, weekly review and search; AI tools manager with Web-compatible JSON merge import/export. See [Docs/AUXILIARY_MODULES.md](Docs/AUXILIARY_MODULES.md).
 - Random plans are never deleted on iOS (Web deletes expired ones); they are filtered by the selected period.
@@ -263,7 +264,7 @@ Stages 0–10 of the main repo roadmap (`docs/ios-development-roadmap-2026-12-10
 4. Check SwiftData lightweight migration on a store that already has old `TaskItem` rows (iPad).
 5. Check reminder permission prompt and a scheduled notification on the iPad.
 6. Import a Web language-workspace backup JSON on the iPad and check the TOEIC pages.
-7. Then continue with roadmap stage 11.
+7. Then continue with roadmap stage 12.
 
 ### Verification boundary at this pause
 

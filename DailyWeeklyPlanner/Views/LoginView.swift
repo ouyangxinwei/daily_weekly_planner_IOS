@@ -112,7 +112,7 @@ struct LoginView: View {
                         Image(systemName: isPasswordVisible ? "eye.slash" : "eye")
                             .foregroundStyle(.secondary)
                     }
-                    .accessibilityLabel(isPasswordVisible ? "Hide password" : "Show password")
+                    .accessibilityLabel(LocalizedStringKey(isPasswordVisible ? "Hide password" : "Show password"))
                 }
                 .padding(15)
                 .background(.background, in: RoundedRectangle(cornerRadius: 12))

@@ -104,7 +104,7 @@ struct PlannerHomeView: View {
         Menu {
             Picker("Sort", selection: $viewModel.listOptions.sort) {
                 ForEach(PlanSortMode.allCases) { mode in
-                    Text(mode.displayName).tag(mode)
+                    Text(LocalizedStringKey(mode.displayName)).tag(mode)
                 }
             }
             Picker("Category", selection: $viewModel.listOptions.category) {
@@ -128,7 +128,7 @@ struct PlannerHomeView: View {
         VStack(spacing: 12) {
             Picker("Planner view", selection: $viewModel.mode) {
                 ForEach(PlannerMode.allCases) { option in
-                    Text(option.rawValue).tag(option)
+                    Text(LocalizedStringKey(option.rawValue)).tag(option)
                 }
             }
             .pickerStyle(.segmented)
@@ -221,7 +221,7 @@ struct PlannerHomeView: View {
         let unscheduled = viewModel.unscheduledPlans
         return List(selection: isRegular ? $viewModel.selectedPlanID : nil) {
             if !scheduled.isEmpty {
-                Section(viewModel.mode.basePeriod.displayName) {
+                Section(LocalizedStringKey(viewModel.mode.basePeriod.displayName)) {
                     ForEach(scheduled) { plan in
                         row(for: plan)
                     }

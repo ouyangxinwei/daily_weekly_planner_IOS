@@ -41,13 +41,13 @@ struct SettingsView: View {
         Form {
             Section("General") {
                 Picker("Language", selection: language) {
-                    ForEach(AppLanguage.allCases) { Text($0.displayName).tag($0) }
+                    ForEach(AppLanguage.allCases) { Text(LocalizedStringKey($0.displayName)).tag($0) }
                 }
                 Picker("Appearance", selection: $appearanceRaw) {
-                    ForEach(AppearanceMode.allCases) { Text($0.label).tag($0.rawValue) }
+                    ForEach(AppearanceMode.allCases) { Text(LocalizedStringKey($0.label)).tag($0.rawValue) }
                 }
                 Picker("Open On Launch", selection: $defaultTabRaw) {
-                    ForEach(DefaultTab.allCases) { Text($0.label).tag($0.rawValue) }
+                    ForEach(DefaultTab.allCases) { Text(LocalizedStringKey($0.label)).tag($0.rawValue) }
                 }
             }
 
@@ -61,7 +61,7 @@ struct SettingsView: View {
                 NavigationLink {
                     LocalDataView(viewModel: viewModel)
                 } label: {
-                    LabeledContent("本机数据", value: "\(viewModel.totalLocalRecords) 条")
+                    LabeledContent { Text("\(viewModel.totalLocalRecords) 条") } label: { Text("本机数据") }
                 }
             } header: {
                 Text("Data")
@@ -119,7 +119,7 @@ struct ImportPreviewSheet: View {
                         ForEach(preview.sections) { item in
                             Toggle(isOn: selection(item.section)) {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(item.section.label)
+                                    Text(LocalizedStringKey(item.section.label))
                                     Text("文件 \(item.recordCount) 条 · 本机 \(item.localCount) 条 · 同 ID \(item.conflictCount) 条")
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
@@ -132,7 +132,7 @@ struct ImportPreviewSheet: View {
                     }
                     Section {
                         Picker("方式", selection: $viewModel.importMode) {
-                            ForEach(ImportMode.allCases) { Text($0.label).tag($0) }
+                            ForEach(ImportMode.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                         }
                         .pickerStyle(.inline)
                         .labelsHidden()
@@ -204,7 +204,7 @@ struct LocalDataView: View {
                         get: { selected.contains(section) },
                         set: { if $0 { selected.insert(section) } else { selected.remove(section) } }
                     )) {
-                        LabeledContent(section.label, value: "\(viewModel.localCounts[section] ?? 0) 条")
+                        LabeledContent { Text("\(viewModel.localCounts[section] ?? 0) 条") } label: { Text(LocalizedStringKey(section.label)) }
                     }
                 }
             } header: {

@@ -56,7 +56,7 @@ struct StudyStatusBadge: View {
     }
 
     var body: some View {
-        Text(status.label)
+        Text(LocalizedStringKey(status.label))
             .font(.caption2.weight(.semibold))
             .padding(.horizontal, 8)
             .padding(.vertical, 2)
@@ -143,10 +143,10 @@ struct StudyBodyView: View {
     private var actionButtons: some View {
         ForEach(StudyAction.available(for: item.status)) { action in
             if action == .master {
-                Button(action.label) { viewModel.act(action, on: item) }
+                Button(LocalizedStringKey(action.label)) { viewModel.act(action, on: item) }
                     .buttonStyle(.borderedProminent)
             } else {
-                Button(action.label) { viewModel.act(action, on: item) }
+                Button(LocalizedStringKey(action.label)) { viewModel.act(action, on: item) }
                     .buttonStyle(.bordered)
             }
         }
@@ -358,7 +358,7 @@ struct StudyItemEditor: View {
                         ForEach(languageOptions, id: \.self) { Text($0).tag($0) }
                     }
                     Picker("类型", selection: $draft.type) {
-                        ForEach(StudyType.allCases) { Text($0.label).tag($0) }
+                        ForEach(StudyType.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                     }
                     TextField("学习单元（选填）", text: $draft.unit)
                     TextField("等级（选填）", text: $draft.level)

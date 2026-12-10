@@ -169,7 +169,7 @@ struct ModulesView: View {
             systemImage: systemImage,
             message: "This module is planned for roadmap stage \(stage)."
         )
-        .navigationTitle(title)
+        .navigationTitle(LocalizedStringKey(title))
         .navigationBarTitleDisplayMode(.inline)
     }
 }

@@ -139,7 +139,7 @@ struct ModuleWorkspaceView: View {
     private var optionsMenu: some View {
         Menu {
             Picker("Sort", selection: $viewModel.listOptions.sort) {
-                ForEach(PlanSortMode.allCases) { Text($0.displayName).tag($0) }
+                ForEach(PlanSortMode.allCases) { Text(LocalizedStringKey($0.displayName)).tag($0) }
             }
             Picker("Category", selection: $viewModel.listOptions.category) {
                 Text("All categories").tag(PlanListOptions.allCategories)
@@ -147,7 +147,7 @@ struct ModuleWorkspaceView: View {
             }
             Picker("Status", selection: $viewModel.statusFilter) {
                 Text("All statuses").tag(ItemStatus?.none)
-                ForEach(ItemStatus.allCases) { Text($0.displayName).tag(ItemStatus?.some($0)) }
+                ForEach(ItemStatus.allCases) { Text(LocalizedStringKey($0.displayName)).tag(ItemStatus?.some($0)) }
             }
             Divider()
             Toggle("Show archived", isOn: $viewModel.showArchived)
@@ -182,7 +182,7 @@ struct ModuleWorkspaceView: View {
             }
             .buttonStyle(.borderless)
             .disabled(item.isArchived)
-            .accessibilityLabel(done ? "Mark as not completed" : "Mark as completed")
+            .accessibilityLabel(LocalizedStringKey(done ? "Mark as not completed" : "Mark as completed"))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.title)
@@ -287,7 +287,7 @@ struct ModuleItemEditorSheet: View {
                         ForEach(categoryOptions, id: \.self) { Text($0).tag($0) }
                     }
                     Picker("Status", selection: $draft.status) {
-                        ForEach(ItemStatus.allCases) { Text($0.displayName).tag($0) }
+                        ForEach(ItemStatus.allCases) { Text(LocalizedStringKey($0.displayName)).tag($0) }
                     }
                     Picker("Priority", selection: $draft.priority) {
                         ForEach(PlanLimits.priorityRange.reversed(), id: \.self) { value in
@@ -307,7 +307,7 @@ struct ModuleItemEditorSheet: View {
                     Section { Text(errorText).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle(isEditing ? "Edit Item" : "New \(module.title) Item")
+            .navigationTitle(LocalizedStringKey(isEditing ? "Edit Item" : "New \(module.title) Item"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -393,7 +393,7 @@ struct ModuleItemDetailView: View {
                 }
             }
         }
-        .navigationTitle(viewModel.module.title)
+        .navigationTitle(LocalizedStringKey(viewModel.module.title))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItemGroup(placement: .topBarTrailing) {

@@ -11,7 +11,7 @@ struct PlaceholderView: View {
                 systemImage: systemImage,
                 description: Text("This section will be added in a later phase.")
             )
-            .navigationTitle(title)
+            .navigationTitle(LocalizedStringKey(title))
         }
     }
 }

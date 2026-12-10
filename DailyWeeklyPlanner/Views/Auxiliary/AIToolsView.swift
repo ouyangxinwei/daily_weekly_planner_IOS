@@ -115,7 +115,7 @@ struct AIToolsView: View {
     private var optionsMenu: some View {
         Menu {
             Picker("排序", selection: $viewModel.sort) {
-                ForEach(AIToolSort.allCases) { Text($0.label).tag($0) }
+                ForEach(AIToolSort.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
             }
             Picker("分类", selection: $viewModel.categoryFilter) {
                 Text("全部分类").tag(String?.none)
@@ -216,7 +216,7 @@ struct AIToolEditor: View {
                         ForEach(categoryOptions, id: \.self) { Text($0).tag($0) }
                     }
                     Picker("语音支持", selection: $draft.voiceSupport) {
-                        ForEach(VoiceSupport.allCases) { Text($0.label).tag($0) }
+                        ForEach(VoiceSupport.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                     }
                     Picker("评分", selection: $draft.rating) {
                         Text("未评价").tag(Int?.none)
@@ -230,7 +230,7 @@ struct AIToolEditor: View {
                     Section { Text(errorText).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle(isEditing ? "编辑工具" : "新增工具")
+            .navigationTitle(LocalizedStringKey(isEditing ? "编辑工具" : "新增工具"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }

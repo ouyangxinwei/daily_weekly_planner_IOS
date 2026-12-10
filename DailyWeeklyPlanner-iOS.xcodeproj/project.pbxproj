@@ -68,6 +68,7 @@
 		A1000000000000000000003C /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000000000000000000003F /* SettingsViewModel.swift */; };
 		A1000000000000000000003D /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000040 /* SettingsView.swift */; };
 		A1000000000000000000003E /* BackupServiceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000041 /* BackupServiceTests.swift */; };
+		A1000000000000000000003F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = B10000000000000000000042 /* Localizable.xcstrings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -154,6 +155,7 @@
 		B1000000000000000000003F /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
 		B10000000000000000000040 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		B10000000000000000000041 /* BackupServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackupServiceTests.swift; sourceTree = "<group>"; };
+		B10000000000000000000042 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -207,7 +209,7 @@
 		G10000000000000000000009 /* Views */ = {isa = PBXGroup; path = Views; sourceTree = "<group>"; children = (B10000000000000000000006, B10000000000000000000012, B20000000000000000000001, B20000000000000000000002, G30000000000000000000001, G30000000000000000000002, G30000000000000000000003, G30000000000000000000004, G30000000000000000000005, G30000000000000000000006, G30000000000000000000007,); };
 		G1000000000000000000000A /* Services */ = {isa = PBXGroup; path = Services; sourceTree = "<group>"; children = (G1000000000000000000000E, B10000000000000000000010, B10000000000000000000022, B1000000000000000000003E,); };
 		G1000000000000000000000E /* Sync */ = {isa = PBXGroup; path = Sync; sourceTree = "<group>"; children = (B10000000000000000000009,); };
-		G1000000000000000000000B /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (B1000000000000000000000A,); };
+		G1000000000000000000000B /* Resources */ = {isa = PBXGroup; path = Resources; sourceTree = "<group>"; children = (B1000000000000000000000A, B10000000000000000000042,); };
 		G1000000000000000000000C /* UnitTests */ = {isa = PBXGroup; path = UnitTests; sourceTree = "<group>"; children = (B1000000000000000000000B, B1000000000000000000001A, B10000000000000000000024, B1000000000000000000002C, B10000000000000000000033, B10000000000000000000035, B1000000000000000000003C, B10000000000000000000041,); };
 		G1000000000000000000000D0 /* UITests */ = {isa = PBXGroup; path = UITests; sourceTree = "<group>"; children = (B1000000000000000000000C,); };
 		B20000000000000000000001 /* TaskViews */ = {isa = PBXGroup; path = Tasks; sourceTree = "<group>"; children = (B10000000000000000000007,); };
@@ -275,7 +277,7 @@
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
-			knownRegions = (en, Base,);
+			knownRegions = (en, Base, "zh-Hans", ja,);
 			mainGroup = G10000000000000000000001;
 			productRefGroup = G20000000000000000000001;
 			projectDirPath = "";
@@ -285,7 +287,7 @@
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
-		F10000000000000000000004 /* App Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000A,); runOnlyForDeploymentPostprocessing = 0; };
+		F10000000000000000000004 /* App Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (A1000000000000000000000A, A1000000000000000000003F,); runOnlyForDeploymentPostprocessing = 0; };
 		F10000000000000000000006 /* Unit Test Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 		F10000000000000000000008 /* UI Test Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
 /* End PBXResourcesBuildPhase section */

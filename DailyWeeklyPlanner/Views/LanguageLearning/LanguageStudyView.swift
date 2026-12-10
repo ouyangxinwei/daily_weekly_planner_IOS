@@ -115,7 +115,7 @@ struct LanguageStudyView: View {
                         viewModel.tab = tab
                         if tab == .practice && viewModel.practiceItem == nil { viewModel.nextPractice() }
                     } label: {
-                        Label(tab.title, systemImage: tab.systemImage)
+                        Label(LocalizedStringKey(tab.title), systemImage: tab.systemImage)
                             .font(.subheadline)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
@@ -153,7 +153,7 @@ struct LanguageStudyView: View {
             Section("概况") {
                 LabeledContent("学习内容", value: "\(viewModel.items.count)")
                 ForEach(StudyStatus.allCases) { status in
-                    LabeledContent(status.label, value: "\(viewModel.count(status))")
+                    LabeledContent(LocalizedStringKey(status.label), value: "\(viewModel.count(status))")
                 }
             }
             Section("最近学习内容") {
@@ -211,7 +211,7 @@ struct LanguageStudyView: View {
             }
             Picker("类型", selection: $viewModel.typeFilter) {
                 Text("全部类型").tag(StudyType?.none)
-                ForEach(StudyType.allCases) { Text($0.label).tag(StudyType?.some($0)) }
+                ForEach(StudyType.allCases) { Text(LocalizedStringKey($0.label)).tag(StudyType?.some($0)) }
             }
             Picker("单元", selection: $viewModel.unitFilter) {
                 Text("全部单元").tag(String?.none)
@@ -220,10 +220,10 @@ struct LanguageStudyView: View {
             }
             Picker("状态", selection: $viewModel.statusFilter) {
                 Text("全部状态").tag(StudyStatus?.none)
-                ForEach(StudyStatus.allCases) { Text($0.label).tag(StudyStatus?.some($0)) }
+                ForEach(StudyStatus.allCases) { Text(LocalizedStringKey($0.label)).tag(StudyStatus?.some($0)) }
             }
             Picker("排序", selection: $viewModel.sort) {
-                ForEach(StudySort.allCases) { Text($0.label).tag($0) }
+                ForEach(StudySort.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
             }
         } label: {
             Image(systemName: viewModel.isFiltering

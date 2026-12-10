@@ -14,7 +14,7 @@ struct PlanRowView: View {
                     .foregroundStyle(isCompleted ? Color.accentColor : Color.secondary)
             }
             .buttonStyle(.borderless)
-            .accessibilityLabel(isCompleted ? "Mark as not completed" : "Mark as completed")
+            .accessibilityLabel(LocalizedStringKey(isCompleted ? "Mark as not completed" : "Mark as completed"))
             .accessibilityIdentifier("toggle-\(plan.id.uuidString)")
 
             VStack(alignment: .leading, spacing: 4) {

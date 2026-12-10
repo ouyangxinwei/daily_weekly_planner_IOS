@@ -21,8 +21,9 @@ private struct ErrorAlertModifier: ViewModifier {
         content.alert("Something went wrong", isPresented: Binding(isPresent: $message)) {
             Button("OK") { message = nil }
         } message: {
-            Text(message ?? "")
+            Text(LocalizedStringKey(message ?? ""))
         }
+        .sensoryFeedback(.error, trigger: message) { _, new in new != nil }
     }
 }
 
@@ -52,26 +53,31 @@ private struct DeleteConfirmationModifier: ViewModifier {
 
 private struct FeedbackToastModifier: ViewModifier {
     @Binding var message: String?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         content
             .overlay(alignment: .bottom) {
                 if let message {
-                    Label(message, systemImage: "checkmark.circle.fill")
+                    Label(LocalizedStringKey(message), systemImage: "checkmark.circle.fill")
                         .font(.subheadline.weight(.medium))
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .background(.regularMaterial, in: Capsule())
                         .padding(.bottom, 16)
-                        .transition(.move(edge: .bottom).combined(with: .opacity))
+                        .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                         .accessibilityIdentifier("feedbackToast")
                         .task(id: message) {
-                            try? await Task.sleep(for: .seconds(2))
+                            // VoiceOver users do not see the toast; announce it instead.
+                            AccessibilityNotification.Announcement(
+                                String(localized: String.LocalizationValue(message))
+                            ).post()
+                            try? await Task.sleep(for: .seconds(reduceMotion ? 3 : 2))
                             withAnimation { self.message = nil }
                         }
                 }
             }
-            .animation(.snappy, value: message)
+            .animation(reduceMotion ? nil : .snappy, value: message)
             .sensoryFeedback(.success, trigger: message) { _, new in new != nil }
     }
 }
@@ -104,12 +110,12 @@ struct EmptyStateView: View {
 
     var body: some View {
         ContentUnavailableView {
-            Label(title, systemImage: systemImage)
+            Label(LocalizedStringKey(title), systemImage: systemImage)
         } description: {
-            Text(message)
+            Text(LocalizedStringKey(message))
         } actions: {
             if let actionTitle, let action {
-                Button(actionTitle, action: action)
+                Button(LocalizedStringKey(actionTitle), action: action)
                     .buttonStyle(.borderedProminent)
             }
         }
@@ -124,7 +130,7 @@ struct MetadataChip: View {
     var isWarning = false
 
     var body: some View {
-        Text(text)
+        Text(LocalizedStringKey(text))
             .font(.caption2)
             .padding(.horizontal, 6)
             .padding(.vertical, 2)
@@ -145,7 +151,7 @@ struct SubmitButton: View {
             ProgressView()
                 .accessibilityLabel("Saving")
         } else {
-            Button(title, action: action)
+            Button(LocalizedStringKey(title), action: action)
                 .disabled(isDisabled)
         }
     }

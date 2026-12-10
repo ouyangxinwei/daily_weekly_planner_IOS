@@ -550,3 +550,17 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已自查 `project.pbxproj`：5 个新文件均有四处引用，新增 Settings 分组。
+
+
+## 2026-12-10 — 阶段 11：多语言、无障碍与交互完善
+
+### 完成事项
+
+- 新增 `Resources/Localizable.xcstrings`（465 条，en / zh-Hans / ja），注册到 App Resources，`knownRegions` 增加 `zh-Hans`、`ja`。
+- `CommonUI`：错误提示、成功提示、空状态、标签胶囊、提交按钮都本地化运行时字符串；成功提示加 VoiceOver 播报，适配减弱动态效果；错误提示加错误触感。
+- 视图中 35 处 Domain 名称和 5 处导航标题改为本地化显示；带单位的数量改用可翻译的格式键；补齐图标按钮的无障碍标签。
+- 新增 `Docs/LOCALIZATION_AND_ACCESSIBILITY.md`。
+
+### 验证情况
+
+- 未执行（按当前开发策略后置）。已用 Python 校验 `Localizable.xcstrings` 是合法 JSON；`project.pbxproj` 中新资源有四处引用。

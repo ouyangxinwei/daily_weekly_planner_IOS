@@ -53,7 +53,7 @@ struct PlanEditorSheet: View {
                 Section {
                     Picker("Period", selection: $draft.period) {
                         ForEach(PlanPeriod.allCases) { period in
-                            Text(period.displayName).tag(period)
+                            Text(LocalizedStringKey(period.displayName)).tag(period)
                         }
                     }
                     .accessibilityIdentifier("planPeriodPicker")
@@ -94,7 +94,7 @@ struct PlanEditorSheet: View {
                     }
                 }
             }
-            .navigationTitle(isEditing ? "Edit Plan" : "New Plan")
+            .navigationTitle(LocalizedStringKey(isEditing ? "Edit Plan" : "New Plan"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {

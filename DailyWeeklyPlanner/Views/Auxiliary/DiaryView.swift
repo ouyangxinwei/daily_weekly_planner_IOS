@@ -41,7 +41,7 @@ struct DiaryView: View {
             if !viewModel.isSearching {
                 Section {
                     Picker("视图", selection: $viewModel.mode) {
-                        ForEach(DiaryMode.allCases) { Text($0.rawValue).tag($0) }
+                        ForEach(DiaryMode.allCases) { Text(LocalizedStringKey($0.rawValue)).tag($0) }
                     }
                     .pickerStyle(.segmented)
                     HStack {
@@ -57,10 +57,10 @@ struct DiaryView: View {
                 }
                 if viewModel.mode == .week && !viewModel.entries.isEmpty {
                     Section("本周回顾") {
-                        LabeledContent("日记", value: "\(viewModel.entries.count) 篇")
-                        LabeledContent("时长", value: "\(viewModel.totalMinutes) 分钟")
+                        LabeledContent { Text("\(viewModel.entries.count) 篇") } label: { Text("日记") }
+                        LabeledContent { Text("\(viewModel.totalMinutes) 分钟") } label: { Text("时长") }
                         ForEach(viewModel.categoryCounts, id: \.category) { item in
-                            LabeledContent(item.category.label, value: "\(item.count)")
+                            LabeledContent(LocalizedStringKey(item.category.label), value: "\(item.count)")
                         }
                     }
                 }
@@ -92,13 +92,14 @@ struct DiaryView: View {
                 Menu {
                     Picker("分类", selection: $viewModel.categoryFilter) {
                         Text("全部分类").tag(DiaryCategory?.none)
-                        ForEach(DiaryCategory.allCases) { Text($0.label).tag(DiaryCategory?.some($0)) }
+                        ForEach(DiaryCategory.allCases) { Text(LocalizedStringKey($0.label)).tag(DiaryCategory?.some($0)) }
                     }
                     Button("回到今天", systemImage: "calendar") { viewModel.goToToday() }
                 } label: {
                     Image(systemName: viewModel.categoryFilter == nil
                           ? "line.3.horizontal.decrease.circle" : "line.3.horizontal.decrease.circle.fill")
                 }
+                .accessibilityLabel("筛选")
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Button { editing = .new } label: { Image(systemName: "square.and.pencil") }
@@ -167,7 +168,7 @@ struct DiaryEditor: View {
                     TextField("标题（最多 \(DiaryRules.titleMax) 字）", text: $draft.title)
                         .accessibilityIdentifier("diaryTitleField")
                     Picker("分类", selection: $draft.category) {
-                        ForEach(DiaryCategory.allCases) { Text($0.label).tag($0) }
+                        ForEach(DiaryCategory.allCases) { Text(LocalizedStringKey($0.label)).tag($0) }
                     }
                     TextField("标签（逗号或空格分隔，最多 5 个）", text: $draft.tagsText)
                     TextField("时长（分钟，选填）", text: $draft.durationText)
@@ -181,7 +182,7 @@ struct DiaryEditor: View {
                     Section { Text(errorText).foregroundStyle(.red) }
                 }
             }
-            .navigationTitle(isEditing ? "编辑日记" : "记一笔")
+            .navigationTitle(LocalizedStringKey(isEditing ? "编辑日记" : "记一笔"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("取消") { dismiss() } }
