@@ -1,10 +1,84 @@
 # Handoff — Daily Weekly Planner iOS
 
-**Last updated:** 2026-12-10  
+**Last updated:** 2026-12-11  
 **Repository:** https://github.com/ouyangxinwei/daily_weekly_planner_IOS  
 **Branch:** main
 
 This file is the restart point for the next development session. Read it before making changes.
+
+## 最新状态总览（2026-12-11；本节优先于下方历史快照）
+
+> **当前开发位置：阶段 0–11 的功能代码已提交到 main；整体尚未完成首次 Build / 本轮自动化测试 / 全流程验收。下一步不是继续堆功能，而是先做一次工程验证与稳定化。**
+
+### 仓库与提交基线
+- iOS 仓库：`ouyangxinwei/daily_weekly_planner_IOS`，分支：`main`。
+- 本次盘点时 main HEAD：`59b8a726c734b5cc75d3e20ee635209befb843bd`（2026-12-10 文档状态提交）。
+- 最近一批功能代码提交：`398ec7c034be70c6658de465c8b5be2c69942da0`。
+- 上述 0–11 阶段状态来自代码/文档盘点；**“代码已写”不等于“已编译、已运行或已验收”。**
+
+### 当前已有功能（代码已写，待验证）
+1. **计划核心**：7 种周期（daily / weekly / monthly / yearly 及随机周期）、周期键、周一开周、按周期独立完成记录、SwiftData Repository。
+2. **计划页面与生命周期**：Today / Week / Month / Year、周期筛选、计划新增/编辑/详情、完成、归档/取消归档、永久删除、分类、优先级、搜索/筛选/排序。
+3. **提醒与导航**：本地通知提醒及授权状态、Tasks / Modules / More 导航、通用反馈组件、iPad 宽屏双栏与窄屏单栏布局。
+4. **工作区**：工作、外语任务、整理、成绩、未来、备忘六个模块；模块数据隔离、分类、搜索、筛选和常用生命周期操作。
+5. **外语学习**：学习内容、TOEIC 题库/练习、错题、学习记录、笔记及 Web 兼容 JSON 导入导出。
+6. **个人辅助模块**：开发日记（iOS 本地存储）、AI 工具管理与 JSON 导入导出、跨计划和六个模块的全局搜索。
+7. **设置与数据管理**：语言/外观/启动 Tab、本机数据统计与清除、整体 JSON 备份、导入预览、合并/覆盖。
+8. **本地化与无障碍**：String Catalog 约 465 个键，中文/英文/日文；VoiceOver、减弱动态效果、触感反馈和图标按钮标签。
+
+### 技术与运行边界
+- Swift + SwiftUI + SwiftData，最低 iOS 17；当前数据主路径为本地持久化。
+- 默认登录仍是开发模式：`DevelopmentAuthenticationService` 允许空或任意输入进入，不验证凭据、不访问网络。**仅供开发，不能用于正式发布。**
+- Supabase 认证、真实 Session/Token、用户隔离/RLS、远程 CRUD、双向同步、离线队列、冲突解决、Realtime 均未开始；不要在当前阶段配置或接入云端。
+- 既有 Web `planner_login` RPC 只返回 Boolean，不提供可持久化 Session/Token；恢复云端认证前必须重新设计安全会话方案并核对真实 Schema / RLS。
+- iPad（第 10 世代）曾成功安装并启动旧阶段版本；用户当时反馈运行不卡顿。这**不代表**最新阶段 0–11 大批功能已在 iPad 上验收。
+
+### 验证状态（必须如实区分）
+| 验证项 | 当前结论 |
+|---|---|
+| 代码 / 文档盘点 | 已完成本次静态盘点 |
+| 最新阶段 0–11 Xcode Build | 未执行 / 未确认通过 |
+| 最新阶段 0–11 Unit Tests | 测试文件已写，未执行 |
+| 最新阶段 0–11 UI Tests | 未执行；现有 UI Test 主要为启动级检查 |
+| 最新阶段 0–11 Simulator 手动流程 | 未验收 |
+| 最新阶段 0–11 实体 iPad 业务流程 | 未验收 |
+| GitHub Actions | 未找到与功能提交 `398ec7c` 对应的 workflow run；不据此推断整个仓库 CI 从未运行 |
+
+之前（2026-11-30）的历史记录中曾有一次 Build 成功、1 个 Unit Test 和 1 个启动 UI Test 通过；它们发生在本轮大规模功能开发之前，不能作为当前代码的验证结果。
+
+### 主要不足与风险
+**P0 — 首次整体验证**
+- 在 Mac mini / Xcode 对当前 main 执行首次完整 Build，先解决编译错误、工程文件引用、SwiftUI API 与资源目录问题。
+- 运行现有 Unit Tests，修正失败；UI Test 至少确认可启动，后续再补关键用户流程测试。
+- 对已有 SwiftData 数据库执行旧数据升级验证，重点检查新增模型注册、TaskItem 扩展字段和旧记录兼容；不要直接拿唯一真实数据做破坏性试验。
+
+**P1 — 真实业务行为验证**
+- 在实体 iPad 检查 Today / Week / Month / Year、周期切换、周期完成状态、编辑、归档/恢复、删除、分类、搜索/排序。
+- 验证提醒授权、计划提醒安排、修改/归档/删除后的通知更新或取消，以及重启后的行为。
+- 验证备份导出→导入往返、合并/覆盖、重复导入、旧 ID 映射、完成状态恢复，并与 Web 整体备份做真实互通测试。
+- 验证语言学习 / TOEIC 关键流程、中文/英文/日文、动态字体、VoiceOver、深色模式。
+
+**P2 — 产品规则与文档**
+- iOS 当前保留过期随机计划供历史查看，并按周期过滤；Web 会删除过期随机计划。这是已记录的跨端差异，需要决定是否接受，不要误报为完全一致。
+- 备忘来源、成绩趋势、未来目标里程碑、学习会议、回收站等仍按文档列为待确认/暂缓范围。
+- 旧文档中存在阶段状态冲突：HANDOFF 早期段落仍描述 Week 占位、周期映射未实现；README 仍描述早期 MVP；ROADMAP Phase 2 有过时未勾选项。本次文档更新将加入统一状态并明确历史快照的优先级。
+
+**P3 — 后续云端阶段（当前不做）**
+- Supabase Schema / RLS / RPC / 用户归属核验，安全认证 Session，远程 Repository。
+- 离线同步队列、幂等、重试、冲突策略、Realtime 生命周期与发布准备。
+
+### 下一次恢复时的唯一推荐顺序
+1. 在 Mac mini 先执行 `git status --short --branch`；有本地修改先保留并检查，不要覆盖。
+2. 工作区干净后 `git pull --ff-only origin main`，打开 `DailyWeeklyPlanner-iOS.xcodeproj`。
+3. 执行首次 Build，记录完整错误并按优先级修复。
+4. 运行已有 Unit Tests；再检查 SwiftData 旧库迁移。
+5. 逐项验收提醒、备份恢复、核心计划与模块流程，并在里程碑使用实体 iPad。
+6. 修正本文件、README 和 ROADMAP 中剩余历史描述后，再讨论 Supabase 阶段；在用户明确要求前不接入云端。
+
+### 下次可直接发送的恢复指令
+“继续 daily_weekly_planner_IOS。请先阅读最新 HANDOFF.md、README.md、Docs/ROADMAP.md 和 Docs/DEVELOPMENT_LOG.md。当前阶段 0–11 功能代码已提交 main，但最新代码还没有完成首次整体 Build / 测试 / 实机验收。先从 Mac mini 首次 Build 和测试修正开始；保留本地改动，不要接入 Supabase。”
+
+**历史记录说明：**本文件下方 2026-12-10 早期第 1–13 节及“暂停点”中的旧阶段描述用于保留开发经过；若与本节冲突，以本节和 ROADMAP 最新状态为准。
 
 ## 1. First read on resumption
 
