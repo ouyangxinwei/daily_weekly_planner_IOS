@@ -564,3 +564,39 @@ Resume with confirming the main-page design: default landing view, week start da
 ### 验证情况
 
 - 未执行（按当前开发策略后置）。已用 Python 校验 `Localizable.xcstrings` 是合法 JSON；`project.pbxproj` 中新资源有四处引用。
+
+
+## 2026-12-11 — 阶段 0–11 整体状态盘点（文档审查；未修改应用代码）
+
+### 盘点基线
+- 仓库：`ouyangxinwei/daily_weekly_planner_IOS`，分支 `main`。
+- 本次盘点时 main HEAD：`59b8a726c734b5cc75d3e20ee635209befb843bd`。
+- 最近功能代码提交：`398ec7c034be70c6658de465c8b5be2c69942da0`。
+- Roadmap 记录阶段 0–11 的主要功能代码已完成编写；本次只做 GitHub 文件、文档与提交状态盘点，没有修改 Swift 源码。
+
+### 当前代码覆盖范围（静态盘点）
+- 计划周期 Domain、周期完成记录、SwiftData Repository、Today / Week / Month / Year。
+- 计划编辑/详情/完成/归档恢复/删除、分类、优先级、提醒、搜索/筛选/排序。
+- Tasks / Modules / More 导航、iPad 自适应布局、六个工作区模块。
+- 外语学习 / TOEIC、开发日记、AI 工具管理、全局搜索。
+- 设置、JSON 整体备份导入、本机数据管理。
+- 中文/英文/日文 String Catalog（约 465 个键）与基础无障碍支持。
+
+### 验证边界
+- 最新阶段 0–11 代码的 Xcode Build：未执行 / 未确认通过。
+- 对应 Unit Tests：测试文件已写，但尚未执行。
+- UI Tests、Simulator 全流程、最新代码实体 iPad 验收：未执行。
+- 未找到与功能提交 `398ec7c` 对应的 GitHub Actions workflow run。
+- 2026-11-30 的历史 Build / 测试通过记录仍保留，但属于更早代码基线，不代表本轮大批代码已经验证。
+
+### 风险与待办
+1. 首次整体 Build 与测试修正。
+2. 旧 SwiftData store 升级 / 迁移安全验证。
+3. 周期完成状态、随机计划可见性及 Web 差异的行为验收。
+4. 通知授权、安排、更新、取消与重启恢复。
+5. 备份往返、合并/覆盖、ID 映射和 Web 互通验证。
+6. 实体 iPad 核心流程及外语学习、多语言、无障碍验收。
+7. 随机计划过期后保留（iOS）与删除（Web）的产品决定。
+
+### 下次继续
+先在 Mac mini 检查并保护本地 Git 工作区，再同步 main，执行首次 Xcode Build 和现有 Unit Tests；按实际结果更新本日志、HANDOFF 与 ROADMAP。当前阶段不接入 Supabase。
