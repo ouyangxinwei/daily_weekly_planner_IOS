@@ -39,17 +39,13 @@ The current Web version at this baseline is the product reference for the iOS pr
 - [x] Confirm Planner home design baseline: Today default, Monday week start, adaptive iPad two-column / iPhone single-column, optional plan time, archive in v1 and no trash.
 - [x] Implement Planner home shell and Today / Week view switching (view state and date navigation; Today local records are now connected, while date-linked content remains next).
 - [x] Connect Today to SwiftData; display existing local records in an explicitly unscheduled section, with empty state and create/complete actions.
-- [ ] Define date/period assignment and connect scheduled plans to the selected day (Web cycle semantics must be mapped first).
-- [ ] Implement Week view (Monday–Sunday), week navigation, and selected-day content.
-- [ ] Add adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
-- [ ] Complete local task edit/archive flows and persistence; creation and completion are now connected to SwiftData.
-- [ ] Add minimal archive flow after confirming archive browsing / unarchive behavior.
-- [ ] Add local repository and SwiftData migration tests.
-- [ ] Add priority and due-date behavior after confirming product requirements.
-
-- [ ] Implement task create/edit/delete/complete flows.
-- [ ] Add local repository and SwiftData migration tests.
-- [ ] Add priority and due-date behavior after confirming product requirements.
+- [x] Define date/period assignment using Web `period` / `cycleId` / `periodKey` semantics; cycle-specific completion is stored separately.
+- [x] Implement Today / Week / Month / Year period views, week navigation and selected-period content.
+- [x] Add adaptive iPad two-column layout with narrow-window / iPhone single-column fallback.
+- [x] Complete local task create/edit/complete/archive/unarchive/delete flows and SwiftData repository persistence.
+- [x] Add category, priority, dueAt/reminder, search, filtering and sorting behavior.
+- [ ] Run local repository and SwiftData migration tests on the Mac mini; tests are written but not executed.
+- [x] Implement task create/edit/delete/complete flows (runtime acceptance still pending).
 
 ## Phase 3 — Authentication and cloud access
 
@@ -287,3 +283,46 @@ Screen Sharing 当前因 iPadOS 26.6.2 低于该 Mac/Xcode 提示要求的 27.0 
 | 阶段 13 离线同步、冲突、Realtime、发布（13 项） | 未开始，后置 |
 
 暂缓待产品决定：学习会议模块、回收站、成绩趋势 / 目标里程碑 / 备忘置顶、本地开发日记是否上传云端。公司 / 仓库 / 股票 / Agent / 天气不做。
+
+
+## 2026-12-11 — 最新整体状态审查与稳定化阶段
+
+### 当前状态的解释
+- 阶段 0–11 的主要功能代码已提交到 `main`；最近功能代码提交：`398ec7c034be70c6658de465c8b5be2c69942da0`。
+- 本次状态盘点时 main HEAD：`59b8a726c734b5cc75d3e20ee635209befb843bd`。
+- 阶段 0–11 的勾选表示对应代码/文档已完成编写或静态检查，不代表 Build、测试或用户验收通过。
+- 2026-11-30 曾通过的 Build / 1 个 Unit Test / 1 个启动 UI Test 属于更早代码基线，不能当作 2026-12-10 大批功能的验证结果。
+- 本轮未找到与功能提交 `398ec7c` 对应的 GitHub Actions workflow run。
+
+### 已覆盖的功能范围
+- 计划 Domain：7 种周期、Web 兼容 periodKey、周一开周、随机周期映射、按计划+周期+周期键独立完成状态。
+- Planner：Today / Week / Month / Year、周期列表、创建/编辑/详情、完成、归档/恢复/永久删除、分类、优先级、截止时间/提醒、搜索/筛选/排序。
+- 导航与通用 UI：Tasks / Modules / More、iPad 自适应双栏、通用错误/成功/空状态组件。
+- 六个工作区：工作、外语任务、整理、成绩、未来、备忘。
+- 外语学习：学习内容、TOEIC 题库、练习、错题、学习记录、笔记、JSON 导入导出。
+- 个人辅助：开发日记、AI 工具管理、全局搜索。
+- 设置与数据管理：语言/外观/启动标签、整体备份、导入预览、合并/覆盖、本机数据清除。
+- 本地化与无障碍：约 465 个中/英/日文案键、VoiceOver、减弱动态效果、触感反馈。
+
+### 稳定化阶段（建议作为 Stage 11.5；按顺序推进）
+- [ ] 11.5.1 Mac mini 首次整体 Xcode Build；记录 Xcode 版本、Scheme、目标设备和完整结果。
+- [ ] 11.5.2 运行现有 Unit Tests，修复编译/测试失败；不得把未运行测试标为通过。
+- [ ] 11.5.3 检查旧 SwiftData 数据库升级：旧 TaskItem、可选字段默认值、新增模型注册、关系/唯一键与迁移失败回滚。
+- [ ] 11.5.4 实体 iPad 验收核心计划流程：周期切换、完成状态、编辑、归档/恢复、删除、分类、搜索。
+- [ ] 11.5.5 验证通知授权、提醒创建/更新/取消及应用重启后的状态。
+- [ ] 11.5.6 验证备份导出/导入往返、合并/覆盖、重复导入、ID 映射、完成记录和 Web 全量备份互通。
+- [ ] 11.5.7 验证外语学习 / TOEIC 关键流程与中英日、VoiceOver、动态字体、深色模式。
+- [ ] 11.5.8 统一 README / HANDOFF / ROADMAP 的状态口径，处理已知跨端差异和待确认项。
+
+### 已知差异与未决事项
+- 随机计划：iOS 保留过期随机计划供历史查看并在周期视图中过滤；Web 会删除过期随机计划。当前记录为有意的 iOS 差异，仍需用户确认是否长期保留。
+- Web 没有的成绩趋势、未来目标里程碑、备忘置顶、学习会议和回收站仍未纳入确认范围。
+- 开发日记目前仅在 iOS 本地保存；后续是否上传云端待阶段 12 设计。
+- Supabase 真实认证、Schema / RLS / 用户隔离、远程 CRUD、Session、同步队列、冲突解决和 Realtime 全部后置；当前不要提前接入。
+
+### 后续阶段（暂不启动）
+- Stage 12：核对真实 Supabase Schema / RLS / RPC，设计安全 Session，再实现远程数据访问。
+- Stage 13：离线同步队列、幂等、重试、冲突处理、Realtime 与发布准备。
+- 进入 Stage 12 前，必须先完成 Stage 11.5 的关键稳定化检查，并取得用户对云端实施方案的确认。
+
+恢复入口：先读根目录 `HANDOFF.md` 最新状态总览，再按其中的 Mac mini 同步与首次 Build 步骤执行。
