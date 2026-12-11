@@ -4,9 +4,9 @@
 
 ## 项目状态
 
-**当前阶段：项目骨架已建立，正在推进本地 MVP 开发。**
+**当前阶段：阶段 0–11 的主要功能代码已提交 main；正在进入首次整体 Build、测试修正与验收阶段。**
 
-当前仓库已建立可持续扩展的目录、架构边界和开发文档，并已在 Mac mini / Xcode 环境完成构建、启动和基础自动化测试。认证、完整任务 CRUD、离线同步、Realtime、多语言和完整业务 UI 测试仍未完成。
+本轮代码已覆盖计划周期与完成状态、Today/Week/Month/Year、计划生命周期、分类/优先级/提醒/搜索、六个工作区模块、外语学习、开发日记、AI 工具、全局搜索、设置、备份恢复，以及中/英/日多语言和无障碍支持。注意：目前是“代码已写入仓库”，最新这批代码尚未完成整体 Build、自动化测试和实机业务验收。详细状态、风险和恢复顺序以 [HANDOFF.md](HANDOFF.md) 为准。
 
 **开发原则：AI 辅助实现 + 用户参与决策 + 渐进式学习 + 实体 iPad 阶段性验收。** 不要求用户先系统学完 Swift；每次开发结合真实代码解释关键技术和文件职责。 iOS Simulator 不再是日常开发的前置条件；Simulator 故障不会阻塞已确认的设计、代码和文档工作。
 
@@ -31,7 +31,7 @@
 - 设备：iPad（第 10 世代），型号代码 MPQ13J/A。
 - 系统：iPadOS 26.6.2（用户提供）。
 - 芯片：A14 Bionic。
-- 设备已确定为阶段性手动验收目标；USB 连接、Xcode 识别、签名和首次安装尚待验证。
+- 已完成 USB 连接、Xcode 识别、签名、安装和首次启动；用户曾确认当时运行不卡顿。最新阶段 0–11 的完整业务流程仍未在该设备上验收。
 
 ## 快速开始
 
@@ -64,15 +64,17 @@ open DailyWeeklyPlanner-iOS.xcodeproj
 
 首次打开时请检查 Signing & Capabilities 中的 Team 和 Bundle Identifier。日常开发不要求每次启动 Simulator；需要进行阶段性手动验收时，优先部署到用户的实体 iPad。
 
-## MVP 范围
+## 当前功能范围（代码状态，尚待验证）
 
-1. 登录入口：统一登录界面保留 username/password；当前开发阶段免验证进入 Planner。后续再启用 Web 现有 planner_login RPC，并核实线上数据库与 Session 安全方案。
-2. 任务管理：创建、编辑、删除、完成状态和优先级。
-3. 数据同步：与 Web 端约定的 tasks 数据契约双向同步。
-4. 离线支持：本地优先写入，网络恢复后同步。
-5. 多语言：中文、英文、日文。
+- 计划：日 / 周 / 月 / 年与随机周期、周期独立完成状态、创建/编辑/详情/完成/归档/恢复/删除、分类、优先级、提醒、搜索/筛选/排序。
+- 导航与布局：Tasks / Modules / More；iPad 宽屏双栏与窄屏单栏。
+- 工作区：工作、外语任务、整理、成绩、未来、备忘六个模块。
+- 外语学习：学习内容、TOEIC、练习、错题、记录、笔记与 JSON 导入导出。
+- 辅助功能：开发日记、AI 工具管理、全局搜索。
+- 设置与数据：语言、外观、启动标签、整体备份/导入、本机数据清除。
+- 本地化：中文、英文、日文，以及基础无障碍和交互反馈。
 
-后续再评估外语学习、开发日记、整理、成绩、未来、备忘及公司业务管理等模块。
+以上表示代码已实现相应结构/功能入口，不代表已通过 Build、测试或真实数据验收。Supabase 登录、远程 CRUD、离线同步和 Realtime 仍未实现。
 
 ## 数据同步原则
 
@@ -105,19 +107,18 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 - 每个阶段记录实现内容、验证方式、结果和未完成事项。
 - 重大实现修改前先说明方案、影响文件和风险，并取得用户明确确认。
 - 不要求每次小改动都运行完整测试。Build、Unit Test、UI Test 按阶段和风险选择执行。
-- 实体 iPad 是阶段性手动验收设备；具体型号、iPadOS、签名与部署设置待确认。
+- 实体 iPad（第 10 世代，iPadOS 26.6.2）是阶段性手动验收设备；连接、签名、安装与首次启动已成功。
 - Simulator 仅作为可选的开发/自动化测试工具。其故障记录为待调查事项，不阻塞日常开发。
 
 ## 最近验证记录
 
-详细记录见 [Docs/DEVELOPMENT_LOG.md](Docs/DEVELOPMENT_LOG.md)。
+详细记录见 [Docs/DEVELOPMENT_LOG.md](Docs/DEVELOPMENT_LOG.md)，当前权威恢复状态见 [HANDOFF.md](HANDOFF.md)。
 
-- Xcode Build：成功（Generic iOS Simulator 与 iPhone 17 Simulator）。
-- 自动化测试：一次 `xcodebuild test` 成功；其中 1 个 Unit Test 和 1 个基础 App Launch UI Test 通过。
-- 手动交互：Planner 的 Tab 与按钮曾无响应；重启 Simulator 后系统 App 的响应有所恢复，但启动/切换仍有明显延迟，并出现 MobileCal 意外退出提示。**原因未确认，调查暂缓。**
-- Mac 检查时 `memory_pressure` 报告系统空闲内存比例 72%；这只是当时的快照，不能据此断定之前没有资源问题。
-- DeviceHub 曾报告 26.8% CPU；请求正常退出后尚未取得退出后的进程检查结果。
-- 自动化测试通过不等于 Tab 切换、任务新增/完成/删除等实际交互已验证。
+- 2026-11-30 历史基线：曾有一次 Xcode Build 成功、1 个 Unit Test 和 1 个 App Launch UI Test 通过；UI Test 仅验证启动。
+- 2026-12-10 阶段 0–11 大批功能提交后：尚未执行本轮整体 Build、Unit Test、UI Test、Simulator 手动验收或最新代码的实体 iPad 验收。
+- GitHub Actions：本次盘点未找到与功能提交 `398ec7c` 对应的 workflow run；不据此断言仓库从未运行 CI。
+- Simulator 曾出现响应缓慢/交互异常，根因未确认，用户此前决定暂缓调查；不作为日常开发阻塞项。
+- 实体 iPad 曾成功安装并启动旧阶段版本；这不等于最新代码已经验收。
 
 ## 文档
 
@@ -130,6 +131,11 @@ Swift 模型不能直接假设与 Web JavaScript 对象完全等价。字段命�
 - [开发指南](Docs/DEVELOPMENT_GUIDE.md)
 - [数据同步设计](Docs/DATA_SYNC.md)
 - [开发路线图](Docs/ROADMAP.md)
+- [最新开发交接与恢复步骤](HANDOFF.md)
+- [计划周期与数据层设计](Docs/PLANNER_DOMAIN_DESIGN.md)
+- [设置与备份恢复](Docs/SETTINGS_AND_BACKUP.md)
+- [外语学习工作区](Docs/LANGUAGE_LEARNING.md)
+- [本地化与无障碍](Docs/LOCALIZATION_AND_ACCESSIBILITY.md)
 - [开发与验证日志](Docs/DEVELOPMENT_LOG.md)
 - [命令与故障排查知识库](Docs/COMMANDS_AND_TROUBLESHOOTING.md)
 
@@ -168,3 +174,8 @@ MIT，详见仓库根目录 `LICENSE`。
 - 保留 `PlannerAuthenticating` 接口及 `PlannerAuthenticationService` 的 Web RPC 实现，当前默认使用不访问网络的 `DevelopmentAuthenticationService`。
 - Supabase 配置、云数据库连接、认证 Session 和同步暂缓，待后续阶段补齐。
 - 该免验证模式仅限开发，正式发布前必须切换为真实认证并落实用户授权。
+
+
+## 最新状态（2026-12-11）
+
+阶段 0–11 的主要功能代码已在 `main`，功能代码提交为 `398ec7c`，当前文档 HEAD 为 `59b8a72`。当前优先事项是首次整体 Build、运行已有测试、验证 SwiftData 旧数据迁移，以及对提醒和备份恢复做真实往返验收。iOS 仍以 SwiftData 本地数据为主，Supabase 与同步明确后置。详见 [HANDOFF.md](HANDOFF.md) 的“最新状态总览”。
