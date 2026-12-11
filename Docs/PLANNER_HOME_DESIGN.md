@@ -220,7 +220,7 @@
 
 ## 12. Web 一致的计划周期归属规则（2026-12-10 确认）
 
-**状态：产品规则已确认；iOS 本地完成状态的数据结构尚未设计或实现。**
+**状态：产品规则已确认；iOS 本地周期完成状态已在阶段 1–2 的代码中实现，尚待 Xcode Build / 测试 / 实机验收。实现细节见 `Docs/PLANNER_DOMAIN_DESIGN.md`。**
 
 用户明确选择方案 A：iOS 与 Web 版保持一致。计划属于一个周期类型，而不是创建后固定绑定到某个日历日期。
 
@@ -252,5 +252,16 @@
 
 - 当前 `TaskItem` 没有足够的周期归属信息；Today 中现有记录显示为 **Unscheduled** 是临时且诚实的呈现，不代表它们已经属于今日周期。
 - 不应为了让列表“看起来有日期”就把 `createdAt` 或 `dueAt` 填入计划日期。
-- 当前尚未决定是否新增独立的本地完成记录模型、如何关联计划 ID、如何迁移旧数据；不得把某个建议的数据结构当成已确认设计。
-- 下一步先提出最小化的完成状态存储方案，解释旧记录兼容方式与迁移风险，待用户确认后再改 SwiftData 模型或实现 Week 周期内容。
+- 当前实现已新增独立 SwiftData `PlanCompletion` 模型，以 `planID + periodRaw + periodKey`（组合 key）记录周期完成状态；旧 `TaskItem.isCompleted` 保留给无周期的 Unscheduled 旧记录。模型与 Repository 设计见 `Docs/PLANNER_DOMAIN_DESIGN.md`。旧库迁移仍需在现有数据 store 上验证。
+- 周期模型、完成记录和 Today / Week / Month / Year 周期筛选已编写；下一步是首次 Build / Unit Test、旧 SwiftData store 迁移验证及真实业务验收。不要再按“尚未设计 PlanCompletion”推进。
+
+
+## 13. 实现状态更新（2026-12-11）
+
+第 12 节定义的 Web 一致周期语义已进入 iOS 代码：
+- `PlanPeriod` / `PlannerCalendar` 实现周期类型、随机周期基类、periodKey、周一开周和周期计算。
+- `TaskItem` 已增加可选周期字段、随机计划 cycleId 等字段；新增 `PlanCompletion` 独立保存每个计划在每个周期的完成状态。
+- `PlannerViewModel` / `PlannerHomeView` 已实现 Today / Week / Month / Year 对应周期内容和筛选。
+- `dueAt` 仍仅表示提醒/截止时间，不作为计划归属日期。
+- iOS 保留过期随机计划用于历史查看、按当前周期过滤；Web 会删除过期随机计划。这项跨端差异已记录，仍待产品确认是否长期保留。
+- 上述是代码状态，不代表已 Build / 测试 / 验收。首次验证与旧数据迁移安排见根目录 `HANDOFF.md` 和 `Docs/ROADMAP.md`。
