@@ -61,7 +61,7 @@ This file is the restart point for the next development session. Read it before 
 **P2 — 产品规则与文档**
 - iOS 当前保留过期随机计划供历史查看，并按周期过滤；Web 会删除过期随机计划。这是已记录的跨端差异，需要决定是否接受，不要误报为完全一致。
 - 备忘来源、成绩趋势、未来目标里程碑、学习会议、回收站等仍按文档列为待确认/暂缓范围。
-- 旧文档中存在阶段状态冲突：HANDOFF 早期段落仍描述 Week 占位、周期映射未实现；README 仍描述早期 MVP；ROADMAP Phase 2 有过时未勾选项。本次文档更新将加入统一状态并明确历史快照的优先级。
+- 旧文档中曾存在阶段状态冲突：HANDOFF 早期段落仍描述 Week 占位、周期映射未实现；README 曾描述早期 MVP；ROADMAP Phase 2 曾有过时未勾选项。本次已在 HANDOFF 顶部加入权威状态、更新 README 项目状态，并修订 ROADMAP Phase 2 清单；早期开发记录仍保留作历史。
 
 **P3 — 后续云端阶段（当前不做）**
 - Supabase Schema / RLS / RPC / 用户归属核验，安全认证 Session，远程 Repository。
